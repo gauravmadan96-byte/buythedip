@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="640" height="540" role="img">
+<title>Example stock analysis report with a fundamental score, candlestick chart and key metrics (illustrative data)</title>
+<defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c38f" stop-opacity=".22"/><stop offset="1" stop-color="#34c38f" stop-opacity="0"/></linearGradient></defs>
+<rect x="1" y="1" width="638" height="538" rx="20" fill="#0a1f44" stroke="#1a3a70" stroke-width="1.5"/>
+<circle cx="28" cy="28" r="5" fill="#1a3a70"/><circle cx="46" cy="28" r="5" fill="#1a3a70"/><circle cx="64" cy="28" r="5" fill="#1a3a70"/>
+<rect x="454" y="17" width="162" height="22" rx="11" fill="#1b9c6b" fill-opacity=".15" stroke="#1b9c6b" stroke-opacity=".45"/><text x="535" y="32" text-anchor="middle" fill="#34c38f" font-size="10.5" font-weight="700" letter-spacing=".6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">ILLUSTRATIVE EXAMPLE</text>
+<line x1="0" y1="52" x2="640" y2="52" stroke="#1a3a70"/>
+<text x="28" y="92" fill="#ffffff" font-size="21" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Sample Industries Ltd</text>
+<text x="28" y="116" fill="#a9b4c8" font-size="13" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Fundamental &amp; technical overview</text>
+<circle cx="566" cy="98" r="36" fill="none" stroke="#1a3a70" stroke-width="9"/>
+<circle cx="566" cy="98" r="36" fill="none" stroke="#34c38f" stroke-width="9" stroke-linecap="round" stroke-dasharray="176.4 226.2" transform="rotate(-90 566 98)"/>
+<text x="566" y="104" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">78<tspan font-size="10" fill="#a9b4c8" font-weight="600">/100</tspan></text>
+<text x="566" y="156" text-anchor="middle" fill="#a9b4c8" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Fundamental score</text>
+<rect x="24" y="158" width="592" height="226" rx="12" fill="#08183a" stroke="#1a3a70"/>
+<text x="40" y="182" fill="#ffffff" font-size="12.5" font-weight="700" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Price chart · Daily</text>
+<text x="600" y="182" text-anchor="end" fill="#f5c451" font-size="11.5" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">── Moving average</text>
+<line x1="40" y1="314.2" x2="600" y2="314.2" stroke="#34c38f" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
+<text x="46" y="308.2" fill="#34c38f" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Support</text>
+<line x1="46.7" y1="209.9" x2="46.7" y2="217.6" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="42.8" y="211.8" width="7.7" height="5.0" rx="1" fill="#ef5d68"/>
+<rect x="42.8" y="356.7" width="7.7" height="15.3" fill="#ef5d68" opacity=".28"/>
+<line x1="60.0" y1="216.0" x2="60.0" y2="229.5" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="56.1" y="216.8" width="7.7" height="8.8" rx="1" fill="#ef5d68"/>
+<rect x="56.1" y="356.1" width="7.7" height="15.9" fill="#ef5d68" opacity=".28"/>
+<line x1="73.3" y1="222.5" x2="73.3" y2="227.0" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="69.5" y="223.4" width="7.7" height="2.2" rx="1" fill="#34c38f"/>
+<rect x="69.5" y="357.5" width="7.7" height="14.5" fill="#34c38f" opacity=".28"/>
+<line x1="86.7" y1="220.3" x2="86.7" y2="238.0" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="82.8" y="223.4" width="7.7" height="12.8" rx="1" fill="#ef5d68"/>
+<rect x="82.8" y="355.6" width="7.7" height="16.4" fill="#ef5d68" opacity=".28"/>
+<line x1="100.0" y1="229.9" x2="100.0" y2="252.4" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="96.1" y="236.2" width="7.7" height="13.0" rx="1" fill="#ef5d68"/>
+<rect x="96.1" y="355.8" width="7.7" height="16.2" fill="#ef5d68" opacity=".28"/>
+<line x1="113.3" y1="249.0" x2="113.3" y2="253.0" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="109.5" y="249.2" width="7.7" height="1.9" rx="1" fill="#ef5d68"/>
+<rect x="109.5" y="354.7" width="7.7" height="17.3" fill="#ef5d68" opacity=".28"/>
+<line x1="126.7" y1="249.7" x2="126.7" y2="255.4" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="122.8" y="251.1" width="7.7" height="1.9" rx="1" fill="#ef5d68"/>
+<rect x="122.8" y="348.3" width="7.7" height="23.7" fill="#ef5d68" opacity=".28"/>
+<line x1="140.0" y1="248.7" x2="140.0" y2="255.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="136.1" y="253.0" width="7.7" height="1.5" rx="1" fill="#ef5d68"/>
+<rect x="136.1" y="354.2" width="7.7" height="17.8" fill="#ef5d68" opacity=".28"/>
+<line x1="153.3" y1="253.1" x2="153.3" y2="261.3" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="149.5" y="253.5" width="7.7" height="5.5" rx="1" fill="#ef5d68"/>
+<rect x="149.5" y="357.1" width="7.7" height="14.9" fill="#ef5d68" opacity=".28"/>
+<line x1="166.7" y1="255.5" x2="166.7" y2="266.9" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="162.8" y="259.0" width="7.7" height="6.1" rx="1" fill="#ef5d68"/>
+<rect x="162.8" y="351.3" width="7.7" height="20.7" fill="#ef5d68" opacity=".28"/>
+<line x1="180.0" y1="264.2" x2="180.0" y2="274.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="176.1" y="265.1" width="7.7" height="8.1" rx="1" fill="#ef5d68"/>
+<rect x="176.1" y="349.6" width="7.7" height="22.4" fill="#ef5d68" opacity=".28"/>
+<line x1="193.3" y1="268.5" x2="193.3" y2="283.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="189.5" y="273.1" width="7.7" height="3.3" rx="1" fill="#ef5d68"/>
+<rect x="189.5" y="356.7" width="7.7" height="15.3" fill="#ef5d68" opacity=".28"/>
+<line x1="206.7" y1="273.5" x2="206.7" y2="282.4" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="202.8" y="276.5" width="7.7" height="4.2" rx="1" fill="#ef5d68"/>
+<rect x="202.8" y="358.2" width="7.7" height="13.8" fill="#ef5d68" opacity=".28"/>
+<line x1="220.0" y1="277.7" x2="220.0" y2="294.8" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="216.1" y="280.7" width="7.7" height="11.7" rx="1" fill="#ef5d68"/>
+<rect x="216.1" y="352.9" width="7.7" height="19.1" fill="#ef5d68" opacity=".28"/>
+<line x1="233.3" y1="286.7" x2="233.3" y2="292.8" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="229.5" y="288.0" width="7.7" height="4.4" rx="1" fill="#34c38f"/>
+<rect x="229.5" y="350.8" width="7.7" height="21.2" fill="#34c38f" opacity=".28"/>
+<line x1="246.7" y1="285.8" x2="246.7" y2="289.8" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="242.8" y="288.0" width="7.7" height="1.5" rx="1" fill="#ef5d68"/>
+<rect x="242.8" y="342.6" width="7.7" height="29.4" fill="#ef5d68" opacity=".28"/>
+<line x1="260.0" y1="286.2" x2="260.0" y2="301.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="256.1" y="288.1" width="7.7" height="9.0" rx="1" fill="#ef5d68"/>
+<rect x="256.1" y="338.0" width="7.7" height="34.0" fill="#ef5d68" opacity=".28"/>
+<line x1="273.3" y1="296.3" x2="273.3" y2="314.0" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="269.5" y="297.1" width="7.7" height="11.7" rx="1" fill="#ef5d68"/>
+<rect x="269.5" y="346.8" width="7.7" height="25.2" fill="#ef5d68" opacity=".28"/>
+<line x1="286.7" y1="299.8" x2="286.7" y2="316.2" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="282.8" y="308.8" width="7.7" height="6.1" rx="1" fill="#ef5d68"/>
+<rect x="282.8" y="345.8" width="7.7" height="26.2" fill="#ef5d68" opacity=".28"/>
+<line x1="300.0" y1="311.4" x2="300.0" y2="320.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="296.1" y="314.9" width="7.7" height="1.8" rx="1" fill="#ef5d68"/>
+<rect x="296.1" y="349.3" width="7.7" height="22.7" fill="#ef5d68" opacity=".28"/>
+<line x1="313.3" y1="309.4" x2="313.3" y2="322.5" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="309.5" y="311.0" width="7.7" height="5.8" rx="1" fill="#34c38f"/>
+<rect x="309.5" y="346.5" width="7.7" height="25.5" fill="#34c38f" opacity=".28"/>
+<line x1="326.7" y1="301.7" x2="326.7" y2="316.6" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="322.8" y="303.7" width="7.7" height="7.3" rx="1" fill="#34c38f"/>
+<rect x="322.8" y="350.9" width="7.7" height="21.1" fill="#34c38f" opacity=".28"/>
+<line x1="340.0" y1="292.1" x2="340.0" y2="310.8" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="336.1" y="294.0" width="7.7" height="9.7" rx="1" fill="#34c38f"/>
+<rect x="336.1" y="354.8" width="7.7" height="17.2" fill="#34c38f" opacity=".28"/>
+<line x1="353.3" y1="278.4" x2="353.3" y2="294.6" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="349.5" y="284.9" width="7.7" height="9.1" rx="1" fill="#34c38f"/>
+<rect x="349.5" y="352.5" width="7.7" height="19.5" fill="#34c38f" opacity=".28"/>
+<line x1="366.7" y1="279.1" x2="366.7" y2="289.7" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="362.8" y="284.9" width="7.7" height="2.9" rx="1" fill="#ef5d68"/>
+<rect x="362.8" y="357.7" width="7.7" height="14.3" fill="#ef5d68" opacity=".28"/>
+<line x1="380.0" y1="279.2" x2="380.0" y2="288.2" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="376.1" y="281.5" width="7.7" height="6.2" rx="1" fill="#34c38f"/>
+<rect x="376.1" y="351.7" width="7.7" height="20.3" fill="#34c38f" opacity=".28"/>
+<line x1="393.3" y1="279.3" x2="393.3" y2="285.3" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="389.5" y="280.8" width="7.7" height="1.5" rx="1" fill="#34c38f"/>
+<rect x="389.5" y="358.4" width="7.7" height="13.6" fill="#34c38f" opacity=".28"/>
+<line x1="406.7" y1="277.4" x2="406.7" y2="286.6" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="402.8" y="280.8" width="7.7" height="1.5" rx="1" fill="#ef5d68"/>
+<rect x="402.8" y="355.9" width="7.7" height="16.1" fill="#ef5d68" opacity=".28"/>
+<line x1="420.0" y1="280.8" x2="420.0" y2="285.1" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="416.1" y="281.3" width="7.7" height="3.3" rx="1" fill="#ef5d68"/>
+<rect x="416.1" y="356.8" width="7.7" height="15.2" fill="#ef5d68" opacity=".28"/>
+<line x1="433.3" y1="268.6" x2="433.3" y2="289.1" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="429.5" y="272.3" width="7.7" height="12.2" rx="1" fill="#34c38f"/>
+<rect x="429.5" y="351.0" width="7.7" height="21.0" fill="#34c38f" opacity=".28"/>
+<line x1="446.7" y1="270.0" x2="446.7" y2="276.4" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="442.8" y="272.3" width="7.7" height="1.5" rx="1" fill="#34c38f"/>
+<rect x="442.8" y="353.4" width="7.7" height="18.6" fill="#34c38f" opacity=".28"/>
+<line x1="460.0" y1="265.4" x2="460.0" y2="272.8" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="456.1" y="266.0" width="7.7" height="6.3" rx="1" fill="#34c38f"/>
+<rect x="456.1" y="355.1" width="7.7" height="16.9" fill="#34c38f" opacity=".28"/>
+<line x1="473.3" y1="261.5" x2="473.3" y2="268.0" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="469.5" y="262.5" width="7.7" height="3.4" rx="1" fill="#34c38f"/>
+<rect x="469.5" y="358.6" width="7.7" height="13.4" fill="#34c38f" opacity=".28"/>
+<line x1="486.7" y1="251.8" x2="486.7" y2="269.8" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="482.8" y="253.9" width="7.7" height="8.7" rx="1" fill="#34c38f"/>
+<rect x="482.8" y="356.7" width="7.7" height="15.3" fill="#34c38f" opacity=".28"/>
+<line x1="500.0" y1="250.5" x2="500.0" y2="253.9" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="496.1" y="251.8" width="7.7" height="2.0" rx="1" fill="#34c38f"/>
+<rect x="496.1" y="353.0" width="7.7" height="19.0" fill="#34c38f" opacity=".28"/>
+<line x1="513.3" y1="247.9" x2="513.3" y2="258.4" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="509.5" y="249.3" width="7.7" height="2.5" rx="1" fill="#34c38f"/>
+<rect x="509.5" y="343.2" width="7.7" height="28.8" fill="#34c38f" opacity=".28"/>
+<line x1="526.7" y1="248.4" x2="526.7" y2="252.6" stroke="#ef5d68" stroke-width="1.3"/>
+<rect x="522.8" y="249.3" width="7.7" height="1.8" rx="1" fill="#ef5d68"/>
+<rect x="522.8" y="357.2" width="7.7" height="14.8" fill="#ef5d68" opacity=".28"/>
+<line x1="540.0" y1="246.8" x2="540.0" y2="252.1" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="536.1" y="249.1" width="7.7" height="2.0" rx="1" fill="#34c38f"/>
+<rect x="536.1" y="355.5" width="7.7" height="16.5" fill="#34c38f" opacity=".28"/>
+<line x1="553.3" y1="229.9" x2="553.3" y2="251.1" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="549.5" y="231.2" width="7.7" height="17.9" rx="1" fill="#34c38f"/>
+<rect x="549.5" y="358.0" width="7.7" height="14.0" fill="#34c38f" opacity=".28"/>
+<line x1="566.7" y1="227.8" x2="566.7" y2="241.0" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="562.8" y="228.1" width="7.7" height="3.2" rx="1" fill="#34c38f"/>
+<rect x="562.8" y="355.7" width="7.7" height="16.3" fill="#34c38f" opacity=".28"/>
+<line x1="580.0" y1="213.8" x2="580.0" y2="228.3" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="576.1" y="218.0" width="7.7" height="10.0" rx="1" fill="#34c38f"/>
+<rect x="576.1" y="352.9" width="7.7" height="19.1" fill="#34c38f" opacity=".28"/>
+<line x1="593.3" y1="203.5" x2="593.3" y2="224.2" stroke="#34c38f" stroke-width="1.3"/>
+<rect x="589.5" y="208.9" width="7.7" height="9.2" rx="1" fill="#34c38f"/>
+<rect x="589.5" y="356.5" width="7.7" height="15.5" fill="#34c38f" opacity=".28"/>
+<polyline points="140.0,238.6 153.3,243.9 166.7,248.8 180.0,255.0 193.3,260.1 206.7,264.0 220.0,269.1 233.3,273.5 246.7,277.9 260.0,282.6 273.3,288.1 286.7,293.3 300.0,298.3 313.3,302.1 326.7,303.6 340.0,304.3 353.3,303.9 366.7,302.7 380.0,299.3 393.3,295.0 406.7,290.6 420.0,287.3 433.3,283.4 446.7,280.7 460.0,278.3 473.3,275.2 486.7,271.7 500.0,268.1 513.3,264.1 526.7,259.9 540.0,257.0 553.3,251.9 566.7,247.1 580.0,241.6 593.3,235.9" fill="none" stroke="#f5c451" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+<rect x="24.0" y="400" width="139.0" height="112" rx="12" fill="#08183a" stroke="#1a3a70"/>
+<text x="38.0" y="426" fill="#a9b4c8" font-size="11.5" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Revenue growth</text>
+<text x="38.0" y="458" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">+14%</text>
+<circle cx="42.0" cy="489" r="4" fill="#34c38f"/><text x="52.0" y="493" fill="#34c38f" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Healthy</text>
+<rect x="175.0" y="400" width="139.0" height="112" rx="12" fill="#08183a" stroke="#1a3a70"/>
+<text x="189.0" y="426" fill="#a9b4c8" font-size="11.5" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Return on equity</text>
+<text x="189.0" y="458" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">18%</text>
+<circle cx="193.0" cy="489" r="4" fill="#34c38f"/><text x="203.0" y="493" fill="#34c38f" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Healthy</text>
+<rect x="326.0" y="400" width="139.0" height="112" rx="12" fill="#08183a" stroke="#1a3a70"/>
+<text x="340.0" y="426" fill="#a9b4c8" font-size="11.5" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Debt / equity</text>
+<text x="340.0" y="458" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">0.3</text>
+<circle cx="344.0" cy="489" r="4" fill="#34c38f"/><text x="354.0" y="493" fill="#34c38f" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Healthy</text>
+<rect x="477.0" y="400" width="139.0" height="112" rx="12" fill="#08183a" stroke="#1a3a70"/>
+<text x="491.0" y="426" fill="#a9b4c8" font-size="11.5" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">P/E ratio</text>
+<text x="491.0" y="458" fill="#ffffff" font-size="24" font-weight="800" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">22.5</text>
+<circle cx="495.0" cy="489" r="4" fill="#f5c451"/><text x="505.0" y="493" fill="#f5c451" font-size="11" font-weight="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Fair value</text>
+</svg>

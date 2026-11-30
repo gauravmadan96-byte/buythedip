@@ -1,0 +1,58 @@
+import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { Footer } from '@/components/Footer';
+import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleTagManager';
+import { JsonLd } from '@/components/JsonLd';
+import { NavBar } from '@/components/NavBar';
+import { UtmCapture } from '@/components/UtmCapture';
+import { WhatsAppWidget } from '@/components/WhatsAppWidget';
+import { organizationSchema, websiteSchema } from '@/lib/schema';
+import { site } from '@/lib/site';
+
+// Self-hosted at build time by next/font: no layout shift, no extra request to Google.
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name}: Free Stock Analysis Tools & Stock Market Education`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  // Each page sets its own canonical via buildMetadata(); no default here,
+  // so a page can never accidentally inherit the homepage canonical.
+  formatDetection: { telephone: false, email: false, address: false },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#050f24',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={inter.variable}>
+      <body className="flex min-h-screen flex-col font-sans">
+        <GoogleTagManagerNoScript />
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <NavBar />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <WhatsAppWidget />
+        <UtmCapture />
+        <GoogleTagManager />
+      </body>
+    </html>
+  );
+}
