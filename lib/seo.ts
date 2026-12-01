@@ -18,6 +18,10 @@ type PageSeo = {
   modifiedTime?: string;
   /** Use the title exactly as given, without the brand suffix. */
   absoluteTitle?: boolean;
+  /** hreflang alternates, e.g. { en: '/start-here', hi: '/hi/start-here' }. */
+  languages?: Record<string, string>;
+  /** Page language for Open Graph locale. */
+  lang?: 'en' | 'hi';
 };
 
 /**
@@ -34,6 +38,8 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
   absoluteTitle = false,
+  languages,
+  lang = 'en',
 }: PageSeo): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
@@ -42,7 +48,15 @@ export function buildMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(languages && {
+        languages: {
+          ...Object.fromEntries(Object.entries(languages).map(([k, v]) => [k === 'en' ? 'en-IN' : k === 'hi' ? 'hi-IN' : k, absoluteUrl(v)])),
+          'x-default': absoluteUrl(languages.en ?? path),
+        },
+      }),
+    },
     robots: index
       ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } }
       : { index: false, follow: true },
@@ -52,7 +66,7 @@ export function buildMetadata({
       siteName: site.name,
       title: fullTitle,
       description,
-      locale: site.locale,
+      locale: lang === 'hi' ? 'hi_IN' : site.locale,
       ...(images && { images }),
       ...(type === 'article' && { publishedTime, modifiedTime }),
     },

@@ -11,8 +11,8 @@ import { WhatsAppButton } from '@/components/WhatsAppWidget';
 import { learnTopics } from '@/lib/content/learn';
 import { staticPages } from '@/lib/content/pages';
 import { curatedWithSlugs, displayTicker } from '@/lib/content/stocks';
-import { formatDate, formatPct, formatPrice } from '@/lib/format';
-import { getHomeData, type HomeData, type Mover } from '@/lib/home';
+import { formatPct } from '@/lib/format';
+import { getHomeData, type HomeData } from '@/lib/home';
 import { webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -38,7 +38,7 @@ export default async function HomePage() {
       <JsonLd data={webPageSchema({ name: page.title, description: page.description, path: '/' })} />
       <Hero hero={data.hero} />
       <Toolkit featured={data.featured} />
-      {data.movers && <Movers movers={data.movers} />}
+      <Safety />
       <HowItWorks />
       <Learn />
       <Classes />
@@ -58,8 +58,8 @@ function Hero({ hero }: { hero: HomeData['hero'] }) {
       {/* soft aurora behind the headline */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.22),transparent)] blur-2xl" />
       <div className="container relative pb-4 pt-12 sm:pt-16">
-        <h1 className="max-w-5xl font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.03em] text-white [font-stretch:94%] sm:text-6xl lg:text-[4.25rem]">
-          Understand the Stock Market. Analyse Better. Learn Smarter.
+        <h1 className="max-w-4xl font-display text-[2.8rem] font-bold leading-[1.0] tracking-[-0.035em] text-white [font-stretch:94%] sm:text-7xl lg:text-[5.25rem]">
+          Invest safely. Understand what you own.
         </h1>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start lg:gap-14">
           <div className="order-2 lg:order-1">
@@ -78,14 +78,21 @@ function Hero({ hero }: { hero: HomeData['hero'] }) {
             </p>
           </div>
           <p className="order-1 text-lg leading-relaxed text-ink-muted lg:order-2 lg:pt-14">
-            Free fundamental and technical analysis for any NSE, BSE or US stock, with every number explained in plain language. No
-            sign-up needed.
+            Look up any NSE, BSE or US company and see, in plain language, what it does, how healthy it is and what could go wrong,
+            before you put money in. No tips, no sign-up.
           </p>
         </div>
       </div>
 
       {hero && (
         <div className="container relative pb-16 pt-8">
+          {hero.dip && (
+            <p className="mb-5 max-w-2xl text-ink-muted">
+              <span className="font-semibold text-white">Every market dips.</span> In the last year the {hero.label} fell{' '}
+              {Math.abs(hero.dip.depth * 100).toFixed(1)}% from its high, then recovered. Investors who understood what they owned could sit
+              through it calmly.
+            </p>
+          )}
           <div className="mb-2 flex items-baseline gap-3">
             <p className="font-display text-sm font-semibold text-white">{hero.label}</p>
             <p className="tabular-nums text-sm text-ink-muted">
@@ -113,9 +120,9 @@ function Toolkit({ featured }: { featured: HomeData['featured'] }) {
       <div className="container py-20">
         <div className="max-w-2xl">
           <h2 id="toolkit-heading" className="section-title">
-            Everything you need to judge a stock, free
+            Know a company before you own it
           </h2>
-          <p className="section-lead">Start with the business, then read the chart. Here is today’s example, built from live data.</p>
+          <p className="section-lead">Our tools explain a business the way a patient investor would look at it. Here is today’s example, built from real data.</p>
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-6">
@@ -203,8 +210,10 @@ function Toolkit({ featured }: { featured: HomeData['featured'] }) {
                     )}
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-ink-muted">Overall</dt>
-                    <dd className="font-semibold text-white">{featured.technical.bias}</dd>
+                    <dt className="text-ink-muted">Indicators</dt>
+                    <dd className="font-semibold text-white">
+                      {{ Bullish: 'Lean positive', Neutral: 'Mixed', Bearish: 'Lean negative' }[featured.technical.bias]}
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -251,58 +260,61 @@ function Toolkit({ featured }: { featured: HomeData['featured'] }) {
   );
 }
 
-/* ───────────────────────── Movers ───────────────────────── */
+/* ───────────────────────── Safety ───────────────────────── */
 
-function Movers({ movers }: { movers: NonNullable<HomeData['movers']> }) {
-  const maxAbs = Math.max(...[...movers.gainers, ...movers.losers].map((m) => Math.abs(m.changePercent)), 0.5);
+const SEBI_STUDY = 'https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf';
+
+const principles = [
+  { title: 'We explain. You decide.', body: 'No buy or sell calls, no target prices, no tip groups. We show you what the numbers mean so the decision is yours.' },
+  { title: 'Understand before you invest.', body: 'Know what the company sells, whether it earns real cash and how much debt it carries before a single rupee goes in.' },
+  { title: 'Patience over leverage.', body: 'Steady investing in businesses you understand has a far better record for beginners than options and intraday trading.' },
+];
+
+function Safety() {
   return (
-    <section className="container py-20" aria-labelledby="movers-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="container py-20" aria-labelledby="safety-heading">
+      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
-          <h2 id="movers-heading" className="section-title">
-            Today’s biggest moves
+          <h2 id="safety-heading" className="section-title">
+            Why we don’t give tips
           </h2>
-          <p className="section-lead">Among the most-followed stocks in India and the US. Open any one for a free analysis.</p>
+          <p className="section-lead">
+            Most people who chase quick trades lose money. SEBI’s own study of the derivatives market found that{' '}
+            <strong className="font-semibold text-white">87.7% of individual F&amp;O traders made a net loss in FY26</strong>, losing
+            ₹91,685 crore between them.
+          </p>
+          <p className="mt-3 text-xs text-ink-subtle">
+            Source:{' '}
+            <a href={SEBI_STUDY} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink-muted">
+              SEBI, Profitability of Individual Traders in the Equity Derivatives Segment (FY25–FY26)
+            </a>
+          </p>
+          <ul className="mt-10 space-y-6">
+            {principles.map((p) => (
+              <li key={p.title} className="border-l-2 border-sea/60 pl-5">
+                <h3 className="text-lg font-semibold text-white">{p.title}</h3>
+                <p className="mt-1 text-ink-muted">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="text-xs text-ink-subtle">Prices delayed, as of {formatDate(movers.asOf, true)}</p>
-      </div>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <MoverList title="Rising" items={movers.gainers} maxAbs={maxAbs} />
-        <MoverList title="Falling" items={movers.losers} maxAbs={maxAbs} />
+        <div className="relative rounded-[2rem] border border-navy-700/70 bg-navy p-8 sm:p-10">
+          <p className="font-display text-[5.5rem] font-bold leading-none tracking-[-0.04em] text-down sm:text-[7rem]">
+            9<span className="text-ink-subtle">/</span>10
+          </p>
+          <p className="mt-4 max-w-sm text-lg text-white">individual F&amp;O traders lost money in FY26.</p>
+          <div className="mt-8 grid w-full max-w-[220px] grid-cols-10 gap-1" aria-hidden="true">
+            {Array.from({ length: 100 }).map((_, i) => (
+              <span key={i} className={cn('aspect-square rounded-full', i < 88 ? 'bg-down/70' : 'bg-sea-light')} />
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-ink-subtle">Each dot is 1% of traders. Green dots made a profit.</p>
+          <ButtonLink href="/start-here" className="mt-8 w-full rounded-full sm:w-auto">
+            New to investing? Start here
+          </ButtonLink>
+        </div>
       </div>
     </section>
-  );
-}
-
-function MoverList({ title, items, maxAbs }: { title: string; items: Mover[]; maxAbs: number }) {
-  return (
-    <div className="rounded-3xl border border-navy-700/70 bg-navy p-3">
-      <h3 className="px-3 pb-2 pt-3 text-sm font-semibold text-ink-muted">{title}</h3>
-      <ul>
-        {items.map((m) => {
-          const up = m.changePercent >= 0;
-          return (
-            <li key={m.slug}>
-              <Link href={`/fundamental-analysis/${m.slug}`} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 rounded-2xl px-3 py-3 transition-colors hover:bg-navy-800">
-                <span className="min-w-0">
-                  <span className="block truncate font-medium text-white">{m.name}</span>
-                  <span className="text-xs text-ink-subtle">
-                    {m.ticker} · {formatPrice(m.price, m.currency)}
-                  </span>
-                </span>
-                <span className={cn('text-right font-semibold tabular-nums', up ? 'text-sea-light' : 'text-down')}>
-                  {up ? '+' : ''}
-                  {m.changePercent.toFixed(2)}%
-                </span>
-                <span className="col-span-2 h-1 overflow-hidden rounded-full bg-navy-800">
-                  <span className={cn('block h-full rounded-full', up ? 'bg-sea-light/70' : 'bg-down/70')} style={{ width: `${(Math.abs(m.changePercent) / maxAbs) * 100}%` }} />
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
   );
 }
 
@@ -418,6 +430,10 @@ function Classes() {
 
 const faqs = [
   {
+    q: 'Do you give stock tips or buy/sell calls?',
+    a: 'No. We never tell you what to buy or sell, and we don’t run tip groups. Our tools and classes teach you how to read a company and its risks so you can make your own decisions.',
+  },
+  {
     q: 'Is the stock analysis really free?',
     a: 'Yes. Every analysis summary and chart is free with no sign-up. To download the full PDF research report, we ask for your name, mobile number and email.',
   },
@@ -432,6 +448,10 @@ const faqs = [
   {
     q: 'How is the fundamental score calculated?',
     a: 'Eight checks across growth, profitability, financial health and valuation, each worth up to 12.5 points. The thresholds are listed in every PDF report, and checks without reliable data are left out rather than guessed.',
+  },
+  {
+    q: 'I opened a demat account but never invested. Where do I begin?',
+    a: 'Start with our step-by-step roadmap. It covers what to learn first, how to check a company and the common mistakes to avoid. It’s also available in Hindi.',
   },
   {
     q: 'Is this investment advice?',
@@ -473,7 +493,7 @@ function FinalCta() {
       <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[900px] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.25),transparent)] blur-2xl" />
       <div className="container relative py-24 text-center">
         <h2 id="cta-heading" className="mx-auto max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
-          Which stock are you curious about?
+          Curious about a company you own, or want to?
         </h2>
         <div className="mx-auto mt-10 max-w-2xl text-left">
           <StockSearch />

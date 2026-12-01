@@ -152,3 +152,16 @@
     }
   }
 }
+
+/* Hindi pages: Devanagari typeface for everything, slightly roomier lines */
+@layer base {
+  .lang-hi,
+  .lang-hi :is(h1, h2, h3, p, li, a, span, label, button) {
+    font-family: var(--font-hi), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+  .lang-hi p,
+  .lang-hi li {
+    line-height: 1.85;
+  }
+}

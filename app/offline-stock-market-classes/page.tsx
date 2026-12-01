@@ -34,7 +34,7 @@ export default function OfflineClassesPage() {
         { name: 'Home', path: '/' },
         { name: 'Offline Classes', path: page.path },
       ]}
-      intro="Classroom training that takes you from stock market basics to analysing companies and charts on your own, with an instructor to guide you and live market practice in every module."
+      intro="Classroom training for people who want to invest with confidence: understand how companies work, read their numbers, manage risk and avoid the mistakes that cost beginners money. No tips, no shortcuts."
     >
       {courseReady && <JsonLd data={courseSchema({ name: c.name, description: page.description, path: page.path })} />}
 
@@ -44,7 +44,8 @@ export default function OfflineClassesPage() {
           <h2 className="section-title">Learn the stock market the practical way</h2>
           <p className="section-lead">
             Free tools and articles are a great start, but many people learn faster with structure and someone to ask. Our offline
-            course turns the same analysis you see on this website into a skill you can apply yourself.
+            course turns the same analysis you see on this website into a skill you can apply yourself, so you invest in businesses you
+            understand instead of following tips.
           </p>
           <dl className="mt-8 grid grid-cols-2 gap-4">
             {details.map(([k, v]) => (

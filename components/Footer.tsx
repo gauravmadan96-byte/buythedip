@@ -9,6 +9,8 @@ const toolLinks = [
 ];
 
 const companyLinks = [
+  { label: 'Start here', href: '/start-here' },
+  { label: 'हिंदी में पढ़ें', href: '/hi/start-here' },
   { label: 'Offline Classes', href: '/offline-stock-market-classes' },
   { label: 'Contact Us', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -25,7 +27,7 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-            Free stock analysis tools and practical stock market education for beginners and serious learners.
+            Helping first-time investors understand what they own, with free plain-language analysis and practical education. No tips, ever.
           </p>
         </div>
 

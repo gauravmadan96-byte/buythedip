@@ -28,7 +28,7 @@ export function TickerTape() {
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((d) => {
           if (!alive) return;
-          setItems([...d.indices, ...d.stocks.map((s: Item & { slug: string }) => ({ ...s }))]);
+          setItems(d.indices);
           setFailed(false);
         })
         .catch(() => alive && setFailed(true));
@@ -44,7 +44,8 @@ export function TickerTape() {
 
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {(items ?? []).map((it) => {
+      {/* repeat short lists so the tape always fills wide screens */}
+      {(items && items.length < 10 ? [...items, ...items] : (items ?? [])).map((it, idx) => {
         const up = (it.changePercent ?? 0) >= 0;
         const body = (
           <>
@@ -58,7 +59,7 @@ export function TickerTape() {
           </>
         );
         return (
-          <li key={it.label} className="flex items-center border-r border-navy-700/60 px-5">
+          <li key={`${it.label}-${idx}`} className="flex items-center border-r border-navy-700/60 px-5">
             {it.slug ? (
               <Link href={`/fundamental-analysis/${it.slug}`} tabIndex={hidden ? -1 : undefined} className="flex items-center gap-2 py-2 hover:opacity-80">
                 {body}
@@ -73,7 +74,7 @@ export function TickerTape() {
   );
 
   return (
-    <div className="tape relative h-9 overflow-hidden border-b border-navy-700/60 bg-navy-950 text-[13px]" aria-label="Live market prices">
+    <div className="tape relative h-9 overflow-hidden border-b border-navy-700/60 bg-navy-950 text-[13px]" aria-label="Market indices">
       {items ? (
         <div className="tape-track flex w-max animate-marquee">
           {row(false)}

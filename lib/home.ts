@@ -3,11 +3,9 @@ import { analyseFundamentals, type FundamentalReport } from './analysis/fundamen
 import { maxDrawdown, type Drawdown } from './analysis/drawdown';
 import { analyseTechnicals, type TechnicalReport } from './analysis/technical';
 import { HERO_INDEX } from './content/market';
-import { curatedWithSlugs, displayTicker } from './content/stocks';
+import { curatedWithSlugs } from './content/stocks';
 import { getCandles, getCompany, getQuotes } from './market';
 import type { Candle, CompanyData } from './market/types';
-
-export type Mover = { name: string; ticker: string; slug: string; price: number; changePercent: number; currency: string };
 
 export type HomeData = {
   hero: { candles: Candle[]; dip: Drawdown | null; label: string; last: number; changePercent: number | null } | null;
@@ -18,7 +16,6 @@ export type HomeData = {
     closes: number[];
     slug: string;
   } | null;
-  movers: { gainers: Mover[]; losers: Mover[]; asOf: string } | null;
 };
 
 /** Rotates the featured stock daily across the Indian popular list. */
@@ -38,7 +35,7 @@ export async function getHomeData(): Promise<HomeData> {
     getCandles(HERO_INDEX.symbol, '1d'),
     getCompany(feat.symbol),
     getCandles(feat.symbol, '1d'),
-    getQuotes([HERO_INDEX.symbol, ...curatedWithSlugs.map((s) => s.symbol)]),
+    getQuotes([HERO_INDEX.symbol]),
   ]);
 
   let hero: HomeData['hero'] = null;
@@ -66,20 +63,5 @@ export async function getHomeData(): Promise<HomeData> {
     };
   }
 
-  let movers: HomeData['movers'] = null;
-  if (quotesRes.status === 'fulfilled') {
-    const bySymbol = new Map(quotesRes.value.map((q) => [q.symbol, q]));
-    const list: Mover[] = curatedWithSlugs.flatMap((s) => {
-      const q = bySymbol.get(s.symbol);
-      return q && q.changePercent != null
-        ? [{ name: s.name, ticker: displayTicker(s.symbol), slug: s.slug, price: q.price, changePercent: q.changePercent, currency: q.currency }]
-        : [];
-    });
-    if (list.length >= 6) {
-      const sorted = [...list].sort((a, b) => b.changePercent - a.changePercent);
-      movers = { gainers: sorted.slice(0, 4), losers: sorted.slice(-4).reverse(), asOf: new Date().toISOString() };
-    }
-  }
-
-  return { hero, featured, movers };
+  return { hero, featured };
 }

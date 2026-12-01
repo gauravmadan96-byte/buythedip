@@ -20,6 +20,17 @@ Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS. Every
 | **SEO** | SSR/static HTML, unique titles/descriptions, canonicals, Open Graph & Twitter cards, JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, Article, Course), sitemap index + child sitemaps, robots.txt, breadcrumbs, 404 handling, 308 redirects, `noindex` for thin/incomplete pages. |
 | **Analytics** | Google Tag Manager with dataLayer events: `stock_search`, `pdf_download_click`, `lead_form_submit`, `whatsapp_click`, `offline_enquiry`. Search Console and Bing verification via env vars. |
 
+## Positioning
+
+**Invest safely. Understand what you own.** The site explains companies in plain language and never gives tips, buy/sell calls or price targets. It's aimed at first-time investors, including the many people who have opened a demat account but never invested, and at Tier 2/3 cities, with Hindi pages.
+
+- `/start-here` (and `/hi/start-here`): a step-by-step roadmap with an interactive "before your first stock" checklist.
+- Hindi guides at `/hi/learn/*` (stock market basics, fundamental analysis, risk management), with hreflang links. Add more in `lib/content/guides-hi.ts`.
+- The ticker tape shows indices only, not individual stocks.
+- **Ask about this stock** (on every fundamental report): preset questions are answered from the report's data. Requests for advice, targets or predictions are always declined (`lib/assistant/intents.ts`, unit-tested). Free-text questions use Claude only if `ANTHROPIC_API_KEY` is set, with a system prompt that forbids recommendations.
+
+> SEBI's rules on educators using recent market data (30-day lag, effective 1 July 2026) may apply to this business. Get a compliance opinion before launch.
+
 ## Design & experience
 
 - **Live hero:** a year of real Nifty 50 closes draws itself on load, with the year's biggest dip and the recovery since marked on the chart. It's pure SVG and CSS, so it adds no JavaScript.

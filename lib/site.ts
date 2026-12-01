@@ -17,9 +17,9 @@ export const site = {
   name: 'Buy The Dip',
   shortName: 'BuyTheDip',
   url: rawUrl.replace(/\/+$/, ''),
-  tagline: 'Understand the Stock Market. Analyse Better. Learn Smarter.',
+  tagline: 'Invest safely. Understand what you own.',
   description:
-    'Free fundamental and technical stock analysis tools with beginner-friendly explanations, stock market learning guides and offline classroom training.',
+    'Understand what you own before you invest. Free plain-language analysis of NSE, BSE and US stocks, beginner guides and offline investing classes. No tips, no sign-up.',
   locale: 'en_IN',
   language: 'en-IN',
   // TODO: replace with the real logo at /public/logo.png (square, ≥ 512px)

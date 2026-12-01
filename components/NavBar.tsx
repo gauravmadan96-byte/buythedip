@@ -75,8 +75,8 @@ export function NavBar() {
             <span className="hidden sm:inline">Search stocks</span>
             <kbd className="hidden rounded-md border border-navy-700 bg-navy-950 px-1.5 py-0.5 text-[11px] text-ink-subtle md:inline">⌘K</kbd>
           </button>
-          <ButtonLink href="/offline-stock-market-classes" size="sm" className="hidden rounded-full lg:inline-flex">
-            Join a class
+          <ButtonLink href="/start-here" size="sm" className="hidden rounded-full lg:inline-flex">
+            Start here
           </ButtonLink>
           <button
             type="button"
@@ -109,8 +109,8 @@ export function NavBar() {
               </li>
             ))}
             <li className="pt-8">
-              <ButtonLink href="/offline-stock-market-classes" size="lg" className="w-full rounded-full">
-                Join a class
+              <ButtonLink href="/start-here" size="lg" className="w-full rounded-full">
+                Start here: new to investing
               </ButtonLink>
             </li>
           </ul>

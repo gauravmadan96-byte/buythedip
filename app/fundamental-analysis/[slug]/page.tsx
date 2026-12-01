@@ -8,6 +8,7 @@ import { DataNotice } from '@/components/stock/DataNotice';
 import { FinancialsChart } from '@/components/stock/FinancialsChart';
 import { RelatedStocks } from '@/components/stock/RelatedStocks';
 import { SectionNav } from '@/components/stock/SectionNav';
+import { StockAssistant } from '@/components/stock/StockAssistant';
 import { StockHeader } from '@/components/stock/StockHeader';
 import { MetricCard, ProgressBar, ScoreGauge } from '@/components/stock/ui';
 import { ButtonLink } from '@/components/ui/Button';
@@ -124,6 +125,7 @@ export default async function StockFundamentalPage({ params }: Props) {
         items={[
           { id: 'overview', label: 'Overview' },
           { id: 'metrics', label: 'Key metrics' },
+          { id: 'ask', label: 'Ask a question' },
           { id: 'performance', label: 'Performance & risks' },
           { id: 'report', label: 'Full report' },
           { id: 'related', label: 'Related stocks' },
@@ -207,6 +209,11 @@ export default async function StockFundamentalPage({ params }: Props) {
               <MetricCard key={mm.key} label={g.label} value={value} sub={sub} rating={mm.rating} insight={mm.insight} what={g.what} why={g.why} />
             ))}
           </div>
+        </section>
+
+        {/* ── Ask ── */}
+        <section id="ask" className="scroll-mt-32" aria-labelledby="ask-heading">
+          <StockAssistant symbol={quote.symbol} companyName={quote.name} />
         </section>
 
         {/* ── Financial performance ── */}

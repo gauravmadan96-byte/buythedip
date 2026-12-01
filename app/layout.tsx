@@ -21,7 +21,7 @@ const display = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', varia
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: Free Stock Analysis Tools & Stock Market Education`,
+    default: `${site.name}: Invest Safely and Understand What You Own`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

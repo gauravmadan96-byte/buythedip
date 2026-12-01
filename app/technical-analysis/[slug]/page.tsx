@@ -49,6 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+const biasText: Record<Bias, string> = { Bullish: 'lean positive', Neutral: 'are mixed', Bearish: 'lean negative' };
+
 const biasStyle: Record<Bias, string> = {
   Bullish: 'text-sea-light bg-sea/15 border-sea/30',
   Neutral: 'text-ink-muted bg-navy-700/50 border-navy-700',
@@ -131,11 +133,11 @@ export default async function StockTechnicalPage({ params }: Props) {
                   <h2 id="summary-heading" className="text-lg font-bold text-white">
                     Technical summary
                   </h2>
-                  <span className={cn('rounded-full border px-3 py-0.5 text-xs font-semibold', biasStyle[report.bias])}>{report.bias} bias</span>
+                  <span className={cn('rounded-full border px-3 py-0.5 text-xs font-semibold', biasStyle[report.bias])}>Indicators {biasText[report.bias]}</span>
                 </div>
                 <p className="mt-4 leading-relaxed text-ink-muted">{report.summary}</p>
                 <p className="mt-3 text-xs text-ink-subtle">
-                  Based on daily candles up to {report.lastTime}. This describes what the indicators show. It is not a buy or sell recommendation.
+                  Based on daily candles up to {report.lastTime}. This describes what the indicators show about past prices. It is not a prediction or a buy or sell recommendation.
                 </p>
               </div>
               <div className="card p-6">

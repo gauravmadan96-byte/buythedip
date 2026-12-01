@@ -32,7 +32,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.1, maxWidth: 980 }}>{site.tagline}</div>
-          <div style={{ fontSize: 30, color: '#a9b4c8' }}>Free fundamental &amp; technical stock analysis · Stock market guides · Offline classes</div>
+          <div style={{ fontSize: 30, color: '#a9b4c8' }}>Free stock analysis in plain language · Beginner guides · Offline classes · No tips</div>
         </div>
         <div style={{ height: 8, width: 160, background: '#1b9c6b', borderRadius: 4 }} />
       </div>

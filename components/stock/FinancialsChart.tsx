@@ -31,7 +31,7 @@ export function FinancialsChart({ history, currency }: { history: AnnualFinancia
   return (
     <figure>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-labelledby="fin-chart-title">
-        <title id="fin-chart-title">Revenue (bars) and net profit (line) for the last {rows.length} fiscal years</title>
+        <title id="fin-chart-title">{`Revenue (bars) and net profit (line) for the last ${rows.length} fiscal years`}</title>
         <line x1={padL} x2={W - padR} y1={y(0)} y2={y(0)} stroke="#1a3a70" />
         {rows.map((r, i) => {
           const x = padL + slot * (i + 0.5);

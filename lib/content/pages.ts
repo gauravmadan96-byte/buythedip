@@ -20,9 +20,9 @@ export type StaticPage = {
 export const staticPages = {
   home: {
     path: '/',
-    title: 'Free Stock Analysis Tools & Stock Market Education',
+    title: 'Invest Safely: Free Stock Analysis & Investing Education',
     description:
-      'Analyse any stock for free with fundamental and technical analysis tools, learn the stock market with beginner-friendly guides, and explore offline classroom training.',
+      'Understand what you own before you invest. Free plain-language analysis of any NSE, BSE or US stock, beginner guides and offline investing classes. No tips, no sign-up.',
     indexable: true,
     changeFrequency: 'weekly',
     priority: 1,
@@ -48,6 +48,16 @@ export const staticPages = {
     priority: 0.9,
     lastModified: '2026-12-01',
   },
+  start: {
+    path: '/start-here',
+    title: 'Start Investing Safely: A Beginner’s Roadmap',
+    description:
+      'Opened a demat account but never invested? A step-by-step roadmap to your first investment: what to learn, how to check a company and the mistakes to avoid.',
+    indexable: true,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+    lastModified: '2026-12-01',
+  },
   learn: {
     path: '/learn',
     title: 'Learn the Stock Market: Free Guides for Beginners',
@@ -62,7 +72,7 @@ export const staticPages = {
     path: '/offline-stock-market-classes',
     title: 'Offline Stock Market Classes',
     description:
-      'Classroom stock market training covering fundamental analysis, technical analysis and risk management, with live practice and instructor guidance. Enquire today.',
+      'Offline classes for beginners who want to invest safely: understand companies, read financial numbers and manage risk, with an instructor. No tips, no shortcuts.',
     indexable: true, // flip to false if you'd rather hide it until course details are final
     changeFrequency: 'monthly',
     priority: 0.8,

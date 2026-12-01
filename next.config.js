@@ -17,6 +17,8 @@ const nextConfig = {
       { source: '/offline', destination: '/offline-stock-market-classes', permanent: true },
       { source: '/offline-classes', destination: '/offline-stock-market-classes', permanent: true },
       { source: '/contact-us', destination: '/contact', permanent: true },
+      { source: '/hi', destination: '/hi/start-here', permanent: false },
+      { source: '/hi/learn', destination: '/hi/start-here', permanent: false },
     ];
   },
 
