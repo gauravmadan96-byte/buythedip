@@ -21,7 +21,7 @@ export function WhatsAppWidget() {
       rel="noopener noreferrer"
       onClick={() => track({ event: 'whatsapp_click', page: pathname })}
       aria-label="Chat with us on WhatsApp"
-      className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg shadow-black/30 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6 sm:px-5"
+      className="fixed bottom-4 right-4 z-50 hidden items-center sm:inline-flex gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-lg shadow-black/30 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 sm:right-6 sm:px-5"
       style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
     >
       <ChatIcon className="h-6 w-6" />

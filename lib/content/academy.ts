@@ -73,27 +73,69 @@ export const modules = [
   {
     title: 'Market foundations',
     desc: 'How exchanges, brokers, order types and market hours work. Equity, F&O and the risks of each, explained plainly.',
+    topics: ['How NSE and BSE work', 'Demat, trading account and brokers', 'Order types: market, limit, stop-loss', 'Equity, futures and options: what each risks', 'Market hours, circuits and settlement'],
   },
   {
     title: 'Price action & technical analysis',
     desc: 'Candlesticks, trend, support and resistance, volume, moving averages, RSI and MACD, practised on live charts.',
+    topics: ['Reading candlesticks and chart patterns', 'Trend, support and resistance', 'Volume and price action', 'Moving averages, RSI, MACD, Bollinger Bands', 'Multiple-timeframe analysis'],
   },
   {
     title: 'Fundamental analysis',
     desc: 'Reading financial statements, growth and debt, valuation ratios, and judging whether a business is worth owning.',
+    topics: ['Profit & loss, balance sheet, cash flow', 'Growth, margins and debt', 'P/E, P/B, ROE and ROCE', 'Reading annual reports and results', 'Building a long-term watchlist'],
   },
   {
     title: 'Risk management',
     desc: 'Position sizing, stop-losses, risk-reward and capital protection. The module most traders skip and later regret.',
+    topics: ['How much to risk per trade', 'Position sizing and stop-loss placement', 'Risk-reward and win rate', 'Drawdowns and capital protection', 'Avoiding over-trading and leverage traps'],
   },
   {
     title: 'Your trading system',
     desc: 'Turn what you have learned into written rules for entry, exit and sizing, then test them before risking money.',
+    topics: ['Writing entry and exit rules', 'Back-testing and paper trading', 'Choosing your style: intraday, swing or positional', 'Trade checklists', 'Reviewing and improving the system'],
   },
   {
     title: 'Psychology & live mentorship',
     desc: 'Journaling, review sessions and live-market practice with Ritesh sir until following your plan becomes habit.',
+    topics: ['Fear, greed and revenge trading', 'Keeping a trade journal', 'Weekly reviews with your mentor', 'Live-market practice sessions', 'Building a daily routine'],
   },
+];
+
+/** Short facts about how the program is delivered. Only list what is true. */
+export const highlights = [
+  { title: 'Classroom sessions', desc: 'Learn face to face at our centre' },
+  { title: 'Live-market practice', desc: 'Apply concepts during market hours' },
+  { title: 'Doubt support', desc: 'Ask Ritesh sir and the team anytime' },
+  { title: 'Trade journal reviews', desc: 'Your trades checked by a mentor' },
+];
+
+export const personas = [
+  { title: 'Never traded before', desc: 'You opened a demat account but don’t know where to start, and you don’t want to learn by losing money.' },
+  { title: 'Trading, but inconsistent', desc: 'You’ve made some trades, but wins and losses feel random. You want a process you can repeat.' },
+  { title: 'Working professionals', desc: 'You want to manage your own investments and trade part-time with clear rules, not screen-watching all day.' },
+  { title: 'Students & graduates', desc: 'You want to understand markets properly early on, and build skills that last a lifetime.' },
+];
+
+/** How we compare with the ways most people try to learn. */
+export const comparison = {
+  columns: ['Buy The Dip mentorship', 'Tip groups / Telegram', 'Self-learning on YouTube'],
+  rows: [
+    { label: 'Teaches you to analyse on your own', values: [true, false, 'Partly'] },
+    { label: 'Structured syllabus in the right order', values: [true, false, false] },
+    { label: 'Risk management at the centre', values: [true, false, 'Rarely'] },
+    { label: 'Mentor reviews your trades', values: [true, false, false] },
+    { label: 'Live-market practice', values: [true, false, false] },
+    { label: 'No buy/sell calls or tips', values: [true, false, 'Varies'] },
+  ] as { label: string; values: (boolean | string)[] }[],
+};
+
+/** Admission process: a real sequence. */
+export const admissionSteps = [
+  { title: 'Book a free demo', desc: 'Fill the short form or message us on WhatsApp.' },
+  { title: 'Attend the demo class', desc: 'Meet Ritesh sir, see how a class works and ask your questions.' },
+  { title: 'Choose your batch', desc: 'Pick a batch timing that fits your schedule and complete enrolment.' },
+  { title: 'Start learning', desc: 'Get your schedule, set up your charts and begin Module 1.' },
 ];
 
 export const philosophy = [

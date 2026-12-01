@@ -2,7 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   academyFaqs,
+  admissionSteps,
   centre,
+  comparison,
+  highlights,
+  personas,
   mentor,
   modules,
   philosophy,
@@ -158,26 +162,176 @@ export function ProgramSection({ showLink = true }: { showLink?: boolean }) {
   );
 }
 
-/* ───────── Learning journey ───────── */
+/* ───────── Learning journey / curriculum ───────── */
 
-export function Journey({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
+export function Journey({ tone = 'dark', title = 'Six modules, in the order that works' }: { tone?: 'dark' | 'light'; title?: string }) {
   const dark = tone === 'dark';
   return (
-    <section className={dark ? 'bg-navy-950' : 'bg-soft text-navy'} aria-labelledby="journey-heading">
+    <section id="curriculum" className={cn('scroll-mt-20', dark ? 'bg-navy-950' : 'bg-soft text-navy')} aria-labelledby="journey-heading">
       <div className="container py-20 sm:py-24">
-        <SectionHead id="journey-heading" tone={tone} title="Six modules, in the order that works" lead="Each module builds on the last. You practise every concept on live charts before moving on." />
-        <ol className="relative mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead id="journey-heading" tone={tone} title={title} lead="Each module builds on the last. Open a module to see what it covers." />
+          <BrochureDownload variant={dark ? 'outline' : 'light'} label="Download full syllabus" />
+        </div>
+        <ol className={cn('mt-12 divide-y border-y', dark ? 'divide-navy-700 border-navy-700' : 'divide-navy/10 border-navy/10')}>
           {modules.map((m, i) => (
-            <li key={m.title} className="relative">
-              <div className="flex items-center gap-4">
-                <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-display text-lg font-bold', dark ? 'border-gold/50 text-gold' : 'border-gold-deep/40 text-gold-deep')}>{i + 1}</span>
-                <span className={cn('h-px flex-1', dark ? 'bg-navy-700' : 'bg-navy/10')} aria-hidden="true" />
-              </div>
-              <h3 className={cn('mt-5 font-display text-xl font-semibold', dark ? 'text-white' : 'text-navy')}>{m.title}</h3>
-              <p className={cn('mt-2 leading-relaxed', dark ? 'text-ink-muted' : 'text-navy/70')}>{m.desc}</p>
+            <li key={m.title}>
+              <details className="faq group" open={i === 0}>
+                <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-start gap-5 py-6 marker:hidden sm:gap-8">
+                  <span className={cn('flex h-11 w-11 items-center justify-center rounded-full border font-display text-lg font-bold', dark ? 'border-gold/50 text-gold' : 'border-gold-deep/40 text-gold-deep')}>{i + 1}</span>
+                  <span>
+                    <span className={cn('block font-display text-xl font-semibold', dark ? 'text-white' : 'text-navy')}>{m.title}</span>
+                    <span className={cn('mt-1 block max-w-2xl leading-relaxed', dark ? 'text-ink-muted' : 'text-navy/70')}>{m.desc}</span>
+                  </span>
+                  <span className="relative mt-3 h-4 w-4 shrink-0" aria-hidden="true">
+                    <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 bg-gold" />
+                    <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 bg-gold transition-transform duration-300 group-open:rotate-90" />
+                  </span>
+                </summary>
+                <ul className="grid gap-x-8 gap-y-2.5 pb-7 pl-16 sm:grid-cols-2 sm:pl-[4.75rem]">
+                  {m.topics.map((t) => (
+                    <li key={t} className={cn('flex gap-2.5 text-[15px]', dark ? 'text-ink-muted' : 'text-navy/75')}>
+                      <CheckIcon className={cn('mt-0.5 h-4 w-4 shrink-0', dark ? 'text-sea-light' : 'text-sea-deep')} />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Program highlights strip ───────── */
+
+export function Highlights() {
+  return (
+    <section className="border-y border-navy-700/60 bg-navy" aria-label="Program highlights">
+      <ul className="container grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
+        {highlights.map((h) => (
+          <li key={h.title} className="flex items-start gap-3 pr-4">
+            <span className="mt-1 h-2 w-2 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+            <span>
+              <span className="block font-semibold text-white">{h.title}</span>
+              <span className="block text-sm text-ink-muted">{h.desc}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ───────── Who is this for ───────── */
+
+export function Personas() {
+  return (
+    <section className="bg-soft text-navy" aria-labelledby="personas-heading">
+      <div className="container py-20 sm:py-24">
+        <SectionHead id="personas-heading" tone="light" title="Is this program for you?" lead="Our students come from very different starting points. Most fit one of these." />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {personas.map((p, i) => (
+            <div key={p.title} className="relative overflow-hidden rounded-3xl bg-white p-7">
+              <span className={cn('absolute inset-x-0 top-0 h-1', i % 2 ? 'bg-sea' : 'bg-gold')} aria-hidden="true" />
+              <h3 className="font-display text-xl font-semibold">{p.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-navy/70">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Comparison ───────── */
+
+function Cell({ v, highlight }: { v: boolean | string; highlight?: boolean }) {
+  if (v === true)
+    return (
+      <span className={cn('inline-flex h-7 w-7 items-center justify-center rounded-full', highlight ? 'bg-sea text-navy-950' : 'bg-sea/15 text-sea-light')}>
+        <CheckIcon className="h-4 w-4" />
+        <span className="sr-only">Yes</span>
+      </span>
+    );
+  if (v === false)
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-down/15 text-[#ff5a5d]" aria-label="No">
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </span>
+    );
+  return <span className="text-sm text-ink-muted">{v}</span>;
+}
+
+export function Comparison() {
+  return (
+    <section className="bg-navy" aria-labelledby="compare-heading">
+      <div className="container py-20 sm:py-24">
+        <SectionHead id="compare-heading" title="Why not just follow tips or watch videos?" lead="Both are cheaper today and expensive later. Here’s the difference." />
+        <div className="mt-12 overflow-x-auto rounded-3xl border border-navy-700">
+          <table className="w-full min-w-[640px] text-left">
+            <caption className="sr-only">Comparison of Buy The Dip mentorship with tip groups and self-learning</caption>
+            <thead>
+              <tr className="border-b border-navy-700">
+                <th scope="col" className="p-5 text-sm font-medium text-ink-subtle">
+                  <span className="sr-only">Feature</span>
+                </th>
+                {comparison.columns.map((c, i) => (
+                  <th key={c} scope="col" className={cn('p-5 text-center font-display text-base font-semibold', i === 0 ? 'bg-sea/10 text-sea-light' : 'text-ink-muted')}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-navy-700/70">
+              {comparison.rows.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row" className="p-5 font-medium text-white">
+                    {r.label}
+                  </th>
+                  {r.values.map((v, i) => (
+                    <td key={i} className={cn('p-5 text-center', i === 0 && 'bg-sea/10')}>
+                      <Cell v={v} highlight={i === 0} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Admission process ───────── */
+
+export function Admission() {
+  return (
+    <section className="bg-soft text-navy" aria-labelledby="admission-heading">
+      <div className="container py-20 sm:py-24">
+        <SectionHead id="admission-heading" tone="light" title="How to join" lead="Four steps, starting with a free demo. No payment until you’ve seen a class." />
+        <ol className="mt-12 grid gap-6 md:grid-cols-4">
+          {admissionSteps.map((st, i) => (
+            <li key={st.title} className="relative">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-display font-bold text-gold">{i + 1}</span>
+                {i < admissionSteps.length - 1 && <span className="hidden h-px flex-1 bg-navy/15 md:block" aria-hidden="true" />}
+              </div>
+              <h3 className="mt-4 font-display text-lg font-semibold">{st.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-navy/70">{st.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10">
+          <a href="#enrol" className="inline-flex h-12 items-center rounded-full bg-sea px-7 font-semibold text-navy-950 hover:bg-sea-dark">
+            Start with a free demo
+          </a>
+        </div>
       </div>
     </section>
   );

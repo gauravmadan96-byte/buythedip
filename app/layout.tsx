@@ -6,6 +6,8 @@ import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleT
 import { JsonLd } from '@/components/JsonLd';
 import { CommandPalette } from '@/components/CommandPalette';
 import { NavBar } from '@/components/NavBar';
+import { AnnouncementBar } from '@/components/academy/AnnouncementBar';
+import { MobileCtaBar } from '@/components/academy/MobileCtaBar';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { UtmCapture } from '@/components/UtmCapture';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
@@ -45,15 +47,17 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${geist.variable} ${display.variable}`}>
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="flex min-h-screen flex-col pb-[76px] font-sans sm:pb-0">
         <GoogleTagManagerNoScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <AnnouncementBar />
         <NavBar />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
         <WhatsAppWidget />
+        <MobileCtaBar />
         <CommandPalette />
         <UtmCapture />
         <SmoothScroll />

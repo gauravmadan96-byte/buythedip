@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import {
   AcademyFaq,
+  Admission,
+  Comparison,
+  Highlights,
+  Personas,
   CentreGallery,
   Credentials,
   EnrolSection,
@@ -12,7 +16,6 @@ import {
   SectionHead,
   Testimonials,
   Videos,
-  WhyUs,
 } from '@/components/academy/sections';
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
 import { ArrowRightIcon } from '@/components/Icons';
@@ -50,14 +53,17 @@ export default function HomePage() {
         ]}
       />
       <Hero />
+      <Highlights />
       <ProgramSection />
+      <Personas />
       <MentorSection />
       <Journey />
-      <WhyUs />
-      <Philosophy />
-      <CentreGallery />
-      <Videos />
+      <Comparison />
       <Testimonials />
+      <Videos />
+      <CentreGallery />
+      <Philosophy />
+      <Admission />
       <FreeTools />
       <Blog />
       <AcademyFaq />
@@ -76,7 +82,7 @@ function Hero() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-sm text-gold-light">
             <span className="h-1.5 w-1.5 rounded-full bg-sea" aria-hidden="true" />
-            Trading & investing academy · Enrolling now
+            Trading &amp; investing academy in India
           </p>
           <h1 className="mt-6 font-display text-[2.7rem] font-bold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.1rem]">
             Become an independent, disciplined trader.

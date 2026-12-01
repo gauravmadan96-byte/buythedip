@@ -1,5 +1,5 @@
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
-import { AcademyFaq, EnrolSection, Journey, MentorSection, ProgramFacts, Testimonials, WhyUs } from '@/components/academy/sections';
+import { AcademyFaq, Admission, Comparison, EnrolSection, Highlights, Journey, MentorSection, Personas, ProgramFacts, Testimonials, WhyUs } from '@/components/academy/sections';
 import { CheckIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
@@ -70,9 +70,13 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      <Journey />
+      <Highlights />
+      <Personas />
+      <Journey title="Full curriculum" />
+      <Comparison />
       <WhyUs />
       <MentorSection />
+      <Admission />
       <Testimonials />
       <AcademyFaq />
       <EnrolSection />
