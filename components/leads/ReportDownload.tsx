@@ -35,7 +35,7 @@ export function ReportDownload({ symbol, companyName, className = '' }: { symbol
       <button
         type="button"
         onClick={open}
-        className={`inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-sea px-6 font-semibold text-white transition-colors hover:bg-sea-dark ${className}`}
+        className={`inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-sea px-6 font-semibold text-navy-950 transition-colors hover:bg-sea-dark ${className}`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
@@ -69,7 +69,7 @@ export function ReportDownload({ symbol, companyName, className = '' }: { symbol
             {downloadUrl ? (
               <div className="space-y-4" role="status">
                 <p className="text-sm text-ink-muted">Your download should start automatically. If it doesn’t, use the button below. The link is valid for 24 hours.</p>
-                <a href={downloadUrl} className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-sea font-semibold text-white hover:bg-sea-dark">
+                <a href={downloadUrl} className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-sea font-semibold text-navy-950 hover:bg-sea-dark">
                   Download PDF
                 </a>
               </div>

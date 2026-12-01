@@ -173,7 +173,7 @@ export function PriceChart({
               role="radio"
               aria-checked={interval === i.key}
               onClick={() => setIntervalKey(i.key)}
-              className={cn('rounded-md px-3 py-1 text-sm font-medium', interval === i.key ? 'bg-sea text-white' : 'text-ink-muted hover:text-white')}
+              className={cn('rounded-md px-3 py-1 text-sm font-medium', interval === i.key ? 'bg-sea text-navy-950' : 'text-ink-muted hover:text-white')}
             >
               {i.label}
             </button>

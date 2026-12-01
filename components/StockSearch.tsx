@@ -132,7 +132,7 @@ export function StockSearch({
               onClick={() => setTool(t)}
               className={cn(
                 'rounded-md px-4 py-1.5 text-sm font-medium capitalize transition-colors',
-                tool === t ? 'bg-sea text-white' : 'text-ink-muted hover:text-white',
+                tool === t ? 'bg-sea text-navy-950' : 'text-ink-muted hover:text-white',
               )}
             >
               {t}
@@ -217,7 +217,7 @@ export function StockSearch({
         </div>
         <button
           type="submit"
-          className="h-12 rounded-lg bg-sea px-6 font-semibold text-white transition-colors hover:bg-sea-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-light"
+          className="h-12 rounded-lg bg-sea px-6 font-semibold text-navy-950 transition-colors hover:bg-sea-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sea-light"
         >
           Analyse
         </button>

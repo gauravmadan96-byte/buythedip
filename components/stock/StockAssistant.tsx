@@ -124,7 +124,7 @@ export function StockAssistant({ symbol, companyName }: { symbol: string; compan
           placeholder="Ask in your own words, e.g. “How much debt does it have?”"
           className="h-11 flex-1 rounded-full border border-navy-700 bg-navy-950 px-4 text-white placeholder:text-ink-subtle focus:border-sea focus:outline-none"
         />
-        <button type="submit" disabled={busy || input.trim().length < 2} className="h-11 rounded-full bg-sea px-5 text-sm font-semibold text-white hover:bg-sea-dark disabled:opacity-50">
+        <button type="submit" disabled={busy || input.trim().length < 2} className="h-11 rounded-full bg-sea px-5 text-sm font-semibold text-navy-950 hover:bg-sea-dark disabled:opacity-50">
           Ask
         </button>
       </form>

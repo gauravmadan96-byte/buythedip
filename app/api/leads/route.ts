@@ -3,6 +3,9 @@ import { appendLead, sheetsConfigured, type LeadRow } from '@/lib/leads/sheets';
 import { createDownloadToken, newLeadId } from '@/lib/leads/token';
 import { fieldErrors, leadSchema } from '@/lib/leads/validation';
 import { clientIp, jsonError, rateLimit } from '@/lib/rate-limit';
+import { brochure } from '@/lib/content/academy';
+
+const brochureUrl = () => brochure.file ?? '/api/brochure';
 
 /**
  * POST /api/leads: handles report-download, offline-enquiry and contact forms.
@@ -51,6 +54,7 @@ export async function POST(req: Request) {
     ...(token && {
       downloadUrl: `/api/report/${encodeURIComponent(d.stock!)}?lid=${token.leadId}&exp=${token.exp}&sig=${token.sig}`,
     }),
+    ...(d.form === 'brochure' && { downloadUrl: brochureUrl() }),
   };
 
   if (isBot) {
@@ -66,7 +70,7 @@ export async function POST(req: Request) {
     email: d.email,
     stock: d.stock ?? '',
     leadSource: `${LEAD_SOURCE_LABEL[d.form]} · ${d.pagePath}`,
-    interest: d.interest ?? (d.form === 'enquiry' ? 'Offline Classes' : ''),
+    interest: d.interest ?? (d.form === 'enquiry' ? 'Mentorship Program' : d.form === 'brochure' ? 'Brochure' : ''),
     downloadedReport: d.form === 'report' ? 'Yes' : 'No',
     utmSource: d.utmSource ?? '',
     utmCampaign: d.utmCampaign ?? '',

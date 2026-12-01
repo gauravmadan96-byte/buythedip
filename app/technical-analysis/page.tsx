@@ -95,9 +95,9 @@ export default async function TechnicalAnalysisPage({ searchParams }: Props) {
             ))}
           </dl>
           <div className="mt-10 rounded-2xl border border-sea/30 bg-sea/10 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <p className="font-semibold text-white">Want to learn technical analysis? Explore our offline stock market classes.</p>
+            <p className="font-semibold text-white">Want to learn technical analysis? Join the mentorship program with Ritesh sir.</p>
             <div className="mt-4 flex shrink-0 gap-3 sm:mt-0">
-              <ButtonLink href="/offline-stock-market-classes">View classes</ButtonLink>
+              <ButtonLink href="/courses">View the course</ButtonLink>
               <ButtonLink href="/learn/technical-analysis" variant="secondary">
                 Free guide
               </ButtonLink>

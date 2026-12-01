@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { learnTopics } from '@/lib/content/learn';
 import { site } from '@/lib/site';
 import { Logo } from './Logo';
 
@@ -8,9 +7,16 @@ const toolLinks = [
   { label: 'Technical Analysis', href: '/technical-analysis' },
 ];
 
+const academyLinks = [
+  { label: 'Mentorship program', href: '/courses' },
+  { label: 'About Ritesh sir', href: '/about' },
+  { label: 'Book a free demo', href: '/courses#enrol' },
+  { label: 'Download brochure', href: '/api/brochure' },
+  { label: 'Blog', href: '/learn' },
+];
+
 const companyLinks = [
   { label: 'Start here', href: '/start-here' },
-  { label: 'Offline Classes', href: '/offline-stock-market-classes' },
   { label: 'Contact Us', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Terms of Use', href: '/terms' },
@@ -26,27 +32,21 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-            Helping first-time investors understand what they own, with free plain-language analysis and practical education. No tips, ever.
+            A trading and investing academy led by Ritesh Agarwal, NISM-certified mentor. Structured, practical mentorship to help you trade with discipline. No tips, ever.
           </p>
         </div>
 
-        <FooterColumn title="Free Tools" links={toolLinks} />
-        <FooterColumn
-          title="Learn"
-          links={[
-            { label: 'All Guides', href: '/learn' },
-            ...learnTopics.slice(0, 4).map((t) => ({ label: t.title.replace(/ for Beginners| Explained/, ''), href: `/learn/${t.slug}` })),
-          ]}
-        />
+        <FooterColumn title="Academy" links={academyLinks} />
+        <FooterColumn title="Free tools" links={toolLinks} />
         <FooterColumn title="Company" links={companyLinks} />
       </div>
 
       <div className="border-t border-navy-700/60">
         <div className="container space-y-3 py-6 text-xs leading-relaxed text-ink-subtle">
           <p>
-            <strong className="font-semibold text-ink-muted">Disclaimer:</strong> {site.name} provides stock analysis tools and
-            content for educational and informational purposes only. Nothing on this website is investment advice or a
-            recommendation to buy, sell or hold any security. Market data may be delayed and can contain errors. Investing in
+            <strong className="font-semibold text-ink-muted">Disclaimer:</strong> {site.name} provides trading and investing education
+            and analysis tools for educational purposes only. We do not give stock tips, buy/sell calls or investment advice, and
+            we do not promise or guarantee returns. Nothing on this website is a recommendation to buy, sell or hold any security. Market data may be delayed and can contain errors. Investing in
             the stock market involves risk, including loss of capital. Please do your own research or consult a registered
             investment adviser before making investment decisions.
           </p>

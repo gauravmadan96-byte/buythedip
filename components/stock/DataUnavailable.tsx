@@ -11,7 +11,7 @@ export function DataUnavailable({ reset }: { reset: () => void }) {
         Our data provider didn’t respond. We never show estimated or made-up figures, so please try again in a minute.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <button onClick={reset} className="h-11 rounded-lg bg-sea px-5 text-sm font-semibold text-white hover:bg-sea-dark">
+        <button onClick={reset} className="h-11 rounded-lg bg-sea px-5 text-sm font-semibold text-navy-950 hover:bg-sea-dark">
           Try again
         </button>
         <ButtonLink href="/learn" variant="secondary">

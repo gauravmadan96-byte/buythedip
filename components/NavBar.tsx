@@ -32,7 +32,8 @@ export function NavBar() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) || (href === '/fundamental-analysis' && pathname.startsWith('/technical-analysis'));
 
   return (
     <header
@@ -72,11 +73,11 @@ export function NavBar() {
             aria-label="Search stocks (Ctrl+K)"
           >
             <SearchIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">Search stocks</span>
+            <span className="hidden xl:inline">Search stocks</span>
             <kbd className="hidden rounded-md border border-navy-700 bg-navy-950 px-1.5 py-0.5 text-[11px] text-ink-subtle md:inline">⌘K</kbd>
           </button>
-          <ButtonLink href="/start-here" size="sm" className="hidden rounded-full lg:inline-flex">
-            Start here
+          <ButtonLink href="/courses#enrol" size="sm" className="hidden rounded-full px-4 lg:inline-flex">
+            Book free demo
           </ButtonLink>
           <button
             type="button"
@@ -109,8 +110,8 @@ export function NavBar() {
               </li>
             ))}
             <li className="pt-8">
-              <ButtonLink href="/start-here" size="lg" className="w-full rounded-full">
-                Start here: new to investing
+              <ButtonLink href="/courses#enrol" size="lg" className="w-full rounded-full">
+                Book a free demo class
               </ButtonLink>
             </li>
           </ul>

@@ -20,9 +20,9 @@ export type StaticPage = {
 export const staticPages = {
   home: {
     path: '/',
-    title: 'Invest Safely: Free Stock Analysis & Investing Education',
+    title: 'Trading & Investing Academy by Ritesh Agarwal',
     description:
-      'Understand what you own before you invest. Free plain-language analysis of any NSE, BSE or US stock, beginner guides and offline investing classes. No tips, no sign-up.',
+      'Learn trading with discipline at Buy The Dip. A structured, practical mentorship program by Ritesh Agarwal, NISM-certified mentor with 10+ years of trading experience. Book a free demo class.',
     indexable: true,
     changeFrequency: 'weekly',
     priority: 1,
@@ -68,12 +68,22 @@ export const staticPages = {
     priority: 0.8,
     lastModified: '2026-12-01',
   },
-  offline: {
-    path: '/offline-stock-market-classes',
-    title: 'Offline Stock Market Classes',
+  courses: {
+    path: '/courses',
+    title: 'Trading & Investing Mentorship Program',
     description:
-      'Offline classes for beginners who want to invest safely: understand companies, read financial numbers and manage risk, with an instructor. No tips, no shortcuts.',
-    indexable: true, // flip to false if you'd rather hide it until course details are final
+      'A structured, practical trading course with live-market practice and mentorship by Ritesh Agarwal. Six modules from market basics to your own trading plan. Book a free demo class.',
+    indexable: true,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+    lastModified: '2026-12-01',
+  },
+  about: {
+    path: '/about',
+    title: 'About Ritesh Agarwal & Buy The Dip',
+    description:
+      'Meet Ritesh Agarwal, NISM-certified mentor with 10+ years of trading experience who has trained thousands of students, and the philosophy behind Buy The Dip Academy.',
+    indexable: true,
     changeFrequency: 'monthly',
     priority: 0.8,
     lastModified: '2026-12-01',
@@ -82,7 +92,7 @@ export const staticPages = {
     path: '/contact',
     title: 'Contact Us',
     description:
-      'Get in touch with Buy The Dip about our free stock analysis tools, learning resources or offline stock market classes, by form or WhatsApp.',
+      'Get in touch with Buy The Dip Academy about the mentorship program, batches, fees and free demo classes, by form or WhatsApp.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.5,

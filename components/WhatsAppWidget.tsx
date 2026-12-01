@@ -7,12 +7,12 @@ import { ChatIcon } from './Icons';
 
 /**
  * Floating WhatsApp button on every page, with a page-specific
- * pre-filled message. Hidden if NEXT_PUBLIC_WHATSAPP_NUMBER is not set.
+ * pre-filled message. Until NEXT_PUBLIC_WHATSAPP_NUMBER is set it opens
+ * the contact page, so the button is always there.
  */
 export function WhatsAppWidget() {
   const pathname = usePathname() || '/';
-  const href = whatsappLink(whatsappMessageFor(pathname));
-  if (!href) return null;
+  const href = whatsappLink(whatsappMessageFor(pathname)) ?? '/contact#enquire';
 
   return (
     <a
@@ -33,8 +33,7 @@ export function WhatsAppWidget() {
 /** Inline WhatsApp CTA button for page sections. */
 export function WhatsAppButton({ message, label = 'Chat on WhatsApp', className = '' }: { message: string; label?: string; className?: string }) {
   const pathname = usePathname() || '/';
-  const href = whatsappLink(message);
-  if (!href) return null;
+  const href = whatsappLink(message) ?? '/contact#enquire';
   return (
     <a
       href={href}

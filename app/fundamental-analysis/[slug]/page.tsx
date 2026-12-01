@@ -106,14 +106,14 @@ export default async function StockFundamentalPage({ params }: Props) {
 
       {/* ── Header ── */}
       <section className="relative -mt-16 overflow-hidden pt-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.16),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(3,206,96,.16),transparent)] blur-2xl" />
         <div className="container relative py-8 sm:py-12">
           <Breadcrumbs items={crumbs} />
           <div className="mt-5">
             <StockHeader quote={quote} title={title} />
           </div>
           <nav className="mt-6 flex flex-wrap gap-2 text-sm" aria-label="Analysis type">
-            <span className="rounded-lg bg-sea px-3 py-1.5 font-semibold text-white">Fundamental</span>
+            <span className="rounded-lg bg-sea px-3 py-1.5 font-semibold text-navy-950">Fundamental</span>
             <Link href={`/technical-analysis/${resolved.slug}`} className="rounded-lg border border-navy-700 px-3 py-1.5 text-ink-muted hover:text-white">
               Technical
             </Link>
@@ -280,10 +280,10 @@ export default async function StockFundamentalPage({ params }: Props) {
             <h2 className="mt-1 text-lg font-semibold text-white">How to read these numbers yourself</h2>
             <p className="mt-1 text-sm text-ink-muted">Our free guide to fundamental analysis, P/E, ROE and more.</p>
           </Link>
-          <Link href="/offline-stock-market-classes" className="card-link p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-sea-light">Classroom training</p>
-            <h2 className="mt-1 text-lg font-semibold text-white">Learn stock analysis with an instructor</h2>
-            <p className="mt-1 text-sm text-ink-muted">Explore our offline stock market classes.</p>
+          <Link href="/courses" className="card-link p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sea-light">Mentorship program</p>
+            <h2 className="mt-1 text-lg font-semibold text-white">Learn analysis with a mentor</h2>
+            <p className="mt-1 text-sm text-ink-muted">Join the mentorship program with Ritesh sir.</p>
           </Link>
         </section>
 

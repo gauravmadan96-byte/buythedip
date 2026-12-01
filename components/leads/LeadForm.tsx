@@ -119,6 +119,7 @@ export function LeadForm({
       }
       track({ event: 'lead_form_submit', form, interest: values.interest || undefined, ticker: stock });
       if (form === 'enquiry') track({ event: 'offline_enquiry', source: pathname });
+      if (form === 'brochure') track({ event: 'brochure_download', source: pathname });
       setStatus('done');
       onSuccess?.({ leadId: data.leadId, downloadUrl: data.downloadUrl });
     } catch (err) {
@@ -128,13 +129,13 @@ export function LeadForm({
     }
   }
 
-  if (status === 'done' && form !== 'report') {
+  if (status === 'done' && form !== 'report' && form !== 'brochure') {
     return (
       <div role="status" className="rounded-xl border border-sea/40 bg-sea/10 p-6">
         <p className="text-lg font-semibold text-white">Thank you, {values.name.split(' ')[0]}!</p>
         <p className="mt-2 text-sm text-ink-muted">
           {form === 'enquiry'
-            ? 'We’ve received your enquiry about our offline classes and will get in touch soon.'
+            ? 'Thanks! Our team will call or WhatsApp you shortly with the next demo slot and batch details.'
             : 'Your message has been sent. We’ll reply to you by email.'}
         </p>
       </div>
@@ -235,7 +236,7 @@ export function LeadForm({
         </div>
       )}
 
-      {form !== 'report' && (
+      {form !== 'report' && form !== 'brochure' && (
         <div>
           <label htmlFor={`${id}-message`} className={label}>
             {form === 'contact' ? (
@@ -244,7 +245,7 @@ export function LeadForm({
               </>
             ) : (
               <>
-                Questions or preferred batch timing <span className="text-ink-subtle">(optional)</span>
+                Preferred batch timing or questions <span className="text-ink-subtle">(optional)</span>
               </>
             )}
           </label>
@@ -293,7 +294,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-sea px-6 font-semibold text-white transition-colors hover:bg-sea-dark disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-sea px-6 font-semibold text-navy-950 transition-colors hover:bg-sea-dark disabled:cursor-wait disabled:opacity-70"
       >
         {status === 'submitting' && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
         {status === 'submitting' ? 'Submitting…' : (submitLabel ?? 'Submit')}

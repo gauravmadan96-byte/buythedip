@@ -57,7 +57,7 @@ export const startEn: StartContent = {
     {
       title: 'Keep learning',
       body: 'Read one guide a week, or join a classroom course if you learn better with structure and someone to ask.',
-      link: { label: 'See the offline course', href: '/offline-stock-market-classes' },
+      link: { label: 'See the mentorship program', href: '/courses' },
     },
   ],
   checklistTitle: 'Before you buy your first stock',
@@ -86,7 +86,7 @@ export const startEn: StartContent = {
   ctaTitle: 'Ready to look at a real company?',
   ctaBody: 'Search any company you’ve heard of and read its health check in plain language. It’s free and needs no sign-up.',
   ctaPrimary: { label: 'Analyse a company', href: '/fundamental-analysis' },
-  ctaSecondary: { label: 'Join a classroom course', href: '/offline-stock-market-classes' },
+  ctaSecondary: { label: 'Join the mentorship program', href: '/courses' },
   disclaimer:
     'This roadmap is general education, not personal financial advice. Your situation may differ; consider speaking with a SEBI-registered investment adviser.',
 };

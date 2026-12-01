@@ -17,9 +17,9 @@ export const site = {
   name: 'Buy The Dip',
   shortName: 'BuyTheDip',
   url: rawUrl.replace(/\/+$/, ''),
-  tagline: 'Invest safely. Understand what you own.',
+  tagline: 'Become an independent, disciplined trader.',
   description:
-    'Understand what you own before you invest. Free plain-language analysis of NSE, BSE and US stocks, beginner guides and offline investing classes. No tips, no sign-up.',
+    'Buy The Dip is a trading and investing academy led by Ritesh Agarwal, a NISM-certified mentor with 10+ years of trading experience. Structured, practical mentorship to help you trade with discipline. No tips, ever.',
   locale: 'en_IN',
   language: 'en-IN',
   // TODO: replace with the real logo at /public/logo.png (square, ≥ 512px)
@@ -43,10 +43,10 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
-  { label: 'Fundamental Analysis', href: '/fundamental-analysis' },
-  { label: 'Technical Analysis', href: '/technical-analysis' },
-  { label: 'Learn', href: '/learn' },
-  { label: 'Offline Classes', href: '/offline-stock-market-classes' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Ritesh sir', href: '/about' },
+  { label: 'Free tools', href: '/fundamental-analysis' },
+  { label: 'Blog', href: '/learn' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -62,9 +62,10 @@ const whatsappMessages: { prefix: string; message: string }[] = [
   { prefix: '/learn/fundamental-analysis', message: 'I need help understanding fundamental stock analysis.' },
   { prefix: '/technical-analysis', message: 'I want to learn technical analysis.' },
   { prefix: '/learn/technical-analysis', message: 'I want to learn technical analysis.' },
-  { prefix: '/offline-stock-market-classes', message: 'I am interested in your offline stock market classes.' },
+  { prefix: '/courses', message: 'Hi, I want to know about the Trading & Investing Mentorship Program.' },
+  { prefix: '/about', message: 'Hi, I would like to learn trading with Ritesh sir.' },
 ];
-const defaultWhatsappMessage = 'Hi, I have a question about learning the stock market.';
+const defaultWhatsappMessage = 'Hi, I want to know about the Buy The Dip trading course and the next batch.';
 
 export function whatsappMessageFor(pathname: string): string {
   return whatsappMessages.find((m) => pathname.startsWith(m.prefix))?.message ?? defaultWhatsappMessage;

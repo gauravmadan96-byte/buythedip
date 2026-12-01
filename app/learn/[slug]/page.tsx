@@ -118,11 +118,11 @@ export default async function LearnTopicPage({ params }: Props) {
           <section className="mt-10 rounded-2xl border border-navy-700/70 bg-navy p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>
               <h2 className="text-lg font-bold text-white">Learn this in a classroom</h2>
-              <p className="mt-1 text-sm text-ink-muted">Our offline stock market classes cover this topic with live chart practice and an instructor to answer your questions.</p>
+              <p className="mt-1 text-sm text-ink-muted">Our mentorship program covers this topic with live chart practice and an instructor to answer your questions.</p>
             </div>
             <div className="mt-4 flex shrink-0 flex-wrap gap-3 sm:mt-0">
-              <ButtonLink href="/offline-stock-market-classes">View classes</ButtonLink>
-              <WhatsAppButton message="I am interested in your offline stock market classes." label="WhatsApp" />
+              <ButtonLink href="/courses">View the course</ButtonLink>
+              <WhatsAppButton message="Hi, I want to know about the mentorship program and the next batch." label="WhatsApp" />
             </div>
           </section>
 

@@ -6,7 +6,6 @@ import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleT
 import { JsonLd } from '@/components/JsonLd';
 import { CommandPalette } from '@/components/CommandPalette';
 import { NavBar } from '@/components/NavBar';
-import { TickerTape } from '@/components/TickerTape';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { UtmCapture } from '@/components/UtmCapture';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
@@ -21,7 +20,7 @@ const display = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', varia
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: Invest Safely and Understand What You Own`,
+    default: `${site.name} Academy: Learn Trading with Ritesh Agarwal`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050c1d',
+  themeColor: '#0A121D',
   width: 'device-width',
   initialScale: 1,
 };
@@ -49,7 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <GoogleTagManagerNoScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        <TickerTape />
         <NavBar />
         <main id="main" className="flex-1">
           {children}

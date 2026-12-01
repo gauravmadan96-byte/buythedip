@@ -38,7 +38,7 @@ export function FinancialsChart({ history, currency }: { history: AnnualFinancia
           const top = y(r.revenue!);
           return (
             <g key={r.fiscalYearEnd}>
-              <rect x={x - bw / 2} y={top} width={bw} height={y(0) - top} rx="5" fill="#1b9c6b" opacity={0.45 + (i / rows.length) * 0.55} />
+              <rect x={x - bw / 2} y={top} width={bw} height={y(0) - top} rx="5" fill="#03CE60" opacity={0.45 + (i / rows.length) * 0.55} />
               <text x={x} y={H - padB - 8} textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600">
                 {formatLarge(r.revenue, currency)}
               </text>

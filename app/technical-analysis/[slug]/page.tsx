@@ -95,7 +95,7 @@ export default async function StockTechnicalPage({ params }: Props) {
       <JsonLd data={[webPageSchema({ name: `${title} (${t})`, description: `Technical analysis of ${quote.name}`, path, crumbs }), breadcrumbSchema(crumbs)]} />
 
       <section className="relative -mt-16 overflow-hidden pt-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.16),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(3,206,96,.16),transparent)] blur-2xl" />
         <div className="container relative py-8 sm:py-12">
           <Breadcrumbs items={crumbs} />
           <div className="mt-5">
@@ -105,7 +105,7 @@ export default async function StockTechnicalPage({ params }: Props) {
             <Link href={`/fundamental-analysis/${resolved.slug}`} className="rounded-lg border border-navy-700 px-3 py-1.5 text-ink-muted hover:text-white">
               Fundamental
             </Link>
-            <span className="rounded-lg bg-sea px-3 py-1.5 font-semibold text-white">Technical</span>
+            <span className="rounded-lg bg-sea px-3 py-1.5 font-semibold text-navy-950">Technical</span>
           </nav>
         </div>
       </section>
@@ -232,10 +232,10 @@ export default async function StockTechnicalPage({ params }: Props) {
         <section className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-sea/30 bg-gradient-to-r from-sea/10 to-transparent p-6 sm:p-8 md:flex-row md:items-center">
           <div>
             <h2 className="text-xl font-bold text-white">Want to learn technical analysis?</h2>
-            <p className="mt-2 text-sm text-ink-muted">Explore our offline stock market classes and practise reading charts like this one with an instructor.</p>
+            <p className="mt-2 text-sm text-ink-muted">Join the mentorship program and practise reading charts like this one with Ritesh sir.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <ButtonLink href="/offline-stock-market-classes">Explore offline classes</ButtonLink>
+            <ButtonLink href="/courses">Explore the mentorship program</ButtonLink>
             <ButtonLink href={`/fundamental-analysis/${resolved.slug}`} variant="secondary">
               {t} fundamentals
             </ButtonLink>

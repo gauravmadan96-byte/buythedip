@@ -2,6 +2,7 @@
  * Schema.org JSON-LD builders. Only accurate, eligible data —
  * no ratings, reviews, prices or addresses unless they are real.
  */
+import { mentor } from './content/academy';
 import { absoluteUrl, site } from './site';
 
 export type Crumb = { name: string; path: string };
@@ -115,5 +116,28 @@ export function courseSchema(opts: { name: string; description: string; path: st
     description: opts.description,
     url: absoluteUrl(opts.path),
     provider: { '@id': orgId, '@type': 'EducationalOrganization', name: site.name, sameAs: site.url },
+    instructor: { '@type': 'Person', name: mentor.name },
+  };
+}
+
+export function personSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#ritesh-agarwal`,
+    name: mentor.name,
+    jobTitle: mentor.role,
+    description: mentor.bio[0],
+    url: absoluteUrl('/about'),
+    ...(mentor.photo && { image: absoluteUrl(mentor.photo) }),
+    worksFor: { '@id': orgId },
+  };
+}
+
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }

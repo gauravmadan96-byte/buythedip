@@ -6,9 +6,10 @@
 export type AnalyticsEvent =
   | { event: 'stock_search'; search_term: string; tool: 'fundamental' | 'technical' }
   | { event: 'pdf_download_click'; ticker: string }
-  | { event: 'lead_form_submit'; form: 'report' | 'contact' | 'enquiry'; interest?: string; ticker?: string }
+  | { event: 'lead_form_submit'; form: 'report' | 'contact' | 'enquiry' | 'brochure'; interest?: string; ticker?: string }
   | { event: 'whatsapp_click'; page: string }
-  | { event: 'offline_enquiry'; source: string };
+  | { event: 'offline_enquiry'; source: string }
+  | { event: 'brochure_download'; source: string };
 
 declare global {
   interface Window {

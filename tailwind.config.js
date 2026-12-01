@@ -10,24 +10,29 @@ module.exports = {
     extend: {
       colors: {
         // Brand palette — `bg-navy`, `text-sea`, `border-sea/20` keep working as before.
+        // Buy The Dip brand palette (Deep Navy, Brand Green, Brand Red, Muted Gold, Slate Grey, Soft White).
         navy: {
-          DEFAULT: '#0b1a38', // raised surfaces
-          950: '#050c1d', // page background
-          900: '#081330', // alternate section background
-          800: '#11234b', // hover / active surface
-          700: '#1c2f57', // hairlines on dark
+          DEFAULT: '#101C2C', // Deep Navy: raised surfaces
+          950: '#0A121D', // page background
+          900: '#0D1724', // alternate section background
+          800: '#18273B', // hover / active surface
+          700: '#25374E', // hairlines on dark
         },
         sea: {
-          DEFAULT: '#1fb27a', // brand green: buttons, positive moves
-          light: '#5ee3a8', // green text and chart highlights on dark
-          dark: '#178a5f',
+          DEFAULT: '#03CE60', // Brand Green: primary buttons (use navy text on it)
+          light: '#3DE58A', // green text on dark
+          dark: '#02AE51',
+          deep: '#037A3A', // green text on soft white (AA)
         },
-        dip: '#f2b84b', // amber: the dip, warnings, annotations
-        down: '#f06470', // falling prices
-        graylight: '#f5f5f5',
+        dip: '#D6A84F', // Muted Gold: premium highlights
+        gold: { DEFAULT: '#D6A84F', light: '#E6C27E', deep: '#8A6420' },
+        down: '#FF0307', // Brand Red: market movement, the "dip"
+        slate: { DEFAULT: '#64748B' },
+        soft: '#F4F6F5', // Soft White: light sections
+        graylight: '#F4F6F5',
         ink: {
-          muted: '#a9b4c8', // secondary text on navy (AA contrast)
-          subtle: '#7d8aa3',
+          muted: '#AAB6C6', // secondary text on navy (AA)
+          subtle: '#7F8DA2',
         },
       },
       fontFamily: {

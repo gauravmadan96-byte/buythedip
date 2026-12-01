@@ -20,15 +20,15 @@ export default function ContactPage() {
         { name: 'Home', path: '/' },
         { name: 'Contact', path: page.path },
       ]}
-      intro="Questions about the analysis tools, the learning guides or our offline classes? Send us a message or reach us on WhatsApp."
+      intro="Questions about the mentorship program, fees, batch timings or a free demo class? Message us on WhatsApp or send the form below."
     >
       <div className="container grid gap-10 py-14 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-6">
           <div className="card p-6">
             <h2 className="text-lg font-bold text-white">Fastest response: WhatsApp</h2>
-            <p className="mt-2 text-sm text-ink-muted">Chat with us directly for quick questions about classes and the tools.</p>
+            <p className="mt-2 text-sm text-ink-muted">Chat with our team about the course, batches and demo classes.</p>
             <div className="mt-4">
-              <WhatsAppButton message="Hi, I have a question about learning the stock market." />
+              <WhatsAppButton message="Hi, I want to know about the Buy The Dip trading course and the next batch." />
             </div>
           </div>
           {(email || phone || address) && (
@@ -58,7 +58,7 @@ export default function ContactPage() {
             specific stocks.
           </p>
         </div>
-        <div className="card p-6 sm:p-8">
+        <div id="enquire" className="card scroll-mt-24 p-6 sm:p-8">
           <h2 className="text-xl font-bold text-white">Send us a message</h2>
           <div className="mt-6">
             <LeadForm form="contact" submitLabel="Send message" />
