@@ -28,7 +28,7 @@ export function BrochureDownload({ className, variant = 'outline', label = 'Down
   const styles = {
     outline: 'border border-gold/60 text-gold-light hover:bg-gold/10',
     gold: 'bg-gold text-navy-950 hover:bg-gold-light',
-    light: 'border border-navy/20 text-navy hover:bg-navy/5',
+    light: 'border border-navy/20 text-navy hover:bg-navy-850/5',
   }[variant];
 
   return (
@@ -50,7 +50,7 @@ export function BrochureDownload({ className, variant = 'outline', label = 'Down
             role="dialog"
             aria-modal="true"
             aria-labelledby="brochure-title"
-            className="relative max-h-[92dvh] w-full max-w-lg animate-pop-in overflow-y-auto rounded-t-3xl border border-navy-700 bg-navy p-6 shadow-2xl motion-reduce:animate-none sm:rounded-3xl sm:p-8"
+            className="relative max-h-[92dvh] w-full max-w-lg animate-pop-in overflow-y-auto rounded-t-3xl border border-navy-700 bg-navy-850 p-6 shadow-2xl motion-reduce:animate-none sm:rounded-3xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button type="button" onClick={() => setOpen(false)} className="absolute right-4 top-4 rounded-full p-2 text-ink-muted hover:bg-navy-800 hover:text-white" aria-label="Close">

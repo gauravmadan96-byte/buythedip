@@ -15,7 +15,6 @@
   body {
     @apply bg-navy-950 text-white antialiased;
     text-rendering: optimizeLegibility;
-    font-feature-settings: 'ss01', 'cv11';
   }
 
   h1,
@@ -23,7 +22,7 @@
   h3 {
     @apply font-display;
     font-optical-sizing: auto;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -74,13 +73,13 @@
 @layer components {
   /* Section heading used across pages */
   .section-title {
-    @apply text-[1.75rem] font-semibold leading-tight text-white sm:text-[2.25rem];
+    @apply text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-white sm:text-[2.25rem];
   }
   .section-lead {
     @apply mt-3 max-w-prose text-base leading-relaxed text-ink-muted sm:text-lg;
   }
   .card {
-    @apply rounded-2xl border border-navy-700/70 bg-navy p-6;
+    @apply rounded-block border border-navy-700/70 bg-navy-850 p-6;
   }
   .card-link {
     @apply card transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-sea/40 hover:bg-navy-800 active:translate-y-0;

@@ -39,7 +39,7 @@ export function NavBar() {
     <header
       className={cn(
         'sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300',
-        scrolled || open ? 'border-b border-navy-700/60 bg-navy-950/80 backdrop-blur-xl' : 'border-b border-transparent bg-transparent',
+        scrolled || open ? 'border-b border-navy-700/70 bg-navy' : 'border-b border-transparent bg-navy',
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-navy">
@@ -55,8 +55,8 @@ export function NavBar() {
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={cn(
-                  'relative rounded-full px-3.5 py-2 text-sm transition-colors',
-                  isActive(item.href) ? 'bg-navy-800 text-white' : 'text-ink-muted hover:text-white',
+                  'relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors',
+                  isActive(item.href) ? 'bg-navy-850 text-white' : 'text-ink-muted hover:text-white',
                 )}
               >
                 {item.label}
@@ -69,14 +69,14 @@ export function NavBar() {
           <button
             type="button"
             onClick={openCommandPalette}
-            className="group flex h-10 items-center gap-2.5 rounded-full border border-navy-700 bg-navy-900/60 pl-3.5 pr-2 text-sm text-ink-subtle transition-colors hover:border-sea/40 hover:text-white"
+            className="group flex h-10 items-center gap-2.5 rounded-xl border border-navy-700 bg-navy-850 pl-3.5 pr-2 text-sm text-ink-subtle transition-colors hover:border-sea/40 hover:text-white"
             aria-label="Search stocks (Ctrl+K)"
           >
             <SearchIcon className="h-4 w-4" />
             <span className="hidden xl:inline">Search stocks</span>
             <kbd className="hidden rounded-md border border-navy-700 bg-navy-950 px-1.5 py-0.5 text-[11px] text-ink-subtle md:inline">⌘K</kbd>
           </button>
-          <ButtonLink href="/courses#enrol" size="sm" className="hidden rounded-full px-4 lg:inline-flex">
+          <ButtonLink href="/courses#enrol" size="sm" className="hidden h-10 rounded-xl px-4 lg:inline-flex">
             Book free demo
           </ButtonLink>
           <button
@@ -110,7 +110,7 @@ export function NavBar() {
               </li>
             ))}
             <li className="pt-8">
-              <ButtonLink href="/courses#enrol" size="lg" className="w-full rounded-full">
+              <ButtonLink href="/courses#enrol" size="lg" className="w-full rounded-xl">
                 Book a free demo class
               </ButtonLink>
             </li>

@@ -106,7 +106,6 @@ export default async function StockFundamentalPage({ params }: Props) {
 
       {/* ── Header ── */}
       <section className="relative -mt-16 overflow-hidden pt-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(3,206,96,.16),transparent)] blur-2xl" />
         <div className="container relative py-8 sm:py-12">
           <Breadcrumbs items={crumbs} />
           <div className="mt-5">

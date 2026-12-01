@@ -115,7 +115,7 @@ export default async function LearnTopicPage({ params }: Props) {
             </ul>
           </aside>
 
-          <section className="mt-10 rounded-2xl border border-navy-700/70 bg-navy p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <section className="mt-10 rounded-2xl border border-navy-700/70 bg-navy-850 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>
               <h2 className="text-lg font-bold text-white">Learn this in a classroom</h2>
               <p className="mt-1 text-sm text-ink-muted">Our mentorship program covers this topic with live chart practice and an instructor to answer your questions.</p>

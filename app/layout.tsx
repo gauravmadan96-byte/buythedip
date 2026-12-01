@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Geist } from 'next/font/google';
+import { Onest } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleTagManager';
@@ -14,10 +14,9 @@ import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
-// Self-hosted at build time by next/font: no layout shift, no extra request to Google.
-// Geist for reading and numbers; Bricolage Grotesque (variable width/optical size) for headlines.
-const geist = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
-const display = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', variable: '--font-display', axes: ['opsz', 'wdth'] });
+// Self-hosted at build time by next/font. One family, Onest: a clean modern grotesk
+// that matches the brand template; weight does the work of hierarchy.
+const onest = Onest({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -39,14 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A121D',
+  themeColor: '#101C2C',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${display.variable}`}>
+    <html lang="en-IN" className={onest.variable}>
       <body className="flex min-h-screen flex-col pb-[76px] font-sans sm:pb-0">
         <GoogleTagManagerNoScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

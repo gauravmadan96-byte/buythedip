@@ -47,7 +47,7 @@ export function ReportDownload({ symbol, companyName, className = '' }: { symbol
         ref={dialogRef}
         data-lenis-prevent
         aria-labelledby="report-dialog-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-navy-700 bg-navy p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:animate-pop-in"
+        className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-navy-700 bg-navy-850 p-0 text-white shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm open:animate-pop-in"
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current?.close(); // click on backdrop
         }}

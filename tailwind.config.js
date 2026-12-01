@@ -12,11 +12,12 @@ module.exports = {
         // Brand palette — `bg-navy`, `text-sea`, `border-sea/20` keep working as before.
         // Buy The Dip brand palette (Deep Navy, Brand Green, Brand Red, Muted Gold, Slate Grey, Soft White).
         navy: {
-          DEFAULT: '#101C2C', // Deep Navy: raised surfaces
-          950: '#0A121D', // page background
-          900: '#0D1724', // alternate section background
-          800: '#18273B', // hover / active surface
-          700: '#25374E', // hairlines on dark
+          DEFAULT: '#101C2C', // Deep Navy (brand): trust bands, cards on light
+          950: '#101C2C', // Deep Navy (brand): page background on dark pages
+          900: '#142236', // alternate dark band
+          850: '#1A2A40', // raised surface on navy
+          800: '#22344D', // hover / active surface
+          700: '#2E425E', // hairlines on dark
         },
         sea: {
           DEFAULT: '#03CE60', // Brand Green: primary buttons (use navy text on it)
@@ -27,7 +28,8 @@ module.exports = {
         dip: '#D6A84F', // Muted Gold: premium highlights
         gold: { DEFAULT: '#D6A84F', light: '#E6C27E', deep: '#8A6420' },
         down: '#FF0307', // Brand Red: market movement, the "dip"
-        slate: { DEFAULT: '#64748B' },
+        slate: { DEFAULT: '#64748B' }, // Slate Grey: secondary information
+        line: '#E2E7EA', // hairlines on Soft White
         soft: '#F4F6F5', // Soft White: light sections
         graylight: '#F4F6F5',
         ink: {
@@ -37,7 +39,10 @@ module.exports = {
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        block: '1.5rem', // brand swatch radius
       },
       maxWidth: {
         prose: '68ch',

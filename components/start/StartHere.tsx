@@ -47,7 +47,7 @@ export function StartHere({ c, path, description }: { c: StartContent; path: str
 
         {/* Checklist */}
         <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="check-heading">
-          <div className="rounded-3xl border border-navy-700/70 bg-navy p-6 sm:p-8">
+          <div className="rounded-3xl border border-navy-700/70 bg-navy-850 p-6 sm:p-8">
             <h2 id="check-heading" className="text-2xl font-semibold text-white">
               {c.checklistTitle}
             </h2>

@@ -53,7 +53,7 @@ export function PopularStocks({ basePath }: { basePath: '/fundamental-analysis' 
                 <li key={s.symbol}>
                   <Link
                     href={`${basePath}/${s.slug}`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-navy-700/70 bg-navy px-4 py-3 text-sm transition-colors hover:border-sea/50 hover:bg-navy-800"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-navy-700/70 bg-navy-850 px-4 py-3 text-sm transition-colors hover:border-sea/50 hover:bg-navy-800"
                   >
                     <span className="truncate text-white">{s.name}</span>
                     <span className="shrink-0 text-xs font-semibold text-ink-subtle">{displayTicker(s.symbol)}</span>

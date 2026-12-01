@@ -46,7 +46,7 @@ export function StockAssistant({ symbol, companyName }: { symbol: string; compan
   const asked = new Set(turns.map((t) => t.q));
 
   return (
-    <div className="rounded-3xl border border-navy-700/70 bg-navy">
+    <div className="rounded-3xl border border-navy-700/70 bg-navy-850">
       <div className="border-b border-navy-700/70 p-6 sm:p-8">
         <h2 id="ask-heading" className="text-2xl font-semibold text-white">
           Ask about {companyName}
