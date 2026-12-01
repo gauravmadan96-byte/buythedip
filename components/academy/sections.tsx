@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   academyFaqs,
+  admissions,
   admissionSteps,
   centre,
   comparison,
@@ -21,6 +22,9 @@ import { CheckIcon } from '../Icons';
 import { LeadForm } from '../leads/LeadForm';
 import { WhatsAppButton, WhatsAppLink } from '../WhatsAppWidget';
 import { BrochureDownload } from './BrochureDownload';
+import { AwardIcon, CalendarIcon, ChatBubbleIcon, ClassroomIcon, ClockIcon, JournalIcon, MapPinIcon, PulseIcon, ShieldIcon, UserIcon } from './icons';
+
+const ICONS = { classroom: ClassroomIcon, pulse: PulseIcon, chat: ChatBubbleIcon, journal: JournalIcon } as const;
 
 /*
  * Brand system (from the brand template):
@@ -104,24 +108,65 @@ export function Credentials({ tone = 'dark', className }: { tone?: Tone; classNa
   );
 }
 
-/* ───────── Highlights strip ───────── */
+/* ───────── Key facts bar (under the hero) ───────── */
 
-const swatch = ['bg-sea', 'bg-gold', 'bg-navy', 'bg-down'];
+export function KeyFacts() {
+  const program = programs.find((p) => p.flagship) ?? programs[0];
+  const facts = [
+    { icon: ClassroomIcon, label: 'Format', value: program.mode ?? 'Classroom + live market' },
+    { icon: UserIcon, label: 'Designed for', value: 'Beginners & part-time traders' },
+    { icon: CalendarIcon, label: 'Next batch', value: program.nextBatch ?? 'Enrolling now' },
+    { icon: AwardIcon, label: 'Mentor', value: 'Ritesh Agarwal, NISM-certified' },
+  ];
+  return (
+    <section className="border-b border-line bg-white" aria-label="Program key facts">
+      <dl className="container grid grid-cols-2 lg:grid-cols-4">
+        {facts.map((f, i) => (
+          <div key={f.label} className={cn('flex items-center gap-4 py-6 sm:py-7', i % 2 === 1 && 'pl-4 sm:pl-6', i > 0 && 'lg:border-l lg:border-line lg:pl-8', i >= 2 && 'border-t border-line lg:border-t-0')}>
+            <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-soft text-navy sm:flex">
+              <f.icon className="h-5 w-5" />
+            </span>
+            <div className="flex flex-col">
+              <dt className="order-1 text-xs font-medium text-slate sm:text-sm">{f.label}</dt>
+              <dd className="order-2 mt-0.5 text-[15px] font-semibold leading-snug text-navy sm:text-base">{f.value}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/* ───────── What's included ───────── */
 
 export function Highlights() {
   return (
-    <section className="bg-soft" aria-label="Program highlights">
-      <ul className="container grid grid-cols-2 gap-3 py-8 lg:grid-cols-4">
-        {highlights.map((h, i) => (
-          <li key={h.title} className="flex flex-col items-start gap-3 rounded-block border border-line bg-white p-4 sm:flex-row sm:gap-3.5 sm:p-5">
-            <span className={cn('h-8 w-8 shrink-0 rounded-xl sm:mt-0.5 sm:h-9 sm:w-9', swatch[i % 4])} aria-hidden="true" />
-            <span>
-              <span className="block font-semibold text-navy">{h.title}</span>
-              <span className="mt-0.5 block text-sm text-navy/60">{h.desc}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <section className="bg-soft" aria-labelledby="included-heading">
+      <div className="container py-20 sm:py-24">
+        <SectionHead id="included-heading" title="What’s included" lead="Everything you need to go from learning concepts to applying them with discipline." />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((h) => {
+            const Icon = ICONS[h.icon];
+            return (
+              <li key={h.title} className="flex flex-col rounded-block border border-line bg-white p-6">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-sea">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-lg font-bold tracking-tight text-navy">{h.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-navy/65">{h.desc}</p>
+                <ul className="mt-5 space-y-2 border-t border-line pt-5">
+                  {h.points.map((pt) => (
+                    <li key={pt} className="flex gap-2.5 text-sm text-navy/75">
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sea-deep" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -159,9 +204,16 @@ export function ProgramFacts({ program, tone = 'light' }: { program: Program; to
     ['Fee', program.fee],
     ['Next batch', program.nextBatch],
   ];
+  const filled = rows.filter(([, v]) => v);
+  if (filled.length === 0)
+    return (
+      <div className={cn('rounded-2xl p-4 text-sm leading-relaxed', tone === 'light' ? 'bg-soft text-navy/70' : 'bg-navy-850 text-ink-muted')}>
+        Fees, duration and batch timings are shared on your free demo call, so you get details for the batch that suits you.
+      </div>
+    );
   return (
     <dl className={cn('divide-y text-sm', tone === 'light' ? 'divide-line' : 'divide-navy-700')}>
-      {rows.map(([k, v]) => (
+      {filled.map(([k, v]) => (
         <div key={k} className="flex items-baseline justify-between gap-4 py-3">
           <dt className={tone === 'light' ? 'text-navy/60' : 'text-ink-muted'}>{k}</dt>
           <dd className={cn('text-right font-semibold', v ? (tone === 'light' ? 'text-navy' : 'text-white') : tone === 'light' ? 'text-sea-deep' : 'text-sea')}>{v ?? 'Ask us'}</dd>
@@ -174,7 +226,7 @@ export function ProgramFacts({ program, tone = 'light' }: { program: Program; to
 export function ProgramSection({ showLink = true }: { showLink?: boolean }) {
   const program = programs.find((p) => p.flagship) ?? programs[0];
   return (
-    <section id="program" className="scroll-mt-20 bg-soft" aria-labelledby="program-heading">
+    <section id="program" className="scroll-mt-20 bg-white" aria-labelledby="program-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead
           id="program-heading"
@@ -182,7 +234,7 @@ export function ProgramSection({ showLink = true }: { showLink?: boolean }) {
           lead="A structured, practical mentorship that teaches you to analyse, plan and manage risk on your own, with Ritesh sir checking your work along the way."
         />
         <div className="mt-12 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-block border border-line bg-white p-7 sm:p-10">
+          <div className="rounded-block bg-soft p-7 sm:p-10">
             <span className="inline-flex rounded-lg bg-gold px-2.5 py-1 text-xs font-bold text-navy">Flagship program</span>
             <h3 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-navy">{program.name}</h3>
             <p className="mt-3 text-navy/65">{program.forWho}</p>
@@ -229,10 +281,9 @@ export function Personas() {
       <div className="container py-20 sm:py-24">
         <SectionHead id="personas-heading" title="Where are you starting from?" lead="Pick the one that sounds like you and talk to us about the right batch." />
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {personas.map((p, i) => (
+          {personas.map((p) => (
             <div key={p.title} className="flex flex-col rounded-block bg-soft p-6">
-              <span className={cn('h-2 w-12 rounded-full', swatch[i % 4])} aria-hidden="true" />
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-navy">{p.title}</h3>
+              <h3 className="text-xl font-bold tracking-tight text-navy">{p.title}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-navy/65">{p.desc}</p>
               <WhatsAppLink message={p.message} className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800">
                 That’s me: talk to us
@@ -347,7 +398,7 @@ export function Comparison() {
     <section className="bg-navy" aria-labelledby="compare-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="compare-heading" tone="dark" title="Why not just follow tips or watch videos?" lead="Both are cheaper today and expensive later. Here’s the difference." />
-        <div className="mt-12 overflow-x-auto rounded-block bg-navy-850">
+        <div className="relative mt-12 overflow-x-auto rounded-block bg-navy-850">
           <table className="w-full min-w-[640px] text-left">
             <caption className="sr-only">Comparison of Buy The Dip mentorship with tip groups and self-learning</caption>
             <thead>
@@ -393,7 +444,9 @@ export function WhyUs() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {whyUs.map((w, i) => (
             <div key={w.title} className="rounded-block bg-soft p-6">
-              <span className={cn('block h-9 w-9 rounded-xl', swatch[i % 4])} aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-sea">
+                {[<UserIcon key="u" className="h-5 w-5" />, <JournalIcon key="j" className="h-5 w-5" />, <PulseIcon key="p" className="h-5 w-5" />, <ShieldIcon key="s" className="h-5 w-5" />][i % 4]}
+              </span>
               <h3 className="mt-6 text-lg font-bold tracking-tight text-navy">{w.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-navy/65">{w.desc}</p>
             </div>
@@ -435,6 +488,7 @@ export function Philosophy() {
 /* ───────── Centre gallery ───────── */
 
 export function CentreGallery() {
+  if (centre.photos.every((p) => !p.src)) return null; // shown once real photos are added
   return (
     <section className="bg-soft" aria-labelledby="centre-heading">
       <div className="container py-20 sm:py-24">
@@ -480,6 +534,7 @@ export function CentreGallery() {
 /* ───────── Videos ───────── */
 
 export function Videos() {
+  if (videos.every((v) => !v.youtubeId)) return null; // shown once real videos are added
   return (
     <section className="bg-navy" aria-labelledby="videos-heading">
       <div className="container py-20 sm:py-24">
@@ -520,6 +575,7 @@ export function Videos() {
 /* ───────── Testimonials ───────── */
 
 export function Testimonials() {
+  if (testimonials.every((t) => t.placeholder)) return null; // shown once real reviews are added
   return (
     <section className="bg-white" aria-labelledby="testimonials-heading">
       <div className="container py-20 sm:py-24">
@@ -603,38 +659,57 @@ export function AcademyFaq() {
   );
 }
 
-/* ───────── Enrol (lead form) ───────── */
+/* ───────── Admissions (enrol form + contact) ───────── */
 
 export function EnrolSection() {
+  const contact = [
+    admissions.hours && { icon: ClockIcon, label: 'Admissions desk', value: admissions.hours },
+    centre.address && { icon: MapPinIcon, label: 'Centre', value: centre.address },
+    admissions.phone && { icon: ChatBubbleIcon, label: 'Phone', value: admissions.phone },
+  ].filter(Boolean) as { icon: typeof ClockIcon; label: string; value: string }[];
   return (
     <section id="enrol" className="scroll-mt-20 bg-soft" aria-labelledby="enrol-heading">
       <div className="container py-20 sm:py-24">
-        <div className="grid gap-3 lg:grid-cols-[1fr_1.1fr]">
-          <div className="flex flex-col rounded-block bg-navy p-7 sm:p-10">
+        <div className="grid overflow-hidden rounded-block bg-navy lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex flex-col p-7 sm:p-10 lg:p-12">
             <SectionHead
               id="enrol-heading"
               tone="dark"
-              title="Book a free demo class"
-              lead="Sit in on a session, meet Ritesh sir and see how the program works before you decide. Our team will call or WhatsApp you with the next slot."
+              title="Book your free demo class"
+              lead="Sit in on a session, meet Ritesh sir and see how the program works before you decide. Our admissions team will call you with the next available slot."
             />
             <ul className="mt-8 space-y-3 text-ink-muted">
-              {['No obligation to enrol', 'Ask about fees, batches and timings', 'Get the full brochure'].map((b) => (
+              {['No payment or obligation to enrol', 'Ask about fees, batches and timings', 'Get the full brochure on the call'].map((b) => (
                 <li key={b} className="flex gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-sea">
-                    <CheckIcon className="h-3.5 w-3.5 text-navy" />
-                  </span>
+                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-sea" />
                   {b}
                 </li>
               ))}
             </ul>
-            <DipLine className="mt-auto hidden h-28 w-full pt-10 lg:block" muted="#AAB6C6" />
-            <div className="mt-8 flex flex-wrap gap-3">
+            {contact.length > 0 && (
+              <dl className="mt-8 space-y-4 border-t border-navy-700 pt-8">
+                {contact.map((c) => (
+                  <div key={c.label} className="flex gap-3">
+                    <c.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                    <div>
+                      <dt className="text-sm text-ink-subtle">{c.label}</dt>
+                      <dd className="text-white">{c.value}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="mt-auto flex flex-wrap gap-3 pt-10">
               <WhatsAppButton message={WA_ENQUIRY} label="Ask on WhatsApp" className="h-12 rounded-xl px-6" />
               <BrochureDownload variant="outline" className="rounded-xl" />
             </div>
           </div>
-          <div className="rounded-block bg-navy-850 p-6 sm:p-10">
-            <LeadForm form="enquiry" defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
+          <div className="bg-navy-850 p-7 sm:p-10 lg:p-12">
+            <p className="text-lg font-bold text-white">Your details</p>
+            <p className="mt-1 text-sm text-ink-muted">We usually call back within one working day.</p>
+            <div className="mt-6">
+              <LeadForm form="enquiry" defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
+            </div>
           </div>
         </div>
       </div>

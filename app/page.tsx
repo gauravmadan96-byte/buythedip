@@ -4,14 +4,11 @@ import {
   Admission,
   Comparison,
   Highlights,
-  Personas,
-  QuickCallback,
+  KeyFacts,
   CentreGallery,
   EnrolSection,
   Journey,
-  MentorPortrait,
   MentorSection,
-  Philosophy,
   ProgramSection,
   SectionHead,
   btn,
@@ -21,8 +18,9 @@ import {
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
 import { ArrowRightIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
-import { StockSearch } from '@/components/StockSearch';
 import { TopicArt } from '@/components/TopicArt';
+import { LeadForm } from '@/components/leads/LeadForm';
+import { StockSearch } from '@/components/StockSearch';
 import { academyFaqs, mentor, programs } from '@/lib/content/academy';
 import { learnTopics } from '@/lib/content/learn';
 import { staticPages } from '@/lib/content/pages';
@@ -54,18 +52,16 @@ export default function HomePage() {
         ]}
       />
       <Hero />
+      <KeyFacts />
       <Highlights />
-      <QuickCallback />
       <ProgramSection />
-      <Personas />
-      <MentorSection />
       <Journey />
-      <Comparison />
+      <MentorSection />
       <Testimonials />
+      <Admission />
+      <Comparison />
       <Videos />
       <CentreGallery />
-      <Philosophy />
-      <Admission />
       <FreeTools />
       <Blog />
       <AcademyFaq />
@@ -74,51 +70,47 @@ export default function HomePage() {
   );
 }
 
-/* ───────── Hero: the brand template as a swatch board ───────── */
+/* ───────── Hero ───────── */
 
 function Hero() {
   return (
     <section className="-mt-16 bg-navy pt-16">
-      <div className="container grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-20">
+      <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-lg bg-navy-850 px-3 py-1.5 text-sm text-ink-muted">
-            <span className="flex gap-0.5" aria-hidden="true">
-              <span className="h-2 w-2 rounded-[3px] bg-down" />
-              <span className="h-2 w-2 rounded-[3px] bg-sea" />
-            </span>
-            Trading &amp; investing academy in India
-          </p>
-          <h1 className="mt-6 text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.25rem]">
-            Become an independent, disciplined trader.
+          <p className="text-sm font-semibold text-gold">Buy The Dip · Trading &amp; Investing Academy</p>
+          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-[3.5rem] lg:text-[4rem]">
+            Learn to trade with a system, not tips.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted sm:text-xl">
-            A structured, practical mentorship program led by <strong className="font-semibold text-white">{mentor.name}</strong>, NISM-certified
-            mentor with 10+ years of trading experience.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+            A structured, practical mentorship program that helps you become an independent, disciplined trader, under the guidance of{' '}
+            <strong className="font-semibold text-white">{mentor.name}</strong>.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#enrol" className={btn.primary + ' px-7'}>
-              Book a free demo class
-            </a>
+          <dl className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-navy-700 border-y border-navy-700 py-5">
+            {mentor.credentials.map((c, i) => (
+              <div key={c.label} className={cn('flex flex-col', i > 0 && 'pl-5')}>
+                <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{c.label}</dt>
+                <dd className="order-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">{c.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <BrochureDownload variant="outline" className="rounded-xl" />
+            <a href="#curriculum" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
+              View curriculum
+            </a>
           </div>
-          <p className="mt-6 text-sm text-ink-subtle">No tips. No calls. Just a process you can follow on your own.</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-[1.25fr_1fr]">
-          <MentorPortrait className="col-span-2 aspect-[4/3] sm:col-span-1 sm:row-span-3 sm:aspect-auto sm:min-h-[460px]" priority />
-          {mentor.credentials.map((c, i) => (
-            <div
-              key={c.label}
-              className={cn(
-                'flex flex-col justify-between rounded-block p-5',
-                ['bg-sea text-navy', 'bg-gold text-navy', 'bg-soft text-navy'][i % 3],
-                i === 2 && 'col-span-2 sm:col-span-1',
-              )}
-            >
-              <span className="text-sm font-medium opacity-75">{c.label}</span>
-              <span className="mt-6 text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">{c.value}</span>
-            </div>
-          ))}
+        <div id="demo" className="scroll-mt-24 rounded-block bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] sm:p-8">
+          <p className="text-xl font-bold tracking-tight text-navy">Book a free demo class</p>
+          <p className="mt-1 text-sm text-navy/60">Meet Ritesh sir and see a class before you decide.</p>
+          <div className="mt-6 rounded-2xl bg-navy p-5">
+            <LeadForm form="enquiry" compact defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
+          </div>
+          <p className="mt-4 flex items-center gap-2 text-xs text-navy/55">
+            <span className="h-1.5 w-1.5 rounded-full bg-sea" aria-hidden="true" />
+            No payment needed. We call back within one working day.
+          </p>
         </div>
       </div>
     </section>
@@ -162,7 +154,6 @@ function FreeTools() {
     </section>
   );
 }
-
 /* ───────── Blog ───────── */
 
 function Blog() {

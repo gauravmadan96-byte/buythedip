@@ -102,13 +102,20 @@ export const modules = [
   },
 ];
 
-/** Short facts about how the program is delivered. Only list what is true. */
+/** What's included in the program. Only list what is true. */
 export const highlights = [
-  { title: 'Classroom sessions', desc: 'Learn face to face at our centre' },
-  { title: 'Live-market practice', desc: 'Apply concepts during market hours' },
-  { title: 'Doubt support', desc: 'Ask Ritesh sir and the team anytime' },
-  { title: 'Trade journal reviews', desc: 'Your trades checked by a mentor' },
-];
+  { icon: 'classroom', title: 'Classroom sessions', desc: 'Learn face to face at our centre, in small batches.', points: ['Concepts explained step by step', 'Ask questions as they come up'] },
+  { icon: 'pulse', title: 'Live-market practice', desc: 'Apply every concept on live charts during market hours.', points: ['Real charts, real company numbers', 'No simulated textbook examples'] },
+  { icon: 'chat', title: 'Doubt support', desc: 'Reach Ritesh sir and the team when you get stuck.', points: ['Clear doubts between classes', 'Guidance on your own analysis'] },
+  { icon: 'journal', title: 'Trade journal reviews', desc: 'Your trades and plan reviewed by a mentor.', points: ['Spot mistakes before they repeat', 'Build discipline through review'] },
+] as const;
+
+/** Admissions desk details shown in the contact block. Fill in when known. */
+export const admissions = {
+  hours: null as string | null, // e.g. 'Mon–Sat, 10 AM – 7 PM'
+  email: null as string | null,
+  phone: null as string | null,
+};
 
 export const personas: { title: string; desc: string; message: string }[] = [
   { title: 'Never traded before', desc: 'You opened a demat account but don’t know where to start, and you don’t want to learn by losing money.', message: 'Hi, I am a complete beginner and want to learn trading the right way.' },
