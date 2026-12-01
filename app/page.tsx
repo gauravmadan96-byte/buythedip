@@ -19,6 +19,7 @@ import {
 } from '@/components/academy/sections';
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
 import { HeroCandles } from '@/components/academy/HeroCandles';
+import { HeroVideoButton } from '@/components/academy/HeroVideoButton';
 import { TrustMarquee } from '@/components/academy/TrustMarquee';
 import { ArrowRightIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
@@ -63,10 +64,10 @@ export default function HomePage() {
       <TradersEdge />
       <Journey />
       <MentorSection />
+      <Videos />
       <Testimonials />
       <Admission />
       <Comparison />
-      <Videos />
       <CentreGallery />
       <FreeTools />
       <Blog />
@@ -106,10 +107,8 @@ function Hero() {
             ))}
           </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <HeroVideoButton />
             <BrochureDownload variant="outline" className="rounded-xl" />
-            <a href="#curriculum" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
-              View curriculum
-            </a>
           </div>
         </div>
 

@@ -24,6 +24,7 @@ import { LeadForm } from '../leads/LeadForm';
 import { WhatsAppButton, WhatsAppLink } from '../WhatsAppWidget';
 import { BrochureDownload } from './BrochureDownload';
 import { CurriculumTabs } from './CurriculumTabs';
+import { InstagramReel } from './InstagramReel';
 import { AwardIcon, CalendarIcon, ChatBubbleIcon, ClassroomIcon, ClockIcon, JournalIcon, MapPinIcon, PulseIcon, ShieldIcon, UserIcon } from './icons';
 
 const ICONS = { classroom: ClassroomIcon, pulse: PulseIcon, chat: ChatBubbleIcon, journal: JournalIcon } as const;
@@ -508,16 +509,19 @@ export function CentreGallery() {
 /* ───────── Videos ───────── */
 
 export function Videos() {
-  if (videos.every((v) => !v.youtubeId)) return null; // shown once real videos are added
+  const real = videos.filter((v) => v.instagramId || v.youtubeId);
+  if (real.length === 0) return null; // shown once real videos are added
   return (
-    <section className="bg-navy-glow" aria-labelledby="videos-heading">
+    <section id="videos" className="scroll-mt-20 bg-white" aria-labelledby="videos-heading">
       <div className="container py-20 sm:py-24">
-        <SectionHead id="videos-heading" tone="dark" title="See how we teach" lead="Short videos from our classes and from students who have been through the program." />
-        <div data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-3">
-          {videos.map((v) => (
-            <figure key={v.title} className="rounded-block bg-navy-850 p-3">
-              <div className="relative aspect-video overflow-hidden rounded-2xl bg-navy">
-                {v.youtubeId ? (
+        <SectionHead id="videos-heading" title="See it for yourself" lead="Ritesh sir in class, and a student in their own words." />
+        <div data-reveal-stagger className={cn('mx-auto mt-12 grid max-w-4xl gap-6', real.length > 1 && 'md:grid-cols-2')}>
+          {real.map((v) => (
+            <figure key={v.title} className="card-hover rounded-block border border-line bg-soft-fade p-3">
+              {v.instagramId ? (
+                <InstagramReel id={v.instagramId} title={v.title} className="mx-auto h-[620px] max-w-[400px]" />
+              ) : (
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-navy">
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}`}
                     title={v.title}
@@ -526,18 +530,12 @@ export function Videos() {
                     allowFullScreen
                     className="absolute inset-0 h-full w-full"
                   />
-                ) : (
-                  <div className="flex h-full flex-col items-center justify-center gap-3">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-down text-white">
-                      <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" fill="currentColor" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                    <span className="text-xs text-ink-subtle">YouTube video goes here</span>
-                  </div>
-                )}
-              </div>
-              <figcaption className="px-2 pb-2 pt-4 font-semibold text-white">{v.title}</figcaption>
+                </div>
+              )}
+              <figcaption className="px-3 pb-3 pt-5">
+                <span className="block text-lg font-bold text-navy">{v.title}</span>
+                {v.desc && <span className="mt-1 block text-[15px] text-navy/65">{v.desc}</span>}
+              </figcaption>
             </figure>
           ))}
         </div>

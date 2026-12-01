@@ -197,13 +197,26 @@ export const centre = {
   ],
 };
 
-export type Video = { title: string; youtubeId: string | null; placeholder?: boolean };
+export type Video = {
+  title: string;
+  desc?: string;
+  /** Instagram reel ID: the part after /reel/ in the link. */
+  instagramId?: string | null;
+  /** YouTube video ID: the part after v= in the link. */
+  youtubeId?: string | null;
+  placeholder?: boolean;
+};
 
-/** YouTube video IDs (the part after v= in the link). */
+/** Hero "watch" video. For a silent background video, add the MP4 at /public/videos/hero.mp4 and set `file`. */
+export const heroVideo = {
+  title: 'Ritesh sir in action',
+  instagramId: 'DZKfTNbBqRn' as string | null,
+  file: null as string | null, // e.g. '/videos/hero.mp4'
+};
+
 export const videos: Video[] = [
-  { title: 'Meet Ritesh sir: how we teach trading', youtubeId: null, placeholder: true },
-  { title: 'Inside a live market class', youtubeId: null, placeholder: true },
-  { title: 'Student review: what changed after the course', youtubeId: null, placeholder: true },
+  { title: 'Ritesh sir in action', desc: 'A look at how we teach: calm, structured and focused on process.', instagramId: 'DZKfTNbBqRn' },
+  { title: 'Student review', desc: 'A student on what changed in their approach to the market after the program.', instagramId: 'DcIlmXchugs' },
 ];
 
 export type Testimonial = { name: string; city: string; role?: string; quote: string; photo?: string; placeholder?: boolean };
