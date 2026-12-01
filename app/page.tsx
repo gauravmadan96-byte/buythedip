@@ -3,28 +3,25 @@ import {
   AcademyFaq,
   Admission,
   Comparison,
-  Highlights,
-  KeyFacts,
-  CentreGallery,
   EnrolSection,
+  Highlights,
   Journey,
+  KeyFacts,
+  MentorPortrait,
   MentorSection,
   ProgramOverview,
-  TradersEdge,
-  DisclaimerBlock,
   SectionHead,
-  btn,
   Testimonials,
   Videos,
+  btn,
 } from '@/components/academy/sections';
-import { BrochureDownload } from '@/components/academy/BrochureDownload';
+import { AwardIcon, ShieldIcon, UserIcon } from '@/components/academy/icons';
 import { HeroCandles } from '@/components/academy/HeroCandles';
 import { HeroVideoButton } from '@/components/academy/HeroVideoButton';
 import { TrustMarquee } from '@/components/academy/TrustMarquee';
 import { ArrowRightIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { TopicArt } from '@/components/TopicArt';
-import { LeadForm } from '@/components/leads/LeadForm';
 import { StockSearch } from '@/components/StockSearch';
 import { academyFaqs, mentor, programs } from '@/lib/content/academy';
 import { learnTopics } from '@/lib/content/learn';
@@ -32,7 +29,6 @@ import { staticPages } from '@/lib/content/pages';
 import { courseSchema, faqSchema, personSchema, webPageSchema } from '@/lib/schema';
 import { buildMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { cn } from '@/lib/utils';
 
 const page = staticPages.home;
 
@@ -61,140 +57,124 @@ export default function HomePage() {
       <KeyFacts />
       <Highlights />
       <ProgramOverview />
-      <TradersEdge />
       <Journey />
-      <MentorSection />
-      <Videos />
+      <MentorSection media="reel" />
+      <Videos skipHero title="Hear it from a student" lead="A student on what changed in their approach to the market." />
       <Testimonials />
-      <Admission />
       <Comparison />
-      <CentreGallery />
-      <FreeTools />
-      <Blog />
+      <Admission />
+      <Resources />
       <AcademyFaq />
-      <DisclaimerBlock />
       <EnrolSection />
     </>
   );
 }
 
-/* ───────── Hero ───────── */
+/* ───────── Hero: portrait-led, premium ───────── */
+
+const chips = [
+  { icon: AwardIcon, title: 'NISM-certified', sub: 'Certified mentor', pos: 'left-0 top-10 sm:-left-10' },
+  { icon: UserIcon, title: '1000s trained', sub: 'Students mentored', pos: 'right-0 top-1/2 sm:-right-8' },
+  { icon: ShieldIcon, title: 'No tips. Ever.', sub: 'Process over predictions', pos: 'bottom-24 left-0 sm:-left-12' },
+];
 
 function Hero() {
   return (
-    <section className="bg-hero relative -mt-16 overflow-hidden pt-16">
+    <section className="lux-hero relative -mt-16 overflow-hidden pt-16">
       <div aria-hidden="true" className="bg-grid absolute inset-0" />
-      <HeroCandles className="opacity-40" />
-      <div className="container relative grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28">
+      <HeroCandles className="opacity-25" />
+      <div className="container relative grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
         <div>
-          <p className="inline-flex animate-fade-in items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-sm font-semibold text-gold-light">
+          <p className="glass inline-flex animate-fade-in items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-gold-light">
             <span className="pulse-dot h-2 w-2 rounded-full bg-sea" aria-hidden="true" />
-            Trading &amp; Investing Academy · Batches enrolling now
+            <span className="sm:hidden">Batches enrolling now</span>
+            <span className="hidden sm:inline">Trading &amp; Investing Academy · Batches enrolling now</span>
           </p>
-          <h1 className="mt-6 animate-page-in text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-[3.5rem] lg:text-[4rem]">
-            Learn to trade with a <span className="text-gradient-green">system</span>, not tips.
+          <h1 className="mt-7 animate-page-in text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-[3.6rem] lg:text-[4.4rem]">
+            Learn to trade with a <span className="text-gradient-gold">system</span>, not tips.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
             A structured, practical mentorship program that helps you become an independent, disciplined trader, under the guidance of{' '}
-            <strong className="font-semibold text-white">{mentor.name}</strong>.
+            <strong className="font-semibold text-white">{mentor.name}</strong>, NISM-certified mentor with 10+ years in the markets.
           </p>
-          <dl className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-navy-700 border-y border-navy-700 py-5">
-            {mentor.credentials.map((c, i) => (
-              <div key={c.label} className={cn('flex flex-col', i > 0 && 'pl-5')}>
-                <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{c.label}</dt>
-                <dd className="text-gradient-gold order-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{c.value}</dd>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="#enrol" className={btn.primary + ' h-14 px-8 text-base'}>
+              Apply now: free demo class
+            </a>
+            <HeroVideoButton />
+          </div>
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-3">
+            {mentor.credentials.map((c) => (
+              <div key={c.label} className="glass flex flex-col rounded-2xl p-3 sm:p-4">
+                <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted">{c.label}</dt>
+                <dd className="text-gradient-gold order-1 whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-3xl">{c.value}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <HeroVideoButton />
-            <BrochureDownload variant="outline" className="rounded-xl" />
-          </div>
         </div>
 
-        <div id="demo" className="relative scroll-mt-24 animate-pop-in">
-          <div aria-hidden="true" className="absolute -inset-px rounded-[1.6rem] bg-[linear-gradient(135deg,rgba(214,168,79,.9),rgba(3,206,96,.9))] opacity-80 blur-[2px]" />
-          <span className="float-slow absolute -top-4 right-6 z-10 rounded-full bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] px-3.5 py-1.5 text-xs font-bold text-navy shadow-lg">Free · No payment</span>
-          <div className="relative rounded-block bg-white p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] sm:p-8">
-          <p className="text-xl font-bold tracking-tight text-navy">Book a free demo class</p>
-          <p className="mt-1 text-sm text-navy/60">Meet Ritesh sir and see a class before you decide.</p>
-          <div className="bg-navy-glow mt-6 rounded-2xl p-5">
-            <LeadForm form="enquiry" compact defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
-          </div>
-          <p className="mt-4 flex items-center gap-2 text-xs text-navy/55">
-            <span className="h-1.5 w-1.5 rounded-full bg-sea" aria-hidden="true" />
-            No payment needed. We call back within one working day.
-          </p>
-          </div>
+        <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[440px]">
+          <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gold/25 blur-[90px]" />
+          <MentorPortrait className="relative aspect-[4/5] w-full" priority />
+          {chips.map((c, i) => (
+            <div key={c.title} className={`float-slow absolute hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#0D1826]/90 px-4 py-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,.8)] backdrop-blur-md sm:flex ${c.pos}`} style={{ animationDelay: `${i * 1.2}s` }}>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#F3D894,#D6A84F)] text-navy">
+                <c.icon className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-sm font-bold text-white">{c.title}</span>
+                <span className="block text-xs text-ink-muted">{c.sub}</span>
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-/* ───────── Free tools (supporting feature) ───────── */
+/* ───────── Free resources: tools + latest articles ───────── */
 
-function FreeTools() {
+function Resources() {
+  const posts = learnTopics.filter((t) => t.published).slice(0, 3);
   return (
-    <section className="bg-white" aria-labelledby="tools-heading">
-      <div className="container py-20 sm:py-24">
-        <div data-reveal className="bg-navy-glow relative grid items-center gap-10 overflow-hidden rounded-block p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <span className="inline-flex rounded-lg bg-[linear-gradient(135deg,#2EE07F,#02AE51)] px-2.5 py-1 text-xs font-bold text-navy">Free for everyone</span>
-            <SectionHead
-              id="tools-heading"
-              tone="dark"
-              className="mt-4"
-              title="Practise with our free tools"
-              lead="The same checks we teach in class: fundamental and technical analysis for any NSE, BSE or US stock, plus a position size calculator."
-            />
-            <div className="mt-6 flex flex-wrap gap-2">
+    <section className="lux-bg" aria-labelledby="resources-heading">
+      <div className="container py-20 sm:py-28">
+        <SectionHead id="resources-heading" title="Free resources" lead="Practise with the same tools we use in class, and read plain-language lessons from our classroom." />
+        <div className="mt-12 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+          <div data-reveal className="glass-strong rounded-block p-6 sm:p-8">
+            <p className="text-lg font-bold text-white">Analyse any stock for free</p>
+            <p className="mt-1 text-sm text-ink-muted">Fundamental and technical analysis for NSE, BSE and US stocks.</p>
+            <div className="mt-5">
+              <StockSearch />
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
               {[
                 ['Fundamental analysis', '/fundamental-analysis'],
                 ['Technical analysis', '/technical-analysis'],
                 ['Position size calculator', '/position-size-calculator'],
               ].map(([label, href]) => (
-                <Link key={href} href={href} className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-navy-850 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800">
+                <Link key={href} href={href} className="btn-glass inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold">
                   {label} <ArrowRightIcon className="h-4 w-4" />
                 </Link>
               ))}
             </div>
+            <p className="mt-4 text-xs text-ink-subtle">Educational analysis only. Not a recommendation to buy or sell.</p>
           </div>
-          <div className="rounded-block bg-navy-850 p-5 sm:p-6">
-            <StockSearch />
-            <p className="mt-3 text-xs text-ink-subtle">Educational analysis only. Not a recommendation to buy or sell.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-/* ───────── Blog ───────── */
-
-function Blog() {
-  const posts = learnTopics.filter((t) => t.published).slice(0, 3);
-  return (
-    <section className="bg-soft" aria-labelledby="blog-heading">
-      <div className="container py-20 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead id="blog-heading" title="From the blog" lead="Plain-language lessons from our classroom, free to read." />
-          <Link href="/learn" className={btn.ghostLight}>
-            All articles <ArrowRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
-        <div data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-3">
-          {posts.map((t) => (
-            <Link key={t.slug} href={`/learn/${t.slug}`} className="card-hover group flex flex-col rounded-block border border-line bg-white p-3 hover:border-sea/40">
-              <TopicArt slug={t.slug} className="aspect-[16/9] w-full rounded-2xl border-0" />
-              <div className="flex flex-1 flex-col p-4">
-                <h3 className="text-xl font-bold leading-snug tracking-tight text-navy">{t.title}</h3>
-                <p className="mt-2 line-clamp-2 flex-1 text-[15px] text-navy/60">{t.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-sea-deep">
-                  Read article <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <div data-reveal-stagger className="flex flex-col gap-3">
+            {posts.map((t) => (
+              <Link key={t.slug} href={`/learn/${t.slug}`} className="glass glass-hover group flex items-center gap-4 rounded-2xl p-4">
+                <TopicArt slug={t.slug} className="h-20 w-28 shrink-0 rounded-xl border-0" />
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug text-white group-hover:text-gold-light">{t.title}</span>
+                  <span className="mt-1 line-clamp-2 text-sm text-ink-muted">{t.description}</span>
                 </span>
-              </div>
+              </Link>
+            ))}
+            <Link href="/learn" className="mt-1 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-gold-light hover:text-gold">
+              All articles <ArrowRightIcon className="h-4 w-4" />
             </Link>
-          ))}
+          </div>
         </div>
       </div>
     </section>

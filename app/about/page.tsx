@@ -19,7 +19,7 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={[webPageSchema({ name: page.title, description: page.description, path: page.path, crumbs }), breadcrumbSchema(crumbs), personSchema()]} />
-      <section className="bg-hero relative -mt-16 overflow-hidden pt-16">
+      <section className="lux-hero relative -mt-16 overflow-hidden pt-16">
         <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <div className="container relative grid items-center gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
           <div>
@@ -41,13 +41,13 @@ export default function AboutPage() {
               <Credentials />
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#enrol" className="inline-flex h-12 items-center rounded-xl bg-sea px-7 font-semibold text-navy hover:bg-sea-dark">
+              <a href="#enrol" className="btn-gold inline-flex h-12 items-center rounded-xl px-7 font-semibold">
                 Book a free demo class
               </a>
               <WhatsAppButton message="Hi, I would like to learn trading with Ritesh sir." label="WhatsApp us" className="h-12 rounded-xl px-6" />
             </div>
           </div>
-          <MentorPortrait className="mx-auto aspect-[4/5] w-full max-w-md" priority />
+          <MentorPortrait className="mx-auto aspect-[4/5] w-full max-w-sm sm:max-w-md" priority />
         </div>
       </section>
       <Philosophy />

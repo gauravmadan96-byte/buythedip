@@ -24,8 +24,8 @@ export function MobileCtaBar() {
           <ChatIcon className="h-5 w-5" />
           WhatsApp
         </a>
-        <a href={demo} className="btn-gradient inline-flex h-12 items-center justify-center rounded-full bg-sea font-semibold text-navy-950">
-          Book free demo
+        <a href={demo} className="btn-gold inline-flex h-12 items-center justify-center rounded-full font-semibold">
+          Apply now
         </a>
       </div>
     </div>

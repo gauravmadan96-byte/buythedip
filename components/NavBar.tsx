@@ -39,7 +39,7 @@ export function NavBar() {
     <header
       className={cn(
         'sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300',
-        scrolled || open ? 'border-b border-navy-700/70 bg-navy' : 'border-b border-transparent bg-navy',
+        scrolled || open ? 'border-b border-white/[0.08] bg-[#0B1520]/80 backdrop-blur-xl' : 'border-b border-transparent bg-transparent',
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-navy">

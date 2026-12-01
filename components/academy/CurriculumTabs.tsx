@@ -40,11 +40,11 @@ export function CurriculumTabs() {
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
               'flex shrink-0 items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left font-semibold transition-all duration-300',
-              active === i ? 'bg-navy-glow text-white shadow-[0_18px_40px_-24px_rgba(16,28,44,.7)]' : 'border border-line bg-white text-navy hover:border-navy/25',
+              active === i ? 'glass-strong text-white ring-1 ring-gold/40' : 'glass text-ink-muted hover:text-white',
             )}
           >
             <span>{t.label}</span>
-            <span className={cn('rounded-lg px-2 py-0.5 text-xs font-bold', active === i ? 'bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] text-navy' : 'bg-soft text-navy/60')}>
+            <span className={cn('rounded-lg px-2 py-0.5 text-xs font-bold', active === i ? 'bg-[linear-gradient(135deg,#F3D894,#D6A84F)] text-navy' : 'bg-white/[0.06] text-ink-muted')}>
               {t.modules.length} {t.modules.length === 1 ? 'module' : 'modules'}
             </span>
           </button>
@@ -55,26 +55,26 @@ export function CurriculumTabs() {
         {track.modules.map((mi, k) => {
           const m = modules[mi];
           return (
-            <details key={`${active}-${mi}`} open={k === 0} className="faq group animate-pop-in rounded-block border border-line bg-white open:border-gold/50 motion-reduce:animate-none" style={{ animationDelay: `${k * 80}ms` }}>
+            <details key={`${active}-${mi}`} open={k === 0} className="faq glass group animate-pop-in rounded-block open:border-gold/35 motion-reduce:animate-none" style={{ animationDelay: `${k * 80}ms` }}>
               <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-4 p-5 marker:hidden sm:gap-6 sm:p-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-lg font-bold text-gold transition-colors group-open:bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] group-open:text-navy">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.06] text-lg font-bold text-gold ring-1 ring-gold/25 transition-colors group-open:bg-[linear-gradient(135deg,#F3D894,#D6A84F)] group-open:text-navy">
                   {String(mi + 1).padStart(2, '0')}
                 </span>
                 <span>
-                  <span className="block text-lg font-bold tracking-tight text-navy sm:text-xl">{m.title}</span>
-                  <span className="mt-1 hidden max-w-2xl text-[15px] leading-relaxed text-navy/60 sm:block">{m.desc}</span>
+                  <span className="block text-lg font-bold tracking-tight text-white sm:text-xl">{m.title}</span>
+                  <span className="mt-1 hidden max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:block">{m.desc}</span>
                 </span>
                 <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
-                  <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 bg-navy" />
-                  <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 bg-navy transition-transform duration-300 group-open:rotate-90" />
+                  <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 bg-gold" />
+                  <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 bg-gold transition-transform duration-300 group-open:rotate-90" />
                 </span>
               </summary>
               <div className="px-5 pb-6 sm:pl-[6.5rem] sm:pr-6">
-                <p className="mb-4 text-[15px] leading-relaxed text-navy/60 sm:hidden">{m.desc}</p>
+                <p className="mb-4 text-[15px] leading-relaxed text-ink-muted sm:hidden">{m.desc}</p>
                 <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                   {m.topics.map((t) => (
-                    <li key={t} className="flex gap-2.5 text-[15px] text-navy/80">
-                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sea-deep" />
+                    <li key={t} className="flex gap-2.5 text-[15px] text-white/80">
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sea" />
                       {t}
                     </li>
                   ))}
