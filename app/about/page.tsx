@@ -19,8 +19,9 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={[webPageSchema({ name: page.title, description: page.description, path: page.path, crumbs }), breadcrumbSchema(crumbs), personSchema()]} />
-      <section className="-mt-16 bg-navy pt-16">
-        <div className="container grid items-center gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
+      <section className="bg-hero relative -mt-16 overflow-hidden pt-16">
+        <div aria-hidden="true" className="bg-grid absolute inset-0" />
+        <div className="container relative grid items-center gap-12 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
           <div>
             <Breadcrumbs items={crumbs} />
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">

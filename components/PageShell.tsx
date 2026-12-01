@@ -25,7 +25,8 @@ export function PageShell({
   return (
     <>
       <JsonLd data={[webPageSchema({ name: title, description, path, crumbs }), breadcrumbSchema(crumbs)]} />
-      <section className="-mt-16 bg-navy pt-16">
+      <section className="bg-hero relative -mt-16 overflow-hidden pt-16">
+        <div aria-hidden="true" className="bg-grid absolute inset-0" />
         <div className="container relative py-12 sm:py-16">
           <Breadcrumbs items={crumbs} />
           <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl">{title}</h1>

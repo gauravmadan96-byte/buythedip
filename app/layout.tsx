@@ -10,6 +10,7 @@ import { AnnouncementBar } from '@/components/academy/AnnouncementBar';
 import { MobileCtaBar } from '@/components/academy/MobileCtaBar';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { UtmCapture } from '@/components/UtmCapture';
+import { RevealObserver } from '@/components/RevealObserver';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
@@ -45,7 +46,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={onest.variable}>
+    <html lang="en-IN" className={onest.variable} suppressHydrationWarning>
+      <head>
+        {/* Marks the page ready for scroll-reveal before first paint; without JS everything stays visible. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-ready')" }} />
+      </head>
       <body className="flex min-h-screen flex-col pb-[76px] font-sans sm:pb-0">
         <GoogleTagManagerNoScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
@@ -60,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <UtmCapture />
         <SmoothScroll />
+        <RevealObserver />
         <GoogleTagManager />
       </body>
     </html>

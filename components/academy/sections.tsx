@@ -37,7 +37,7 @@ const ICONS = { classroom: ClassroomIcon, pulse: PulseIcon, chat: ChatBubbleIcon
 const WA_ENQUIRY = 'Hi, I want to know about the Trading & Investing Mentorship Program and the next batch.';
 
 export const btn = {
-  primary: 'inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-sea px-6 font-semibold text-navy transition-colors hover:bg-sea-dark',
+  primary: 'btn-gradient inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-sea px-6 font-semibold text-navy',
   ghostDark: 'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-navy-700 px-6 font-semibold text-white transition-colors hover:border-white/40',
   ghostLight: 'inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-navy/15 px-6 font-semibold text-navy transition-colors hover:border-navy/40',
 };
@@ -48,8 +48,8 @@ type Tone = 'dark' | 'light';
 
 export function SectionHead({ title, lead, tone = 'light', id, className }: { title: string; lead?: string; tone?: Tone; id?: string; className?: string }) {
   return (
-    <div className={cn('max-w-2xl', className)}>
-      <h2 id={id} className={cn('text-3xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem]', tone === 'dark' ? 'text-white' : 'text-navy')}>
+    <div data-reveal className={cn('max-w-2xl', className)}>
+      <h2 id={id} className={cn('text-3xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem]', tone === 'dark' ? 'text-gradient-light' : 'text-navy')}>
         {title}
       </h2>
       {lead && <p className={cn('mt-4 text-lg leading-relaxed', tone === 'dark' ? 'text-ink-muted' : 'text-navy/65')}>{lead}</p>}
@@ -119,7 +119,7 @@ export function KeyFacts() {
     { icon: AwardIcon, label: 'Mentor', value: 'Ritesh Agarwal, NISM-certified' },
   ];
   return (
-    <section className="border-b border-line bg-white" aria-label="Program key facts">
+    <section className="relative border-b border-line bg-white" aria-label="Program key facts">
       <dl className="container grid grid-cols-2 lg:grid-cols-4">
         {facts.map((f, i) => (
           <div key={f.label} className={cn('flex items-center gap-4 py-6 sm:py-7', i % 2 === 1 && 'pl-4 sm:pl-6', i > 0 && 'lg:border-l lg:border-line lg:pl-8', i >= 2 && 'border-t border-line lg:border-t-0')}>
@@ -144,12 +144,12 @@ export function Highlights() {
     <section className="bg-soft" aria-labelledby="included-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="included-heading" title="What’s included" lead="Everything you need to go from learning concepts to applying them with discipline." />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((h) => {
             const Icon = ICONS[h.icon];
             return (
-              <li key={h.title} className="flex flex-col rounded-block border border-line bg-white p-6">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-sea">
+              <li key={h.title} className="card-hover flex flex-col rounded-block border border-line bg-white p-6 hover:border-sea/40">
+                <span className="icon-gradient flex h-12 w-12 items-center justify-center rounded-xl text-sea transition-colors duration-300">
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-6 text-lg font-bold tracking-tight text-navy">{h.title}</h3>
@@ -184,7 +184,7 @@ export function QuickCallback() {
             </h2>
             <p className="mt-3 text-navy/65">Leave your name and number. We’ll call you back about the program, fees and batch timings. No pressure to join.</p>
           </div>
-          <div className="rounded-block bg-navy p-5 sm:p-6">
+          <div className="bg-navy-glow rounded-block p-5 sm:p-6">
             <LeadForm form="enquiry" compact defaultInterest="Mentorship Program" submitLabel="Request a callback" />
           </div>
         </div>
@@ -234,8 +234,8 @@ export function ProgramSection({ showLink = true }: { showLink?: boolean }) {
           lead="A structured, practical mentorship that teaches you to analyse, plan and manage risk on your own, with Ritesh sir checking your work along the way."
         />
         <div className="mt-12 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-block bg-soft p-7 sm:p-10">
-            <span className="inline-flex rounded-lg bg-gold px-2.5 py-1 text-xs font-bold text-navy">Flagship program</span>
+          <div data-reveal className="rounded-block bg-soft-fade border-gradient p-7 sm:p-10">
+            <span className="inline-flex rounded-lg bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] px-2.5 py-1 text-xs font-bold text-navy">Flagship program</span>
             <h3 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-navy">{program.name}</h3>
             <p className="mt-3 text-navy/65">{program.forWho}</p>
             <p className="mt-8 font-semibold text-navy">By the end, you will be able to:</p>
@@ -250,7 +250,7 @@ export function ProgramSection({ showLink = true }: { showLink?: boolean }) {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col rounded-block bg-navy p-7 text-white sm:p-10">
+          <div data-reveal style={{ ['--reveal-delay' as string]: '120ms' }} className="bg-navy-glow flex flex-col rounded-block p-7 text-white sm:p-10">
             <p className="text-lg font-bold">Program details</p>
             <div className="mt-2">
               <ProgramFacts program={program} tone="dark" />
@@ -280,9 +280,9 @@ export function Personas() {
     <section className="bg-white" aria-labelledby="personas-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="personas-heading" title="Where are you starting from?" lead="Pick the one that sounds like you and talk to us about the right batch." />
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {personas.map((p) => (
-            <div key={p.title} className="flex flex-col rounded-block bg-soft p-6">
+            <div key={p.title} className="card-hover flex flex-col rounded-block bg-soft-fade border border-line p-6">
               <h3 className="text-xl font-bold tracking-tight text-navy">{p.title}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-navy/65">{p.desc}</p>
               <WhatsAppLink message={p.message} className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800">
@@ -300,9 +300,12 @@ export function Personas() {
 
 export function MentorSection() {
   return (
-    <section className="bg-navy" aria-labelledby="mentor-heading">
+    <section className="bg-navy-glow relative overflow-hidden" aria-labelledby="mentor-heading">
       <div className="container grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[460px_1fr]">
-        <MentorPortrait className="aspect-[4/5] w-full max-w-md" />
+        <div data-reveal className="relative">
+          <div aria-hidden="true" className="absolute -inset-3 rounded-[1.9rem] bg-[linear-gradient(135deg,rgba(214,168,79,.55),rgba(3,206,96,.45))] opacity-60 blur-xl" />
+          <MentorPortrait className="relative aspect-[4/5] w-full max-w-md" />
+        </div>
         <div>
           <SectionHead id="mentor-heading" tone="dark" title="Learn from someone who trades, not just teaches" />
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-muted">
@@ -334,12 +337,12 @@ export function Journey({ title = 'Six modules, in the order that works' }: { ti
           <SectionHead id="journey-heading" title={title} lead="Each module builds on the last. Open a module to see what it covers." />
           <BrochureDownload variant="light" label="Download full syllabus" className="rounded-xl" />
         </div>
-        <ol className="mt-12 space-y-3">
+        <ol data-reveal-stagger className="mt-12 space-y-3">
           {modules.map((m, i) => (
             <li key={m.title}>
-              <details className="faq group rounded-block border border-line bg-white" open={i === 0}>
+              <details className="faq group rounded-block border border-line bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-28px_rgba(16,28,44,.45)] open:border-gold/50" open={i === 0}>
                 <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-4 p-5 marker:hidden sm:gap-6 sm:p-6">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-lg font-bold text-gold transition-colors group-open:bg-gold group-open:text-navy">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-lg font-bold text-gold transition-colors group-open:bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] group-open:text-navy">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>
@@ -395,10 +398,10 @@ function Cell({ v, highlight }: { v: boolean | string; highlight?: boolean }) {
 
 export function Comparison() {
   return (
-    <section className="bg-navy" aria-labelledby="compare-heading">
+    <section className="bg-navy-glow" aria-labelledby="compare-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="compare-heading" tone="dark" title="Why not just follow tips or watch videos?" lead="Both are cheaper today and expensive later. Here’s the difference." />
-        <div className="relative mt-12 overflow-x-auto rounded-block bg-navy-850">
+        <div data-reveal className="border-gradient-dark relative mt-12 overflow-x-auto rounded-block">
           <table className="w-full min-w-[640px] text-left">
             <caption className="sr-only">Comparison of Buy The Dip mentorship with tip groups and self-learning</caption>
             <thead>
@@ -407,7 +410,7 @@ export function Comparison() {
                   <span className="sr-only">Feature</span>
                 </th>
                 {comparison.columns.map((c, i) => (
-                  <th key={c} scope="col" className={cn('p-5 text-center text-base font-bold', i === 0 ? 'bg-sea text-navy' : 'text-ink-muted')}>
+                  <th key={c} scope="col" className={cn('p-5 text-center text-base font-bold', i === 0 ? 'bg-[linear-gradient(135deg,#2EE07F,#02AE51)] text-navy' : 'text-ink-muted')}>
                     {c}
                   </th>
                 ))}
@@ -441,10 +444,10 @@ export function WhyUs() {
     <section className="bg-white" aria-labelledby="why-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="why-heading" title="What you get that a YouTube playlist can’t give you" />
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-stagger className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {whyUs.map((w, i) => (
-            <div key={w.title} className="rounded-block bg-soft p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-sea">
+            <div key={w.title} className="card-hover rounded-block border border-line bg-soft-fade p-6">
+              <span className="icon-gradient flex h-11 w-11 items-center justify-center rounded-xl text-sea transition-colors duration-300">
                 {[<UserIcon key="u" className="h-5 w-5" />, <JournalIcon key="j" className="h-5 w-5" />, <PulseIcon key="p" className="h-5 w-5" />, <ShieldIcon key="s" className="h-5 w-5" />][i % 4]}
               </span>
               <h3 className="mt-6 text-lg font-bold tracking-tight text-navy">{w.title}</h3>
@@ -466,14 +469,14 @@ export function Philosophy() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHead id="philosophy-heading" title="Our philosophy" lead="Why we teach the way we do, and why we will never sell you tips." />
-            <div className="mt-10 hidden rounded-block bg-navy p-6 lg:block">
+            <div className="bg-navy-glow mt-10 hidden rounded-block p-6 lg:block">
               <DipLine className="h-40 w-full" muted="#AAB6C6" />
               <p className="mt-4 text-sm text-ink-muted">The dip is where most traders panic. A plan is what lets you act calmly.</p>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div data-reveal-stagger className="grid gap-3 sm:grid-cols-2">
             {philosophy.map((p, i) => (
-              <div key={p.title} className={cn('rounded-block p-6 text-navy', i === 0 ? 'bg-sea sm:col-span-2' : 'bg-soft')}>
+              <div key={p.title} className={cn('rounded-block p-6 text-navy', i === 0 ? 'bg-[linear-gradient(135deg,#2EE07F,#03CE60_50%,#02AE51)] sm:col-span-2' : 'card-hover border border-line bg-soft-fade')}>
                 <h3 className="text-xl font-bold tracking-tight">{p.title}</h3>
                 <p className={cn('mt-2 leading-relaxed', i === 0 ? 'text-navy/80' : 'text-navy/65')}>{p.desc}</p>
               </div>
@@ -536,10 +539,10 @@ export function CentreGallery() {
 export function Videos() {
   if (videos.every((v) => !v.youtubeId)) return null; // shown once real videos are added
   return (
-    <section className="bg-navy" aria-labelledby="videos-heading">
+    <section className="bg-navy-glow" aria-labelledby="videos-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="videos-heading" tone="dark" title="See how we teach" lead="Short videos from our classes and from students who have been through the program." />
-        <div className="mt-12 grid gap-3 md:grid-cols-3">
+        <div data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-3">
           {videos.map((v) => (
             <figure key={v.title} className="rounded-block bg-navy-850 p-3">
               <div className="relative aspect-video overflow-hidden rounded-2xl bg-navy">
@@ -580,7 +583,7 @@ export function Testimonials() {
     <section className="bg-white" aria-labelledby="testimonials-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="testimonials-heading" title="What our students say" lead="In their own words: what they learned and how their approach to the market changed." />
-        <div className="mt-12 grid gap-3 md:grid-cols-3">
+        <div data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <figure key={i} className={cn('flex flex-col rounded-block bg-soft p-7', t.placeholder && 'border-2 border-dashed border-line')}>
               {t.placeholder && <span className="mb-4 self-start rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-navy/60">Sample slot: add a real review</span>}
@@ -614,10 +617,10 @@ export function Admission() {
     <section className="bg-soft" aria-labelledby="admission-heading">
       <div className="container py-20 sm:py-24">
         <SectionHead id="admission-heading" title="How to join" lead="Four steps, starting with a free demo. No payment until you’ve seen a class." />
-        <ol className="mt-12 grid gap-3 md:grid-cols-4">
+        <ol data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-4">
           {admissionSteps.map((st, i) => (
-            <li key={st.title} className={cn('rounded-block p-6', i === 0 ? 'bg-navy text-white' : 'border border-line bg-white text-navy')}>
-              <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl font-bold', i === 0 ? 'bg-sea text-navy' : 'bg-soft text-navy')}>{i + 1}</span>
+            <li key={st.title} className={cn('rounded-block p-6', i === 0 ? 'bg-navy-glow text-white' : 'card-hover border border-line bg-white text-navy')}>
+              <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl font-bold', i === 0 ? 'bg-[linear-gradient(135deg,#2EE07F,#02AE51)] text-navy pulse-dot' : 'bg-soft text-navy')}>{i + 1}</span>
               <h3 className="mt-6 text-lg font-bold tracking-tight">{st.title}</h3>
               <p className={cn('mt-1.5 text-[15px] leading-relaxed', i === 0 ? 'text-ink-muted' : 'text-navy/65')}>{st.desc}</p>
             </li>
@@ -640,7 +643,7 @@ export function AcademyFaq() {
     <section className="bg-white" aria-labelledby="faq-heading">
       <div className="container grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
         <SectionHead id="faq-heading" title="Questions before you join" />
-        <div className="space-y-3">
+        <div data-reveal-stagger className="space-y-3">
           {academyFaqs.map((f) => (
             <details key={f.q} className="faq group rounded-block bg-soft px-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-navy marker:hidden">
@@ -670,7 +673,7 @@ export function EnrolSection() {
   return (
     <section id="enrol" className="scroll-mt-20 bg-soft" aria-labelledby="enrol-heading">
       <div className="container py-20 sm:py-24">
-        <div className="grid overflow-hidden rounded-block bg-navy lg:grid-cols-[1fr_1.1fr]">
+        <div data-reveal className="bg-navy-glow grid overflow-hidden rounded-block lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col p-7 sm:p-10 lg:p-12">
             <SectionHead
               id="enrol-heading"
@@ -704,7 +707,7 @@ export function EnrolSection() {
               <BrochureDownload variant="outline" className="rounded-xl" />
             </div>
           </div>
-          <div className="bg-navy-850 p-7 sm:p-10 lg:p-12">
+          <div className="bg-navy-850/80 p-7 backdrop-blur sm:p-10 lg:p-12">
             <p className="text-lg font-bold text-white">Your details</p>
             <p className="mt-1 text-sm text-ink-muted">We usually call back within one working day.</p>
             <div className="mt-6">

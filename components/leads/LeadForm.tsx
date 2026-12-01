@@ -335,7 +335,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-sea px-6 font-semibold text-navy-950 transition-colors hover:bg-sea-dark disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 btn-gradient rounded-xl bg-sea px-6 font-semibold text-navy-950 disabled:cursor-wait disabled:opacity-70"
       >
         {status === 'submitting' && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
         {status === 'submitting' ? 'Submitting…' : (submitLabel ?? 'Submit')}

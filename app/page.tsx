@@ -16,6 +16,8 @@ import {
   Videos,
 } from '@/components/academy/sections';
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
+import { HeroCandles } from '@/components/academy/HeroCandles';
+import { TrustMarquee } from '@/components/academy/TrustMarquee';
 import { ArrowRightIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { TopicArt } from '@/components/TopicArt';
@@ -52,6 +54,7 @@ export default function HomePage() {
         ]}
       />
       <Hero />
+      <TrustMarquee />
       <KeyFacts />
       <Highlights />
       <ProgramSection />
@@ -74,12 +77,17 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className="-mt-16 bg-navy pt-16">
-      <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24">
+    <section className="bg-hero relative -mt-16 overflow-hidden pt-16">
+      <div aria-hidden="true" className="bg-grid absolute inset-0" />
+      <HeroCandles className="opacity-40" />
+      <div className="container relative grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28">
         <div>
-          <p className="text-sm font-semibold text-gold">Buy The Dip · Trading &amp; Investing Academy</p>
-          <h1 className="mt-5 text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-[3.5rem] lg:text-[4rem]">
-            Learn to trade with a system, not tips.
+          <p className="inline-flex animate-fade-in items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-sm font-semibold text-gold-light">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-sea" aria-hidden="true" />
+            Trading &amp; Investing Academy · Batches enrolling now
+          </p>
+          <h1 className="mt-6 animate-page-in text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-white sm:text-[3.5rem] lg:text-[4rem]">
+            Learn to trade with a <span className="text-gradient-green">system</span>, not tips.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
             A structured, practical mentorship program that helps you become an independent, disciplined trader, under the guidance of{' '}
@@ -89,7 +97,7 @@ function Hero() {
             {mentor.credentials.map((c, i) => (
               <div key={c.label} className={cn('flex flex-col', i > 0 && 'pl-5')}>
                 <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{c.label}</dt>
-                <dd className="order-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">{c.value}</dd>
+                <dd className="text-gradient-gold order-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{c.value}</dd>
               </div>
             ))}
           </dl>
@@ -101,16 +109,20 @@ function Hero() {
           </div>
         </div>
 
-        <div id="demo" className="scroll-mt-24 rounded-block bg-white p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] sm:p-8">
+        <div id="demo" className="relative scroll-mt-24 animate-pop-in">
+          <div aria-hidden="true" className="absolute -inset-px rounded-[1.6rem] bg-[linear-gradient(135deg,rgba(214,168,79,.9),rgba(3,206,96,.9))] opacity-80 blur-[2px]" />
+          <span className="float-slow absolute -top-4 right-6 z-10 rounded-full bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] px-3.5 py-1.5 text-xs font-bold text-navy shadow-lg">Free · No payment</span>
+          <div className="relative rounded-block bg-white p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] sm:p-8">
           <p className="text-xl font-bold tracking-tight text-navy">Book a free demo class</p>
           <p className="mt-1 text-sm text-navy/60">Meet Ritesh sir and see a class before you decide.</p>
-          <div className="mt-6 rounded-2xl bg-navy p-5">
+          <div className="bg-navy-glow mt-6 rounded-2xl p-5">
             <LeadForm form="enquiry" compact defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
           </div>
           <p className="mt-4 flex items-center gap-2 text-xs text-navy/55">
             <span className="h-1.5 w-1.5 rounded-full bg-sea" aria-hidden="true" />
             No payment needed. We call back within one working day.
           </p>
+          </div>
         </div>
       </div>
     </section>
@@ -123,9 +135,9 @@ function FreeTools() {
   return (
     <section className="bg-white" aria-labelledby="tools-heading">
       <div className="container py-20 sm:py-24">
-        <div className="grid items-center gap-10 rounded-block bg-navy p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+        <div data-reveal className="bg-navy-glow relative grid items-center gap-10 overflow-hidden rounded-block p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <span className="inline-flex rounded-lg bg-sea px-2.5 py-1 text-xs font-bold text-navy">Free for everyone</span>
+            <span className="inline-flex rounded-lg bg-[linear-gradient(135deg,#2EE07F,#02AE51)] px-2.5 py-1 text-xs font-bold text-navy">Free for everyone</span>
             <SectionHead
               id="tools-heading"
               tone="dark"
@@ -167,9 +179,9 @@ function Blog() {
             All articles <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-12 grid gap-3 md:grid-cols-3">
+        <div data-reveal-stagger className="mt-12 grid gap-3 md:grid-cols-3">
           {posts.map((t) => (
-            <Link key={t.slug} href={`/learn/${t.slug}`} className="group flex flex-col rounded-block border border-line bg-white p-3 transition-colors hover:border-navy/25">
+            <Link key={t.slug} href={`/learn/${t.slug}`} className="card-hover group flex flex-col rounded-block border border-line bg-white p-3 hover:border-sea/40">
               <TopicArt slug={t.slug} className="aspect-[16/9] w-full rounded-2xl border-0" />
               <div className="flex flex-1 flex-col p-4">
                 <h3 className="text-xl font-bold leading-snug tracking-tight text-navy">{t.title}</h3>
