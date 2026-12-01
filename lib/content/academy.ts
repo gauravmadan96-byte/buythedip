@@ -15,7 +15,7 @@ export const mentor = {
   shortName: 'Ritesh sir',
   role: 'Founder & Head Mentor',
   // Put the real photo at /public/images/ritesh.jpg (portrait, ≥ 900px tall) and set this path.
-  photo: null as string | null, // e.g. '/images/ritesh.jpg'
+  photo: '/images/ritesh.jpg' as string | null,
   credentials: [
     { value: 'NISM', label: 'Certified mentor' },
     { value: '10+ yrs', label: 'Active trading experience' },

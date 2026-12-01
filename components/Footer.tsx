@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
-import { Logo } from './Logo';
+import { LogoBadge } from './Logo';
 
 const toolLinks = [
   { label: 'Fundamental Analysis', href: '/fundamental-analysis' },
@@ -30,7 +30,7 @@ export function Footer() {
     <footer className="border-t border-navy-700/60 bg-navy-900">
       <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo />
+          <LogoBadge size={104} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
             A trading and investing academy led by Ritesh Agarwal, NISM-certified mentor. Structured, practical mentorship to help you trade with discipline. No tips, ever.
           </p>
