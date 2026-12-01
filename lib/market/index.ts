@@ -2,7 +2,7 @@ import 'server-only';
 import { unstable_cache } from 'next/cache';
 import { cache } from 'react';
 import { stockSlug, symbolCandidates } from './symbols';
-import type { Candle, CompanyData, Interval, MarketDataProvider, Quote, SearchResult } from './types';
+import type { Candle, CompanyData, Interval, MarketDataProvider, MiniQuote, Quote, SearchResult } from './types';
 import { yahooProvider } from './yahoo';
 
 /**
@@ -51,6 +51,12 @@ export const getCandles = cache(
   ),
 );
 
+export const getQuotes = cache(
+  unstable_cache(async (symbols: string[]): Promise<MiniQuote[]> => provider.getQuotes(symbols), ['quotes', provider.name], {
+    revalidate: 2 * MIN,
+  }),
+);
+
 export type ResolvedStock = { symbol: string; name: string; slug: string };
 
 /**
@@ -72,4 +78,4 @@ export const resolveStockSlug = cache(async (slug: string): Promise<ResolvedStoc
 });
 
 export { stockSlug };
-export type { Candle, CompanyData, Interval, Quote, SearchResult };
+export type { Candle, CompanyData, Interval, MiniQuote, Quote, SearchResult };

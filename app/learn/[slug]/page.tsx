@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
+import { ReadingProgress } from '@/components/ReadingProgress';
 import { RichText } from '@/components/RichText';
 import { TopicArt } from '@/components/TopicArt';
 import { ButtonLink } from '@/components/ui/Button';
@@ -56,6 +57,7 @@ export default async function LearnTopicPage({ params }: Props) {
       ]}
       intro={guide.intro}
     >
+      <ReadingProgress />
       {topic.datePublished && (
         <JsonLd
           data={articleSchema({

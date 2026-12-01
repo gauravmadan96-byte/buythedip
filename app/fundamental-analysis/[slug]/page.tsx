@@ -7,6 +7,7 @@ import { ReportDownload } from '@/components/leads/ReportDownload';
 import { DataNotice } from '@/components/stock/DataNotice';
 import { FinancialsChart } from '@/components/stock/FinancialsChart';
 import { RelatedStocks } from '@/components/stock/RelatedStocks';
+import { SectionNav } from '@/components/stock/SectionNav';
 import { StockHeader } from '@/components/stock/StockHeader';
 import { MetricCard, ProgressBar, ScoreGauge } from '@/components/stock/ui';
 import { ButtonLink } from '@/components/ui/Button';
@@ -103,8 +104,9 @@ export default async function StockFundamentalPage({ params }: Props) {
       />
 
       {/* ── Header ── */}
-      <section className="border-b border-navy-700/60 bg-navy-900">
-        <div className="container py-8 sm:py-10">
+      <section className="relative -mt-16 overflow-hidden pt-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.16),transparent)] blur-2xl" />
+        <div className="container relative py-8 sm:py-12">
           <Breadcrumbs items={crumbs} />
           <div className="mt-5">
             <StockHeader quote={quote} title={title} />
@@ -118,7 +120,17 @@ export default async function StockFundamentalPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="container space-y-14 py-10">
+      <SectionNav
+        items={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'metrics', label: 'Key metrics' },
+          { id: 'performance', label: 'Performance & risks' },
+          { id: 'report', label: 'Full report' },
+          { id: 'related', label: 'Related stocks' },
+        ]}
+      />
+
+      <div className="container space-y-16 py-12">
         {!report.dataComplete && (
           <div role="note" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-100">
             Some data is unavailable for this company ({report.missing.join(', ')}), so parts of the analysis are limited. We never
@@ -127,7 +139,7 @@ export default async function StockFundamentalPage({ params }: Props) {
         )}
 
         {/* ── Score + overview ── */}
-        <section className="grid gap-6 lg:grid-cols-[1fr_1.3fr]" aria-labelledby="score-heading">
+        <section id="overview" className="grid scroll-mt-32 gap-6 lg:grid-cols-[1fr_1.3fr]" aria-labelledby="score-heading">
           <div className="card flex flex-col gap-6 p-6 sm:p-8">
             <h2 id="score-heading" className="text-lg font-bold text-white">
               Fundamental score
@@ -185,7 +197,7 @@ export default async function StockFundamentalPage({ params }: Props) {
         </section>
 
         {/* ── Metrics ── */}
-        <section aria-labelledby="metrics-heading">
+        <section id="metrics" className="scroll-mt-32" aria-labelledby="metrics-heading">
           <h2 id="metrics-heading" className="section-title">
             Key metrics for {quote.name}
           </h2>
@@ -198,7 +210,7 @@ export default async function StockFundamentalPage({ params }: Props) {
         </section>
 
         {/* ── Financial performance ── */}
-        <section className="grid gap-6 lg:grid-cols-[1.4fr_1fr]" aria-labelledby="perf-heading">
+        <section id="performance" className="grid scroll-mt-32 gap-6 lg:grid-cols-[1.4fr_1fr]" aria-labelledby="perf-heading">
           <div className="card p-6">
             <h2 id="perf-heading" className="text-lg font-bold text-white">
               Financial performance
@@ -243,7 +255,7 @@ export default async function StockFundamentalPage({ params }: Props) {
         </section>
 
         {/* ── Download CTA ── */}
-        <section className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-sea/30 bg-gradient-to-r from-sea/10 to-transparent p-6 sm:p-8 md:flex-row md:items-center">
+        <section id="report" className="flex scroll-mt-32 flex-col items-start justify-between gap-6 rounded-3xl border border-sea/30 bg-gradient-to-r from-sea/10 to-transparent p-6 sm:p-10 md:flex-row md:items-center">
           <div>
             <h2 className="text-xl font-bold text-white">Get the complete {t} research report</h2>
             <p className="mt-2 max-w-xl text-sm text-ink-muted">
@@ -268,7 +280,9 @@ export default async function StockFundamentalPage({ params }: Props) {
           </Link>
         </section>
 
-        <RelatedStocks symbol={quote.symbol} market={quote.market} basePath="/fundamental-analysis" />
+        <div id="related" className="scroll-mt-32">
+          <RelatedStocks symbol={quote.symbol} market={quote.market} basePath="/fundamental-analysis" />
+        </div>
 
         <DataNotice source={company.source} fetchedAt={company.fetchedAt} />
 

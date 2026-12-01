@@ -20,6 +20,15 @@ Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS. Every
 | **SEO** | SSR/static HTML, unique titles/descriptions, canonicals, Open Graph & Twitter cards, JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, Article, Course), sitemap index + child sitemaps, robots.txt, breadcrumbs, 404 handling, 308 redirects, `noindex` for thin/incomplete pages. |
 | **Analytics** | Google Tag Manager with dataLayer events: `stock_search`, `pdf_download_click`, `lead_form_submit`, `whatsapp_click`, `offline_enquiry`. Search Console and Bing verification via env vars. |
 
+## Design & experience
+
+- **Live hero:** a year of real Nifty 50 closes draws itself on load, with the year's biggest dip and the recovery since marked on the chart. It's pure SVG and CSS, so it adds no JavaScript.
+- **Live ticker tape** of indices and popular stocks (refreshes every 2 minutes, pauses on hover).
+- **⌘K / Ctrl+K search** from anywhere: stocks, pages and guides, fully keyboard-driven.
+- **Smooth scrolling** (Lenis), short page transitions, a sticky section menu on reports, an animated score gauge and a reading-progress bar on guides.
+- **Type:** Bricolage Grotesque for headlines, Geist for text and numbers, both self-hosted with next/font.
+- **Accessibility:** every animation turns off for visitors who prefer reduced motion; visible keyboard focus; semantic headings and landmarks.
+
 ## Quick start
 
 ```bash

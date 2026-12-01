@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { DataNotice } from '@/components/stock/DataNotice';
 import { PriceChart } from '@/components/stock/PriceChart';
 import { RelatedStocks } from '@/components/stock/RelatedStocks';
+import { SectionNav } from '@/components/stock/SectionNav';
 import { StockHeader } from '@/components/stock/StockHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { analyseTechnicals, chartSeries, type Bias } from '@/lib/analysis/technical';
@@ -91,8 +92,9 @@ export default async function StockTechnicalPage({ params }: Props) {
     <>
       <JsonLd data={[webPageSchema({ name: `${title} (${t})`, description: `Technical analysis of ${quote.name}`, path, crumbs }), breadcrumbSchema(crumbs)]} />
 
-      <section className="border-b border-navy-700/60 bg-navy-900">
-        <div className="container py-8 sm:py-10">
+      <section className="relative -mt-16 overflow-hidden pt-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-48 right-0 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.16),transparent)] blur-2xl" />
+        <div className="container relative py-8 sm:py-12">
           <Breadcrumbs items={crumbs} />
           <div className="mt-5">
             <StockHeader quote={quote} title={title} />
@@ -106,7 +108,16 @@ export default async function StockTechnicalPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="container space-y-12 py-10">
+      <SectionNav
+        items={[
+          { id: 'summary', label: 'Summary' },
+          { id: 'chart', label: 'Chart' },
+          { id: 'indicators', label: 'Indicators & levels' },
+          { id: 'explain', label: 'How to read it' },
+        ]}
+      />
+
+      <div className="container space-y-14 py-12">
         {!report ? (
           <div role="note" className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-6 text-amber-100">
             Not enough price history is available for {quote.name} to calculate technical indicators reliably.
@@ -114,7 +125,7 @@ export default async function StockTechnicalPage({ params }: Props) {
         ) : (
           <>
             {/* ── Summary ── */}
-            <section className="grid gap-6 lg:grid-cols-3" aria-labelledby="summary-heading">
+            <section id="summary" className="grid scroll-mt-32 gap-6 lg:grid-cols-3" aria-labelledby="summary-heading">
               <div className="card p-6 lg:col-span-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 id="summary-heading" className="text-lg font-bold text-white">
@@ -135,7 +146,7 @@ export default async function StockTechnicalPage({ params }: Props) {
             </section>
 
             {/* ── Chart ── */}
-            <section aria-labelledby="chart-heading">
+            <section id="chart" className="scroll-mt-32" aria-labelledby="chart-heading">
               <h2 id="chart-heading" className="sr-only">
                 Interactive chart
               </h2>
@@ -143,7 +154,7 @@ export default async function StockTechnicalPage({ params }: Props) {
             </section>
 
             {/* ── Indicators + levels ── */}
-            <section className="grid gap-6 lg:grid-cols-[1.3fr_1fr]" aria-labelledby="ind-heading">
+            <section id="indicators" className="grid scroll-mt-32 gap-6 lg:grid-cols-[1.3fr_1fr]" aria-labelledby="ind-heading">
               <div className="card p-6">
                 <h2 id="ind-heading" className="text-lg font-bold text-white">
                   Indicator readings
@@ -202,7 +213,7 @@ export default async function StockTechnicalPage({ params }: Props) {
         )}
 
         {/* ── Education ── */}
-        <section aria-labelledby="explain-heading">
+        <section id="explain" className="scroll-mt-32" aria-labelledby="explain-heading">
           <h2 id="explain-heading" className="section-title">
             How to read this chart
           </h2>

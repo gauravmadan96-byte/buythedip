@@ -15,6 +15,7 @@ const year = (y: number, rev: number, ni: number, extra: Partial<AnnualFinancial
   totalAssets: 1600,
   currentLiabilities: 400,
   dividendsPaid: -10,
+  sharesOutstanding: 1000,
   ...extra,
 });
 

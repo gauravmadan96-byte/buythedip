@@ -6,6 +6,7 @@ import type {
   CompanyData,
   Market,
   MarketDataProvider,
+  MiniQuote,
   Quote,
   SearchResult,
 } from './types';
@@ -82,6 +83,8 @@ export const yahooProvider: MarketDataProvider = {
         if (!code || !EXCHANGES[code]) continue;
         const info = EXCHANGES[code];
         const name = (q.longname || q.shortname || q.symbol) as string;
+        // Funds are listed as equities by some exchanges but have no company financials
+        if (/\b(ETF|BeES|Fund)\b/i.test(name)) continue;
         // skip odd listings like "TMCV-BL.NS" (block-deal series)
         if (/-[A-Z]{1,2}\.(NS|BO)$/.test(q.symbol)) continue;
         out.push({ symbol: q.symbol, name, exchange: info.name, market: info.market });
@@ -138,6 +141,7 @@ export const yahooProvider: MarketDataProvider = {
           totalAssets: num(r.totalAssets),
           currentLiabilities: num(r.currentLiabilities),
           dividendsPaid: num(r.cashDividendsPaid),
+          sharesOutstanding: num(r.ordinarySharesNumber) ?? num(r.shareIssued),
         }))
         // drop rows that are completely empty (Yahoo pads the series)
         .filter((a) => a.revenue !== null || a.netIncome !== null)
@@ -153,8 +157,13 @@ export const yahooProvider: MarketDataProvider = {
     const ap = summary.assetProfile;
     const de = num(fd?.debtToEquity);
 
+    const quote = mapQuote(symbol, summary);
+    // Some listings intermittently lack market cap in the feed: derive it from reported shares.
+    const shares = [...annuals].reverse().find((a) => a.sharesOutstanding != null)?.sharesOutstanding ?? null;
+    if (quote.marketCap == null && quote.price != null && shares != null) quote.marketCap = quote.price * shares;
+
     return {
-      quote: mapQuote(symbol, summary),
+      quote,
       profile: {
         sector: ap?.sector ?? null,
         industry: ap?.industry ?? null,
@@ -180,6 +189,31 @@ export const yahooProvider: MarketDataProvider = {
       source: 'Yahoo Finance',
       fetchedAt: new Date().toISOString(),
     } satisfies CompanyData;
+  },
+
+  async getQuotes(symbols) {
+    try {
+      const rows = (await yf.quote(symbols, {
+        fields: ['symbol', 'shortName', 'longName', 'regularMarketPrice', 'regularMarketChangePercent', 'currency', 'quoteType'],
+      })) as unknown as Array<Record<string, unknown>>;
+      const list = Array.isArray(rows) ? rows : [rows];
+      return list.flatMap((q): MiniQuote[] => {
+        const price = num(q.regularMarketPrice);
+        if (price == null || typeof q.symbol !== 'string') return [];
+        return [
+          {
+            symbol: q.symbol,
+            name: String(q.longName || q.shortName || q.symbol),
+            price,
+            changePercent: num(q.regularMarketChangePercent),
+            currency: String(q.currency ?? 'USD'),
+            isIndex: q.quoteType === 'INDEX',
+          },
+        ];
+      });
+    } catch (e) {
+      wrap(e, symbols.join(','));
+    }
   },
 
   async getCandles(symbol, interval) {

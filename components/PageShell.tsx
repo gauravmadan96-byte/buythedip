@@ -25,10 +25,11 @@ export function PageShell({
   return (
     <>
       <JsonLd data={[webPageSchema({ name: title, description, path, crumbs }), breadcrumbSchema(crumbs)]} />
-      <section className="border-b border-navy-700/60 bg-navy-900">
-        <div className="container py-10 sm:py-14">
+      <section className="relative -mt-16 overflow-hidden border-b border-navy-700/60 pt-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-48 left-1/4 h-[420px] w-[820px] rounded-full bg-[radial-gradient(closest-side,rgba(31,178,122,.16),transparent)] blur-2xl" />
+        <div className="container relative py-12 sm:py-16">
           <Breadcrumbs items={crumbs} />
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">{title}</h1>
           <div className="mt-4 max-w-prose text-lg leading-relaxed text-ink-muted">{intro}</div>
         </div>
       </section>

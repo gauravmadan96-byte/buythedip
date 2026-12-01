@@ -180,6 +180,7 @@ export function StockSearch({
             <ul
               id={listId}
               role="listbox"
+              data-lenis-prevent
               className="absolute left-0 right-0 top-full z-30 mt-2 max-h-80 overflow-auto rounded-lg border border-navy-700 bg-navy-900 py-1 shadow-2xl shadow-black/40"
             >
               {shownResults.length === 0 ? (

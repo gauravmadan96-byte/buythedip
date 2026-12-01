@@ -29,6 +29,7 @@ export type Quote = {
   dayLow: number | null;
   fiftyTwoWeekHigh: number | null;
   fiftyTwoWeekLow: number | null;
+  /** From the feed, or price × latest reported shares outstanding when the feed omits it. */
   marketCap: number | null;
   volume: number | null;
   /** When the price was last updated by the exchange. */
@@ -74,6 +75,7 @@ export type AnnualFinancials = {
   totalAssets: number | null;
   currentLiabilities: number | null;
   dividendsPaid: number | null;
+  sharesOutstanding: number | null;
 };
 
 export type CompanyData = {
@@ -99,6 +101,16 @@ export type Candle = {
   volume: number;
 };
 
+/** Lightweight quote for tickers and lists (indices allowed). */
+export type MiniQuote = {
+  symbol: string;
+  name: string;
+  price: number;
+  changePercent: number | null; // percent
+  currency: string;
+  isIndex: boolean;
+};
+
 export interface MarketDataProvider {
   readonly name: string;
   readonly attribution: string;
@@ -107,6 +119,8 @@ export interface MarketDataProvider {
   getCompany(symbol: string): Promise<CompanyData | null>;
   getQuote(symbol: string): Promise<Quote | null>;
   getCandles(symbol: string, interval: Interval): Promise<Candle[]>;
+  /** Batch quotes for many symbols at once; unknown symbols are skipped. */
+  getQuotes(symbols: string[]): Promise<MiniQuote[]>;
 }
 
 export class MarketDataError extends Error {

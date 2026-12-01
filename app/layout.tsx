@@ -1,17 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Geist } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleTagManager';
 import { JsonLd } from '@/components/JsonLd';
+import { CommandPalette } from '@/components/CommandPalette';
 import { NavBar } from '@/components/NavBar';
+import { TickerTape } from '@/components/TickerTape';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import { UtmCapture } from '@/components/UtmCapture';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 
 // Self-hosted at build time by next/font: no layout shift, no extra request to Google.
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+// Geist for reading and numbers; Bricolage Grotesque (variable width/optical size) for headlines.
+const geist = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], display: 'swap', variable: '--font-display', axes: ['opsz', 'wdth'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,24 +38,27 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050f24',
+  themeColor: '#050c1d',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" className={`${geist.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <GoogleTagManagerNoScript />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <TickerTape />
         <NavBar />
         <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
         <WhatsAppWidget />
+        <CommandPalette />
         <UtmCapture />
+        <SmoothScroll />
         <GoogleTagManager />
       </body>
     </html>

@@ -15,19 +15,19 @@ export function StockHeader({ quote, title }: { quote: Quote; title: string }) {
           <span className="text-ink-subtle">·</span>
           <span className="text-ink-subtle">{quote.currency}</span>
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.75rem]">{title}</h1>
       </div>
       <div className="lg:text-right">
-        <p className="text-3xl font-bold tabular-nums text-white">{formatPrice(quote.price, quote.currency)}</p>
+        <p className="font-display text-4xl font-bold tabular-nums text-white">{formatPrice(quote.price, quote.currency)}</p>
         {quote.change != null && quote.changePercent != null && (
           <p className={cn('mt-1 text-sm font-semibold tabular-nums', up ? 'text-sea-light' : 'text-red-400')}>
             {up ? '▲' : '▼'} {formatPrice(Math.abs(quote.change), quote.currency)} ({up ? '+' : ''}
             {quote.changePercent.toFixed(2)}%)
           </p>
         )}
-        <p className="mt-1 text-xs text-ink-subtle">
-          Market cap {formatLarge(quote.marketCap, quote.currency)} ·{' '}
-          {quote.delayMinutes ? `Delayed ${quote.delayMinutes} min` : 'Last price'} · {formatDate(quote.asOf, true)}
+        <p className="mt-2 text-sm text-ink-muted">Market cap {formatLarge(quote.marketCap, quote.currency)}</p>
+        <p className="mt-0.5 text-xs text-ink-subtle">
+          {quote.delayMinutes ? `Delayed ${quote.delayMinutes} min` : 'Last price'}, {formatDate(quote.asOf, true)}
         </p>
       </div>
     </div>
