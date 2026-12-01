@@ -47,3 +47,14 @@ export function WhatsAppButton({ message, label = 'Chat on WhatsApp', className 
     </a>
   );
 }
+
+/** Plain text link to WhatsApp with a pre-filled message. */
+export function WhatsAppLink({ message, className, children }: { message: string; className?: string; children: React.ReactNode }) {
+  const pathname = usePathname() || '/';
+  const href = whatsappLink(message) ?? '/contact#enquire';
+  return (
+    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" onClick={() => track({ event: 'whatsapp_click', page: pathname })} className={className}>
+      {children}
+    </a>
+  );
+}

@@ -110,11 +110,11 @@ export const highlights = [
   { title: 'Trade journal reviews', desc: 'Your trades checked by a mentor' },
 ];
 
-export const personas = [
-  { title: 'Never traded before', desc: 'You opened a demat account but don’t know where to start, and you don’t want to learn by losing money.' },
-  { title: 'Trading, but inconsistent', desc: 'You’ve made some trades, but wins and losses feel random. You want a process you can repeat.' },
-  { title: 'Working professionals', desc: 'You want to manage your own investments and trade part-time with clear rules, not screen-watching all day.' },
-  { title: 'Students & graduates', desc: 'You want to understand markets properly early on, and build skills that last a lifetime.' },
+export const personas: { title: string; desc: string; message: string }[] = [
+  { title: 'Never traded before', desc: 'You opened a demat account but don’t know where to start, and you don’t want to learn by losing money.', message: 'Hi, I am a complete beginner and want to learn trading the right way.' },
+  { title: 'Trading, but inconsistent', desc: 'You’ve made some trades, but wins and losses feel random. You want a process you can repeat.', message: 'Hi, I already trade but my results are inconsistent. I want to learn a proper process.' },
+  { title: 'Working professionals', desc: 'You want to manage your own investments and trade part-time with clear rules, not screen-watching all day.', message: 'Hi, I am a working professional and want to learn part-time trading and investing.' },
+  { title: 'Students & graduates', desc: 'You want to understand markets properly early on, and build skills that last a lifetime.', message: 'Hi, I am a student and want to learn the stock market properly.' },
 ];
 
 /** How we compare with the ways most people try to learn. */

@@ -5,6 +5,7 @@ import { LogoBadge } from './Logo';
 const toolLinks = [
   { label: 'Fundamental Analysis', href: '/fundamental-analysis' },
   { label: 'Technical Analysis', href: '/technical-analysis' },
+  { label: 'Position Size Calculator', href: '/position-size-calculator' },
 ];
 
 const academyLinks = [

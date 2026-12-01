@@ -13,7 +13,7 @@ export const leadSchema = z
   .object({
     form: z.enum(FORM_TYPES),
     name: z.string().trim().regex(NAME_RE, 'Please enter your full name (letters only).'),
-    email: z.string().trim().toLowerCase().max(254).regex(EMAIL_RE, 'Please enter a valid email address.'),
+    email: z.string().trim().toLowerCase().max(254).optional().default(''),
     mobile: z.string().trim().max(20).optional().default(''),
     interest: z.enum(INTERESTS).optional().or(z.literal('').transform(() => undefined)),
     experience: z.enum(EXPERIENCE_LEVELS).optional().or(z.literal('').transform(() => undefined)),
@@ -34,6 +34,10 @@ export const leadSchema = z
     idempotencyKey: z.string().uuid(),
   })
   .superRefine((d, ctx) => {
+    // Email is optional only for course enquiries (quick callback: name + mobile).
+    if ((d.form !== 'enquiry' || d.email) && !EMAIL_RE.test(d.email)) {
+      ctx.addIssue({ code: 'custom', path: ['email'], message: 'Please enter a valid email address.' });
+    }
     const needsMobile = d.form !== 'contact';
     if (needsMobile || d.mobile) {
       if (!normaliseMobile(d.mobile)) {

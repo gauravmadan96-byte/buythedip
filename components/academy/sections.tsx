@@ -19,7 +19,7 @@ import {
 import { cn } from '@/lib/utils';
 import { CheckIcon } from '../Icons';
 import { LeadForm } from '../leads/LeadForm';
-import { WhatsAppButton } from '../WhatsAppWidget';
+import { WhatsAppButton, WhatsAppLink } from '../WhatsAppWidget';
 import { BrochureDownload } from './BrochureDownload';
 
 const WA_ENQUIRY = 'Hi, I want to know about the Trading & Investing Mentorship Program and the next batch.';
@@ -231,13 +231,16 @@ export function Personas() {
   return (
     <section className="bg-soft text-navy" aria-labelledby="personas-heading">
       <div className="container py-20 sm:py-24">
-        <SectionHead id="personas-heading" tone="light" title="Is this program for you?" lead="Our students come from very different starting points. Most fit one of these." />
+        <SectionHead id="personas-heading" tone="light" title="Where are you starting from?" lead="Pick the one that sounds like you and talk to us about the right batch." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {personas.map((p, i) => (
-            <div key={p.title} className="relative overflow-hidden rounded-3xl bg-white p-7">
+            <div key={p.title} className="relative flex flex-col overflow-hidden rounded-3xl bg-white p-7">
               <span className={cn('absolute inset-x-0 top-0 h-1', i % 2 ? 'bg-sea' : 'bg-gold')} aria-hidden="true" />
               <h3 className="font-display text-xl font-semibold">{p.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-navy/70">{p.desc}</p>
+              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-navy/70">{p.desc}</p>
+              <WhatsAppLink message={p.message} className="mt-6 inline-flex items-center gap-1.5 self-start font-semibold text-sea-deep hover:underline">
+                That’s me: talk to us
+              </WhatsAppLink>
             </div>
           ))}
         </div>
@@ -585,6 +588,28 @@ export function EnrolSection() {
         </div>
         <div className="rounded-3xl border border-navy-700 bg-navy-950/70 p-6 backdrop-blur sm:p-8">
           <LeadForm form="enquiry" defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Quick callback (course advisor) ───────── */
+
+export function QuickCallback() {
+  return (
+    <section className="bg-soft text-navy" aria-labelledby="callback-heading">
+      <div className="container pt-16 sm:pt-20">
+        <div className="grid items-center gap-8 rounded-[2rem] bg-white p-7 shadow-[0_24px_60px_-34px_rgba(16,28,44,.4)] sm:p-10 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 id="callback-heading" className="font-display text-3xl font-bold leading-tight tracking-[-0.02em]">
+              Not sure where to start? Talk to a course advisor.
+            </h2>
+            <p className="mt-3 text-navy/70">Leave your name and number. We’ll call you back to explain the program, fees and batch timings. No pressure to join.</p>
+          </div>
+          <div className="rounded-2xl bg-navy p-5 sm:p-6">
+            <LeadForm form="enquiry" compact defaultInterest="Mentorship Program" submitLabel="Request a callback" />
+          </div>
         </div>
       </div>
     </section>

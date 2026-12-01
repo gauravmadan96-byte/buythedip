@@ -78,6 +78,16 @@ export const staticPages = {
     priority: 0.9,
     lastModified: '2026-12-01',
   },
+  positionSize: {
+    path: '/position-size-calculator',
+    title: 'Position Size & Risk Calculator',
+    description:
+      'Free position size calculator for Indian stocks. Enter capital, risk %, entry and stop-loss to see how many shares to buy, your maximum loss and risk-reward.',
+    indexable: true,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    lastModified: '2026-12-02',
+  },
   about: {
     path: '/about',
     title: 'About Ritesh Agarwal & Buy The Dip',

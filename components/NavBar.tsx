@@ -33,7 +33,7 @@ export function NavBar() {
   }, [open]);
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`) || (href === '/fundamental-analysis' && pathname.startsWith('/technical-analysis'));
+    pathname === href || pathname.startsWith(`${href}/`) || (href === '/fundamental-analysis' && (pathname.startsWith('/technical-analysis') || pathname === '/position-size-calculator'));
 
   return (
     <header

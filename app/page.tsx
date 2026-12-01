@@ -5,6 +5,7 @@ import {
   Comparison,
   Highlights,
   Personas,
+  QuickCallback,
   CentreGallery,
   Credentials,
   EnrolSection,
@@ -54,6 +55,7 @@ export default function HomePage() {
       />
       <Hero />
       <Highlights />
+      <QuickCallback />
       <ProgramSection />
       <Personas />
       <MentorSection />
@@ -135,6 +137,9 @@ function FreeTools() {
               </Link>
               <Link href="/technical-analysis" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sea-light">
                 Technical analysis <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <Link href="/position-size-calculator" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-sea-light">
+                Position size calculator <ArrowRightIcon className="h-4 w-4" />
               </Link>
             </div>
           </div>

@@ -34,16 +34,26 @@ export function LeadForm({
   defaultInterest,
   submitLabel,
   onSuccess,
+  compact = false,
 }: {
   form: FormType;
   stock?: string;
   defaultInterest?: (typeof INTERESTS)[number];
   submitLabel?: string;
   onSuccess?: (r: Success) => void;
+  /** Quick callback: name + mobile only (enquiry form). */
+  compact?: boolean;
 }) {
   const id = useId();
   const pathname = usePathname() || '/';
-  const [values, setValues] = useState({ name: '', mobile: '', email: '', interest: defaultInterest ?? '', experience: '', message: '' });
+  const [values, setValues] = useState({
+    name: '',
+    mobile: '',
+    email: '',
+    interest: defaultInterest ?? '',
+    experience: '',
+    message: '',
+  });
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
@@ -58,7 +68,12 @@ export function LeadForm({
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       // localStorage only exists in the browser, so prefilling must happen after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setValues((v) => ({ ...v, name: saved.name || '', mobile: saved.mobile || '', email: saved.email || '' }));
+      setValues((v) => ({
+        ...v,
+        name: saved.name || '',
+        mobile: saved.mobile || '',
+        email: saved.email || '',
+      }));
     } catch {
       /* storage unavailable */
     }
@@ -72,7 +87,7 @@ export function LeadForm({
   function validate() {
     const e: Record<string, string> = {};
     if (!NAME_RE.test(values.name.trim())) e.name = 'Please enter your full name.';
-    if (!EMAIL_RE.test(values.email.trim())) e.email = 'Please enter a valid email address.';
+    if ((form !== 'enquiry' || values.email.trim()) && !EMAIL_RE.test(values.email.trim())) e.email = 'Please enter a valid email address.';
     if ((form !== 'contact' || values.mobile.trim()) && !normaliseMobile(values.mobile))
       e.mobile = 'Enter a 10-digit mobile number, or include your country code.';
     if (form === 'contact' && values.message.trim().length < 5) e.message = 'Please enter your message.';
@@ -113,11 +128,23 @@ export function LeadForm({
         throw new Error(data.error || 'Something went wrong. Please try again.');
       }
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: values.name, mobile: values.mobile, email: values.email }));
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            name: values.name,
+            mobile: values.mobile,
+            email: values.email,
+          }),
+        );
       } catch {
         /* ignore */
       }
-      track({ event: 'lead_form_submit', form, interest: values.interest || undefined, ticker: stock });
+      track({
+        event: 'lead_form_submit',
+        form,
+        interest: values.interest || undefined,
+        ticker: stock,
+      });
       if (form === 'enquiry') track({ event: 'offline_enquiry', source: pathname });
       if (form === 'brochure') track({ event: 'brochure_download', source: pathname });
       setStatus('done');
@@ -142,7 +169,8 @@ export function LeadForm({
     );
   }
 
-  const field = 'mt-1.5 block w-full rounded-lg border bg-navy-950 px-3.5 py-2.5 text-white placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-sea/50';
+  const field =
+    'mt-1.5 block w-full rounded-lg border bg-navy-950 px-3.5 py-2.5 text-white placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-sea/50';
   const border = (k: string) => (errors[k] ? 'border-red-400' : 'border-navy-700 focus:border-sea');
   const label = 'block text-sm font-medium text-ink-muted';
   const err = (k: string) =>
@@ -151,7 +179,10 @@ export function LeadForm({
         {errors[k]}
       </p>
     ) : null;
-  const aria = (k: string) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `${id}-${k}-err` : undefined });
+  const aria = (k: string) => ({
+    'aria-invalid': !!errors[k],
+    'aria-describedby': errors[k] ? `${id}-${k}-err` : undefined,
+  });
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -166,11 +197,19 @@ export function LeadForm({
         <label htmlFor={`${id}-name`} className={label}>
           Full name <span className="text-red-300">*</span>
         </label>
-        <input id={`${id}-name`} name="name" autoComplete="name" value={values.name} onChange={set('name')} className={cn(field, border('name'))} {...aria('name')} />
+        <input
+          id={`${id}-name`}
+          name="name"
+          autoComplete="name"
+          value={values.name}
+          onChange={set('name')}
+          className={cn(field, border('name'))}
+          {...aria('name')}
+        />
         {err('name')}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={cn('grid gap-4', !compact && 'sm:grid-cols-2')}>
         <div>
           <label htmlFor={`${id}-mobile`} className={label}>
             Mobile number {form !== 'contact' && <span className="text-red-300">*</span>}
@@ -189,23 +228,25 @@ export function LeadForm({
           />
           {err('mobile')}
         </div>
-        <div>
-          <label htmlFor={`${id}-email`} className={label}>
-            Email address <span className="text-red-300">*</span>
-          </label>
-          <input
-            id={`${id}-email`}
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={set('email')}
-            className={cn(field, border('email'))}
-            {...aria('email')}
-          />
-          {err('email')}
-        </div>
+        {!compact && (
+          <div>
+            <label htmlFor={`${id}-email`} className={label}>
+              Email address {form === 'enquiry' ? <span className="text-ink-subtle">(optional)</span> : <span className="text-red-300">*</span>}
+            </label>
+            <input
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={values.email}
+              onChange={set('email')}
+              className={cn(field, border('email'))}
+              {...aria('email')}
+            />
+            {err('email')}
+          </div>
+        )}
       </div>
 
       {form === 'report' && (
@@ -222,7 +263,7 @@ export function LeadForm({
         </div>
       )}
 
-      {form === 'enquiry' && (
+      {form === 'enquiry' && !compact && (
         <div>
           <label htmlFor={`${id}-experience`} className={label}>
             Your experience <span className="text-ink-subtle">(optional)</span>
@@ -236,7 +277,7 @@ export function LeadForm({
         </div>
       )}
 
-      {form !== 'report' && form !== 'brochure' && (
+      {form !== 'report' && form !== 'brochure' && !compact && (
         <div>
           <label htmlFor={`${id}-message`} className={label}>
             {form === 'contact' ? (
