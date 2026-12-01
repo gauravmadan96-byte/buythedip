@@ -22,10 +22,9 @@ Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS. Every
 
 ## Positioning
 
-**Invest safely. Understand what you own.** The site explains companies in plain language and never gives tips, buy/sell calls or price targets. It's aimed at first-time investors, including the many people who have opened a demat account but never invested, and at Tier 2/3 cities, with Hindi pages.
+**Invest safely. Understand what you own.** The site explains companies in plain language and never gives tips, buy/sell calls or price targets. It's aimed at first-time investors, including the many people who have opened a demat account but never invested, and at Tier 2/3 cities.
 
-- `/start-here` (and `/hi/start-here`): a step-by-step roadmap with an interactive "before your first stock" checklist.
-- Hindi guides at `/hi/learn/*` (stock market basics, fundamental analysis, risk management), with hreflang links. Add more in `lib/content/guides-hi.ts`.
+- `/start-here`: a step-by-step roadmap with an interactive "before your first stock" checklist.
 - The ticker tape shows indices only, not individual stocks.
 - **Ask about this stock** (on every fundamental report): preset questions are answered from the report's data. Requests for advice, targets or predictions are always declined (`lib/assistant/intents.ts`, unit-tested). Free-text questions use Claude only if `ANTHROPIC_API_KEY` is set, with a system prompt that forbids recommendations.
 

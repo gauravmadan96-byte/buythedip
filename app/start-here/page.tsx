@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 
 const page = staticPages.start;
 
-export const metadata = buildMetadata({ ...page, index: page.indexable, languages: { en: '/start-here', hi: '/hi/start-here' } });
+export const metadata = buildMetadata({ ...page, index: page.indexable });
 
 export default function StartHerePage() {
   return <StartHere c={startEn} path={page.path} description={page.description} />;

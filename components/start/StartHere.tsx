@@ -6,26 +6,18 @@ import { Checklist } from './Checklist';
 
 const SEBI_STUDY = 'https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf';
 
-/** Beginner roadmap page, rendered in English or Hindi from the same content shape. */
+/** Beginner roadmap page. */
 export function StartHere({ c, path, description }: { c: StartContent; path: string; description: string }) {
-  const home = c.lang === 'hi' ? 'होम' : 'Home';
   return (
     <PageShell
       title={c.title}
       description={description}
       path={path}
       crumbs={[
-        { name: home, path: '/' },
-        { name: c.lang === 'hi' ? 'शुरुआत' : 'Start here', path },
+        { name: 'Home', path: '/' },
+        { name: 'Start here', path },
       ]}
-      intro={
-        <>
-          <span className="block">{c.intro}</span>
-          <Link href={c.switchHref} hrefLang={c.lang === 'hi' ? 'en' : 'hi'} className="mt-5 inline-flex rounded-full border border-navy-700 px-4 py-1.5 text-sm text-white hover:border-sea/50">
-            {c.switchLabel}
-          </Link>
-        </>
-      }
+      intro={c.intro}
     >
       <div className="container grid gap-14 py-14 lg:grid-cols-[1.25fr_1fr]">
         {/* Roadmap: a real sequence, so numbered */}
@@ -63,7 +55,7 @@ export function StartHere({ c, path, description }: { c: StartContent; path: str
             <div className="mt-6">
               <Checklist
                 items={c.checklist}
-                storageKey={`btd_first_stock_${c.lang}`}
+                storageKey="btd_first_stock"
                 doneText={c.checklistDone}
                 progress={c.checklist.map((_, i) => c.checklistProgress(i, c.checklist.length)).concat(c.checklistProgress(c.checklist.length, c.checklist.length))}
                 resetLabel={c.checklistReset}

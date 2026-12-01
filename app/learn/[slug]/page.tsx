@@ -8,7 +8,6 @@ import { TopicArt } from '@/components/TopicArt';
 import { ButtonLink } from '@/components/ui/Button';
 import { WhatsAppButton } from '@/components/WhatsAppWidget';
 import { guides } from '@/lib/content/guides';
-import { guidesHi } from '@/lib/content/guides-hi';
 import { getLearnTopic, learnTopics } from '@/lib/content/learn';
 import { formatDate } from '@/lib/format';
 import { articleSchema } from '@/lib/schema';
@@ -33,7 +32,6 @@ export async function generateMetadata({ params }: Props) {
     index: topic.published && !!guides[topic.slug],
     publishedTime: topic.datePublished,
     modifiedTime: topic.dateModified,
-    ...(guidesHi[topic.slug] && { languages: { en: `/learn/${topic.slug}`, hi: `/hi/learn/${topic.slug}` } }),
   });
 }
 
@@ -57,16 +55,7 @@ export default async function LearnTopicPage({ params }: Props) {
         { name: 'Learn', path: '/learn' },
         { name: topic.title, path },
       ]}
-      intro={
-        <>
-          <span className="block">{guide.intro}</span>
-          {guidesHi[topic.slug] && (
-            <Link href={`/hi/learn/${topic.slug}`} hrefLang="hi" className="mt-5 inline-flex rounded-full border border-navy-700 px-4 py-1.5 text-sm text-white hover:border-sea/50">
-              हिंदी में पढ़ें
-            </Link>
-          )}
-        </>
-      }
+      intro={guide.intro}
     >
       <ReadingProgress />
       {topic.datePublished && (

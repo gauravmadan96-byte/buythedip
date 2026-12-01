@@ -1,7 +1,6 @@
 import { absoluteUrl } from './site';
 import { staticPages } from './content/pages';
 import { learnTopics } from './content/learn';
-import { guidesHi } from './content/guides-hi';
 import { curatedWithSlugs } from './content/stocks';
 
 export type SitemapEntry = {
@@ -24,8 +23,7 @@ export const sitemapSources: Record<string, () => SitemapEntry[]> = {
         lastModified: p.lastModified,
         changeFrequency: p.changeFrequency,
         priority: p.priority,
-      }))
-      .concat([{ path: '/hi/start-here', lastModified: staticPages.start.lastModified, changeFrequency: 'monthly', priority: 0.8 }]),
+      })),
 
   'sitemap-education.xml': () =>
     learnTopics
@@ -35,15 +33,7 @@ export const sitemapSources: Record<string, () => SitemapEntry[]> = {
         lastModified: t.dateModified ?? t.datePublished,
         changeFrequency: 'monthly' as const,
         priority: 0.7,
-      }))
-      .concat(
-        Object.keys(guidesHi).map((slug) => ({
-          path: `/hi/learn/${slug}`,
-          lastModified: learnTopics.find((t) => t.slug === slug)?.dateModified ?? learnTopics.find((t) => t.slug === slug)?.datePublished,
-          changeFrequency: 'monthly' as const,
-          priority: 0.6,
-        })),
-      ),
+      })),
 
   'sitemap-stocks.xml': () =>
     // Pages re-check data completeness at render time and noindex themselves if incomplete.

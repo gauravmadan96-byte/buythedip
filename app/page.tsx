@@ -451,7 +451,7 @@ const faqs = [
   },
   {
     q: 'I opened a demat account but never invested. Where do I begin?',
-    a: 'Start with our step-by-step roadmap. It covers what to learn first, how to check a company and the common mistakes to avoid. It’s also available in Hindi.',
+    a: 'Start with our step-by-step roadmap. It covers what to learn first, how to check a company and the common mistakes to avoid.',
   },
   {
     q: 'Is this investment advice?',

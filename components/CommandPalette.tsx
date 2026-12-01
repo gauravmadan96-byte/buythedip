@@ -23,7 +23,6 @@ export function openCommandPalette() {
 
 const pages: Entry[] = [
   { kind: 'page', id: '/start-here', title: 'Start here: new to investing', meta: 'Page', href: '/start-here' },
-  { kind: 'page', id: '/hi/start-here', title: 'नए निवेशकों के लिए रोडमैप (हिंदी)', meta: 'Page', href: '/hi/start-here' },
   ...mainNav.map((n) => ({ kind: 'page' as const, id: n.href, title: n.label, meta: 'Page', href: n.href })),
   ...learnTopics.map((t) => ({ kind: 'page' as const, id: `/learn/${t.slug}`, title: t.title, meta: 'Guide', href: `/learn/${t.slug}` })),
 ];

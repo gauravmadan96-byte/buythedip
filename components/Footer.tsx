@@ -10,7 +10,6 @@ const toolLinks = [
 
 const companyLinks = [
   { label: 'Start here', href: '/start-here' },
-  { label: 'हिंदी में पढ़ें', href: '/hi/start-here' },
   { label: 'Offline Classes', href: '/offline-stock-market-classes' },
   { label: 'Contact Us', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
