@@ -9,7 +9,9 @@ import {
   EnrolSection,
   Journey,
   MentorSection,
-  ProgramSection,
+  ProgramOverview,
+  TradersEdge,
+  DisclaimerBlock,
   SectionHead,
   btn,
   Testimonials,
@@ -57,7 +59,8 @@ export default function HomePage() {
       <TrustMarquee />
       <KeyFacts />
       <Highlights />
-      <ProgramSection />
+      <ProgramOverview />
+      <TradersEdge />
       <Journey />
       <MentorSection />
       <Testimonials />
@@ -68,6 +71,7 @@ export default function HomePage() {
       <FreeTools />
       <Blog />
       <AcademyFaq />
+      <DisclaimerBlock />
       <EnrolSection />
     </>
   );

@@ -69,6 +69,14 @@ export const programs: Program[] = [
 ];
 
 /** The learning journey: a real sequence, students move through it in order. */
+/** Curriculum tabs: groups of the modules below, in order. */
+export const curriculumTracks = [
+  { label: 'Foundations', modules: [0] },
+  { label: 'Analysis', modules: [1, 2] },
+  { label: 'Risk & systems', modules: [3, 4] },
+  { label: 'Mentorship', modules: [5] },
+];
+
 export const modules = [
   {
     title: 'Market foundations',
@@ -238,4 +246,38 @@ export const academyFaqs = [
     q: 'What do I need to bring?',
     a: 'A laptop or smartphone with a charting app is enough. We will help you set up everything else in the first session.',
   },
+];
+
+/** Program overview cards. */
+export const overview = [
+  {
+    label: 'Learn',
+    title: 'Classroom mentorship',
+    desc: 'Small-batch classes at our centre where every concept is taught step by step and practised on live charts.',
+    points: ['Structured six-module syllabus', 'Live-market practice sessions', 'Questions answered in class'],
+    art: 'classroom',
+  },
+  {
+    label: 'Practise',
+    title: 'Trade reviews with Ritesh sir',
+    desc: 'Your journal, entries, exits and position sizes reviewed by a mentor, so mistakes are caught early.',
+    points: ['Personal feedback on your trades', 'Weekly review sessions', 'Discipline built through routine'],
+    art: 'review',
+  },
+  {
+    label: 'Own it',
+    title: 'Your written trading plan',
+    desc: 'Leave with rules you wrote and tested yourself: what to trade, when to enter, when to exit, how much to risk.',
+    points: ['Back-tested entry and exit rules', 'Position sizing you can repeat', 'A checklist for every trade'],
+    art: 'plan',
+  },
+];
+
+/** The trader's edge: outcomes a student leaves with. */
+export const edge = [
+  { title: 'Framework-driven decisions', desc: 'Every trade follows your written rules, not a hunch or a forwarded tip.' },
+  { title: 'Knowing when to stay out', desc: 'Recognise the setups to skip. Not trading is also a decision.' },
+  { title: 'Risk-first planning', desc: 'Your maximum loss is decided before you enter, every time.' },
+  { title: 'Reading the market yourself', desc: 'Charts and company numbers make sense without anyone explaining them.' },
+  { title: 'A routine that sticks', desc: 'Journaling and reviews turn good habits into consistent behaviour.' },
 ];

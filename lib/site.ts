@@ -42,8 +42,9 @@ export const site = {
 export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
-  { label: 'Courses', href: '/courses' },
-  { label: 'Ritesh sir', href: '/about' },
+  { label: 'Program', href: '/courses' },
+  { label: 'Curriculum', href: '/#curriculum' },
+  { label: 'Mentor', href: '/about' },
   { label: 'Free tools', href: '/fundamental-analysis' },
   { label: 'Blog', href: '/learn' },
   { label: 'Contact', href: '/contact' },

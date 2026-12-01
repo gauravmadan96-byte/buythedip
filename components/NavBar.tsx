@@ -76,8 +76,8 @@ export function NavBar() {
             <span className="hidden xl:inline">Search stocks</span>
             <kbd className="hidden rounded-md border border-navy-700 bg-navy-950 px-1.5 py-0.5 text-[11px] text-ink-subtle md:inline">⌘K</kbd>
           </button>
-          <ButtonLink href="/courses#enrol" size="sm" className="hidden h-10 rounded-xl px-4 lg:inline-flex">
-            Book free demo
+          <ButtonLink href="/#enrol" size="sm" className="hidden h-10 rounded-xl px-5 lg:inline-flex">
+            Apply now
           </ButtonLink>
           <button
             type="button"
@@ -110,8 +110,8 @@ export function NavBar() {
               </li>
             ))}
             <li className="pt-8">
-              <ButtonLink href="/courses#enrol" size="lg" className="w-full rounded-xl">
-                Book a free demo class
+              <ButtonLink href="/#enrol" size="lg" className="w-full rounded-xl">
+                Apply now: book a free demo
               </ButtonLink>
             </li>
           </ul>

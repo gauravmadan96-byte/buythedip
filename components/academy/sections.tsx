@@ -6,9 +6,10 @@ import {
   admissionSteps,
   centre,
   comparison,
+  edge,
+  overview,
   highlights,
   mentor,
-  modules,
   personas,
   philosophy,
   programs,
@@ -22,6 +23,7 @@ import { CheckIcon } from '../Icons';
 import { LeadForm } from '../leads/LeadForm';
 import { WhatsAppButton, WhatsAppLink } from '../WhatsAppWidget';
 import { BrochureDownload } from './BrochureDownload';
+import { CurriculumTabs } from './CurriculumTabs';
 import { AwardIcon, CalendarIcon, ChatBubbleIcon, ClassroomIcon, ClockIcon, JournalIcon, MapPinIcon, PulseIcon, ShieldIcon, UserIcon } from './icons';
 
 const ICONS = { classroom: ClassroomIcon, pulse: PulseIcon, chat: ChatBubbleIcon, journal: JournalIcon } as const;
@@ -300,7 +302,7 @@ export function Personas() {
 
 export function MentorSection() {
   return (
-    <section className="bg-navy-glow relative overflow-hidden" aria-labelledby="mentor-heading">
+    <section id="mentor" className="bg-navy-glow relative scroll-mt-20 overflow-hidden" aria-labelledby="mentor-heading">
       <div className="container grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[460px_1fr]">
         <div data-reveal className="relative">
           <div aria-hidden="true" className="absolute -inset-3 rounded-[1.9rem] bg-[linear-gradient(135deg,rgba(214,168,79,.55),rgba(3,206,96,.45))] opacity-60 blur-xl" />
@@ -329,46 +331,15 @@ export function MentorSection() {
 
 /* ───────── Curriculum ───────── */
 
-export function Journey({ title = 'Six modules, in the order that works' }: { title?: string }) {
+export function Journey({ title = 'Curriculum' }: { title?: string }) {
   return (
     <section id="curriculum" className="scroll-mt-20 bg-soft" aria-labelledby="journey-heading">
       <div className="container py-20 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead id="journey-heading" title={title} lead="Each module builds on the last. Open a module to see what it covers." />
+          <SectionHead id="journey-heading" title={title} lead="Six modules in four tracks. Each builds on the last, and every concept is practised on live charts." />
           <BrochureDownload variant="light" label="Download full syllabus" className="rounded-xl" />
         </div>
-        <ol data-reveal-stagger className="mt-12 space-y-3">
-          {modules.map((m, i) => (
-            <li key={m.title}>
-              <details className="faq group rounded-block border border-line bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-28px_rgba(16,28,44,.45)] open:border-gold/50" open={i === 0}>
-                <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-4 p-5 marker:hidden sm:gap-6 sm:p-6">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-lg font-bold text-gold transition-colors group-open:bg-[linear-gradient(135deg,#F0D08C,#D6A84F)] group-open:text-navy">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>
-                    <span className="block text-lg font-bold tracking-tight text-navy sm:text-xl">{m.title}</span>
-                    <span className="mt-1 hidden max-w-2xl text-[15px] leading-relaxed text-navy/60 sm:block">{m.desc}</span>
-                  </span>
-                  <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
-                    <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 bg-navy" />
-                    <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 bg-navy transition-transform duration-300 group-open:rotate-90" />
-                  </span>
-                </summary>
-                <div className="px-5 pb-6 sm:pl-[6.5rem] sm:pr-6">
-                  <p className="mb-4 text-[15px] leading-relaxed text-navy/60 sm:hidden">{m.desc}</p>
-                  <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                    {m.topics.map((t) => (
-                      <li key={t} className="flex gap-2.5 text-[15px] text-navy/80">
-                        <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sea-deep" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
-            </li>
-          ))}
-        </ol>
+        <CurriculumTabs />
       </div>
     </section>
   );
@@ -678,8 +649,8 @@ export function EnrolSection() {
             <SectionHead
               id="enrol-heading"
               tone="dark"
-              title="Book your free demo class"
-              lead="Sit in on a session, meet Ritesh sir and see how the program works before you decide. Our admissions team will call you with the next available slot."
+              title="Apply for the next batch"
+              lead="Start with a free demo class: sit in on a session, meet Ritesh sir and see how the program works before you decide. Our admissions team will call you with the next available slot."
             />
             <ul className="mt-8 space-y-3 text-ink-muted">
               {['No payment or obligation to enrol', 'Ask about fees, batches and timings', 'Get the full brochure on the call'].map((b) => (
@@ -714,6 +685,160 @@ export function EnrolSection() {
               <LeadForm form="enquiry" defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Program overview (image cards) ───────── */
+
+function OverviewArt({ kind }: { kind: string }) {
+  return (
+    <svg viewBox="0 0 320 180" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id={`ov-bg-${kind}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#16273D" />
+          <stop offset="1" stopColor="#101C2C" />
+        </linearGradient>
+        <linearGradient id={`ov-g-${kind}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#2EE07F" />
+          <stop offset="1" stopColor="#02AE51" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="180" fill={`url(#ov-bg-${kind})`} />
+      <circle cx="270" cy="20" r="80" fill="#03CE60" opacity=".08" />
+      <circle cx="30" cy="170" r="70" fill="#D6A84F" opacity=".08" />
+      {kind === 'classroom' && (
+        <g>
+          <rect x="70" y="30" width="180" height="100" rx="10" fill="#1E3049" stroke="#2E425E" />
+          <path d="M88 108 L120 84 L140 98 L170 66 L190 78 L232 48" fill="none" stroke={`url(#ov-g-${kind})`} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="140" cy="98" r="5" fill="#D6A84F" />
+          <rect x="150" y="130" width="20" height="18" fill="#2E425E" />
+          {[0, 1, 2, 3].map((k) => (
+            <circle key={k} cx={100 + k * 40} cy="162" r="9" fill="#2E425E" />
+          ))}
+        </g>
+      )}
+      {kind === 'review' && (
+        <g>
+          <rect x="90" y="24" width="140" height="134" rx="12" fill="#F4F6F5" />
+          {[0, 1, 2, 3].map((k) => (
+            <g key={k}>
+              <rect x="108" y={46 + k * 26} width="16" height="16" rx="4" fill={k < 3 ? '#03CE60' : '#E2E7EA'} />
+              {k < 3 && <path d={`M111 ${54 + k * 26} l3 3 l6 -6`} stroke="#101C2C" strokeWidth="2" fill="none" strokeLinecap="round" />}
+              <rect x="134" y={50 + k * 26} width={70 - k * 8} height="8" rx="4" fill="#C9D1DA" />
+            </g>
+          ))}
+          <circle cx="232" cy="136" r="22" fill="#D6A84F" />
+          <path d="M222 136 l7 7 l13 -14" stroke="#101C2C" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+      {kind === 'plan' && (
+        <g>
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+            const up = [1, 0, 1, 1, 0, 1, 1, 1][k];
+            const h = [30, 22, 40, 34, 26, 46, 52, 60][k];
+            const y = 140 - [20, 10, 30, 40, 34, 52, 64, 80][k];
+            return (
+              <g key={k}>
+                <line x1={84 + k * 22} x2={84 + k * 22} y1={y - 10} y2={y + h + 8} stroke={up ? '#03CE60' : '#FF0307'} strokeOpacity=".7" />
+                <rect x={78 + k * 22} y={y} width="12" height={h} rx="2" fill={up ? '#03CE60' : '#FF0307'} />
+              </g>
+            );
+          })}
+          <line x1="70" x2="260" y1="120" y2="120" stroke="#FF0307" strokeDasharray="4 4" strokeOpacity=".8" />
+          <line x1="70" x2="260" y1="44" y2="44" stroke="#03CE60" strokeDasharray="4 4" strokeOpacity=".8" />
+          <text x="262" y="124" fill="#FF6B6E" fontSize="10" fontFamily="sans-serif">SL</text>
+          <text x="262" y="48" fill="#6BF0A6" fontSize="10" fontFamily="sans-serif">TGT</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export function ProgramOverview() {
+  return (
+    <section id="overview" className="scroll-mt-20 bg-white" aria-labelledby="overview-heading">
+      <div className="container py-20 sm:py-24">
+        <SectionHead id="overview-heading" title="Program overview" lead="Learn the concepts, practise them under a mentor’s eye, and leave with a plan that is yours." />
+        <div data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-3">
+          {overview.map((o) => (
+            <article key={o.title} className="card-hover group flex flex-col overflow-hidden rounded-block border border-line bg-white">
+              <div className="aspect-[16/9] overflow-hidden">
+                <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">
+                  <OverviewArt kind={o.art} />
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-sm font-semibold text-gold-deep">{o.label}</p>
+                <h3 className="mt-1 text-xl font-bold tracking-tight text-navy">{o.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-navy/65">{o.desc}</p>
+                <ul className="mt-5 space-y-2 border-t border-line pt-5">
+                  {o.points.map((pt) => (
+                    <li key={pt} className="flex gap-2.5 text-sm text-navy/75">
+                      <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-sea-deep" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── The trader's edge ───────── */
+
+export function TradersEdge() {
+  return (
+    <section className="bg-navy-glow relative overflow-hidden" aria-labelledby="edge-heading">
+      <div aria-hidden="true" className="bg-grid absolute inset-0" />
+      <div className="container relative grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <SectionHead id="edge-heading" tone="dark" title="The trader’s edge" lead="What changes after the program: not a secret indicator, but how you make decisions." />
+          <div data-reveal className="mt-10 rounded-block border border-navy-700 bg-navy-850/70 p-6">
+            <DipLine className="h-36 w-full" muted="#AAB6C6" />
+            <p className="mt-3 text-sm text-ink-muted">Most traders panic in the dip. A trader with a plan already knows what to do.</p>
+          </div>
+        </div>
+        <ul data-reveal-stagger className="space-y-3">
+          {edge.map((e) => (
+            <li key={e.title} className="flex gap-4 rounded-2xl border border-navy-700 bg-navy-850/60 p-5 transition-colors hover:border-sea/40">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#2EE07F,#02AE51)]">
+                <CheckIcon className="h-4 w-4 text-navy" />
+              </span>
+              <span>
+                <span className="block font-bold text-white">{e.title}</span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-ink-muted">{e.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Disclaimer ───────── */
+
+export function DisclaimerBlock() {
+  return (
+    <section className="bg-white" aria-labelledby="disclaimer-heading">
+      <div className="container pb-20">
+        <div className="rounded-block border border-line bg-soft p-6 sm:p-8">
+          <h2 id="disclaimer-heading" className="flex items-center gap-2 font-bold text-navy">
+            <ShieldIcon className="h-5 w-5 text-gold-deep" /> Important disclaimer
+          </h2>
+          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-navy/65">
+            Buy The Dip Academy provides trading and investing education only. We do not provide stock tips, buy or sell calls,
+            portfolio management or investment advice, and we do not promise or guarantee any returns. Trading and investing in
+            securities, especially derivatives, involves substantial risk of loss. Past performance and examples used in class are for
+            learning only. Please make your own decisions and consult a SEBI-registered investment adviser where appropriate.
+          </p>
         </div>
       </div>
     </section>
