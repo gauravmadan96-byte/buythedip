@@ -11,7 +11,7 @@ export function MobileCtaBar() {
   const wa = whatsappLink(whatsappMessageFor(pathname)) ?? '/contact#enquire';
   const demo = pathname === '/' || pathname === '/courses' || pathname === '/about' ? '#enrol' : '/courses#enrol';
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-navy-700 bg-navy-950/95 px-3 pt-3 backdrop-blur sm:hidden" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
+    <div className="fixed inset-x-2 bottom-2 z-50 rounded-[1.4rem] border border-white/[0.12] bg-[#0B1520]/75 px-2 pt-2 shadow-[0_20px_40px_-12px_rgba(0,0,0,.8)] backdrop-blur-xl sm:hidden" style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <a
           href={wa}

@@ -19,6 +19,7 @@ import { AwardIcon, ShieldIcon, UserIcon } from '@/components/academy/icons';
 import { HeroCandles } from '@/components/academy/HeroCandles';
 import { HeroVideoButton } from '@/components/academy/HeroVideoButton';
 import { TrustMarquee } from '@/components/academy/TrustMarquee';
+import { CountUp } from '@/components/ux/CountUp';
 import { ArrowRightIcon } from '@/components/Icons';
 import { JsonLd } from '@/components/JsonLd';
 import { TopicArt } from '@/components/TopicArt';
@@ -107,7 +108,9 @@ function Hero() {
             {mentor.credentials.map((c) => (
               <div key={c.label} className="glass flex flex-col rounded-2xl p-3 sm:p-4">
                 <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted">{c.label}</dt>
-                <dd className="text-gradient-gold order-1 whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-3xl">{c.value}</dd>
+                <dd className="text-gradient-gold order-1 whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-3xl">
+                  <CountUp value={c.value} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -142,7 +145,7 @@ function Resources() {
       <div className="container py-20 sm:py-28">
         <SectionHead id="resources-heading" title="Free resources" lead="Practise with the same tools we use in class, and read plain-language lessons from our classroom." />
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.15fr_1fr]">
-          <div data-reveal className="glass-strong rounded-block p-6 sm:p-8">
+          <div data-reveal className="glass-strong spotlight rounded-block p-6 sm:p-8">
             <p className="text-lg font-bold text-white">Analyse any stock for free</p>
             <p className="mt-1 text-sm text-ink-muted">Fundamental and technical analysis for NSE, BSE and US stocks.</p>
             <div className="mt-5">
@@ -163,7 +166,7 @@ function Resources() {
           </div>
           <div data-reveal-stagger className="flex flex-col gap-3">
             {posts.map((t) => (
-              <Link key={t.slug} href={`/learn/${t.slug}`} className="glass glass-hover group flex items-center gap-4 rounded-2xl p-4">
+              <Link key={t.slug} href={`/learn/${t.slug}`} className="glass glass-hover spotlight group flex items-center gap-4 rounded-2xl p-4">
                 <TopicArt slug={t.slug} className="h-20 w-28 shrink-0 rounded-xl border-0" />
                 <span className="min-w-0">
                   <span className="block font-semibold leading-snug text-white group-hover:text-gold-light">{t.title}</span>

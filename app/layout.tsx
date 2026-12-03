@@ -11,6 +11,10 @@ import { MobileCtaBar } from '@/components/academy/MobileCtaBar';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { UtmCapture } from '@/components/UtmCapture';
 import { RevealObserver } from '@/components/RevealObserver';
+import { BackToTop } from '@/components/ux/BackToTop';
+import { BrochureNudge } from '@/components/ux/BrochureNudge';
+import { ScrollProgress } from '@/components/ux/ScrollProgress';
+import { Spotlight } from '@/components/ux/Spotlight';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
@@ -62,10 +66,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppWidget />
         <MobileCtaBar />
+        <BackToTop />
+        <BrochureNudge />
         <CommandPalette />
         <UtmCapture />
         <SmoothScroll />
         <RevealObserver />
+        <Spotlight />
+        <ScrollProgress />
         <GoogleTagManager />
       </body>
     </html>

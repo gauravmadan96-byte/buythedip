@@ -27,6 +27,7 @@ import { BrochureDownload } from './BrochureDownload';
 import { CurriculumTabs } from './CurriculumTabs';
 import { AwardIcon, CalendarIcon, ChatBubbleIcon, ClassroomIcon, ClockIcon, JournalIcon, MapPinIcon, PulseIcon, ShieldIcon, UserIcon } from './icons';
 import { InstagramReel } from './InstagramReel';
+import { CountUp } from '../ux/CountUp';
 
 /*
  * Premium dark luxury system on the brand palette:
@@ -111,10 +112,23 @@ export function Credentials({ className }: { tone?: Tone; className?: string }) 
       {mentor.credentials.map((c) => (
         <div key={c.label} className="glass flex flex-col rounded-2xl p-3.5 sm:p-5">
           <dt className="order-2 mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{c.label}</dt>
-          <dd className="text-gradient-gold order-1 text-xl font-extrabold tracking-tight sm:text-3xl">{c.value}</dd>
+          <dd className="text-gradient-gold order-1 text-xl font-extrabold tracking-tight sm:text-3xl">
+            <CountUp value={c.value} />
+          </dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+export function SwipeHint() {
+  return (
+    <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-subtle sm:hidden" aria-hidden="true">
+      Swipe to see more
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </p>
   );
 }
 
@@ -164,17 +178,25 @@ export function Highlights() {
     <section className="lux-bg" aria-labelledby="included-heading">
       <div className="container py-20 sm:py-28">
         <SectionHead id="included-heading" title="What’s included" lead="Everything you need to go from learning concepts to applying them with discipline." />
-        <ul data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map((h) => {
+        <ul data-reveal-stagger className="m-carousel mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
+          {highlights.map((h, i) => {
             const Icon = ICONS[h.icon];
             return (
-              <li key={h.title} className="glass glass-hover flex flex-col rounded-block p-6">
+              <li
+                key={h.title}
+                className={cn(
+                  'glass glass-hover spotlight flex flex-col rounded-block p-6',
+                  i === 0 && 'lg:col-span-2 lg:row-span-2 lg:p-9',
+                  i === 3 && 'lg:col-span-2',
+                )}
+              >
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,rgba(243,216,148,.2),rgba(214,168,79,.06))] text-gold ring-1 ring-gold/25">
                   <Icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-6 text-lg font-bold tracking-tight text-white">{h.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{h.desc}</p>
-                <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
+                <h3 className={cn('mt-6 font-bold tracking-tight text-white', i === 0 ? 'text-lg lg:text-3xl' : 'text-lg')}>{h.title}</h3>
+                <p className={cn('mt-2 leading-relaxed text-ink-muted', i === 0 ? 'text-[15px] lg:text-lg' : 'text-[15px]')}>{h.desc}</p>
+                {i === 0 && <DipLine className="my-6 hidden h-32 w-full lg:block" muted="#AAB6C6" />}
+                <ul className="mt-auto space-y-2.5 border-t border-white/[0.08] pt-5">
                   {h.points.map((pt) => (
                     <li key={pt} className="flex gap-2.5 text-sm text-ink-muted">
                       <Check />
@@ -186,6 +208,7 @@ export function Highlights() {
             );
           })}
         </ul>
+        <SwipeHint />
       </div>
     </section>
   );
@@ -354,9 +377,9 @@ export function ProgramOverview() {
     <section id="overview" className="lux-bg-alt scroll-mt-20" aria-labelledby="overview-heading">
       <div className="container py-20 sm:py-28">
         <SectionHead id="overview-heading" title="Program overview" lead="Learn the concepts, practise them under a mentor’s eye, and leave with a plan that is yours." />
-        <div data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-3">
+        <div data-reveal-stagger className="m-carousel mt-12 grid gap-4 md:grid-cols-3">
           {overview.map((o) => (
-            <article key={o.title} className="glass glass-hover group flex flex-col overflow-hidden rounded-block">
+            <article key={o.title} className="glass glass-hover spotlight group flex flex-col overflow-hidden rounded-block">
               <div className="aspect-[16/9] overflow-hidden">
                 <div className="h-full w-full transition-transform duration-700 group-hover:scale-105">
                   <OverviewArt kind={o.art} />
@@ -378,6 +401,7 @@ export function ProgramOverview() {
             </article>
           ))}
         </div>
+        <SwipeHint />
       </div>
     </section>
   );
@@ -443,9 +467,9 @@ export function Personas() {
     <section className="lux-bg" aria-labelledby="personas-heading">
       <div className="container py-20 sm:py-28">
         <SectionHead id="personas-heading" title="Where are you starting from?" lead="Pick the one that sounds like you and talk to us about the right batch." />
-        <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-stagger className="m-carousel mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {personas.map((p) => (
-            <div key={p.title} className="glass glass-hover flex flex-col rounded-block p-6">
+            <div key={p.title} className="glass glass-hover spotlight flex flex-col rounded-block p-6">
               <h3 className="text-xl font-bold tracking-tight text-white">{p.title}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-muted">{p.desc}</p>
               <WhatsAppLink message={p.message} className="btn-glass mt-6 inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold">
@@ -530,11 +554,11 @@ export function WhyUs() {
     <section className="lux-bg" aria-labelledby="why-heading">
       <div className="container py-20 sm:py-28">
         <SectionHead id="why-heading" title="What you get that a YouTube playlist can’t give you" />
-        <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal-stagger className="m-carousel mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {whyUs.map((w, i) => {
             const Icon = icons[i % 4];
             return (
-              <div key={w.title} className="glass glass-hover rounded-block p-6">
+              <div key={w.title} className="glass glass-hover spotlight rounded-block p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/10 text-gold ring-1 ring-gold/25">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -565,7 +589,7 @@ export function Philosophy() {
           </div>
           <div data-reveal-stagger className="grid gap-4 sm:grid-cols-2">
             {philosophy.map((p, i) => (
-              <div key={p.title} className={cn('rounded-block p-6', i === 0 ? 'glass-strong sm:col-span-2' : 'glass glass-hover')}>
+              <div key={p.title} className={cn('rounded-block p-6', i === 0 ? 'glass-strong sm:col-span-2' : 'glass glass-hover spotlight')}>
                 <h3 className={cn('text-xl font-bold tracking-tight', i === 0 ? 'text-gradient-gold' : 'text-white')}>{p.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{p.desc}</p>
               </div>
@@ -592,7 +616,7 @@ export function TradersEdge() {
         </div>
         <ul data-reveal-stagger className="space-y-3">
           {edge.map((e) => (
-            <li key={e.title} className="glass glass-hover flex gap-4 rounded-2xl p-5">
+            <li key={e.title} className="glass glass-hover spotlight flex gap-4 rounded-2xl p-5">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#F3D894,#D6A84F)]">
                 <CheckIcon className="h-4 w-4 text-navy" />
               </span>
@@ -644,7 +668,7 @@ export function Videos({ skipHero = false, title = 'See it for yourself', lead =
         <SectionHead id="videos-heading" center title={title} lead={lead} />
         <div data-reveal-stagger className={cn('mx-auto mt-12 grid max-w-4xl gap-6', real.length > 1 && 'md:grid-cols-2')}>
           {real.map((v) => (
-            <figure key={v.title} className="glass glass-hover rounded-block p-3">
+            <figure key={v.title} className="glass glass-hover spotlight rounded-block p-3">
               {v.instagramId ? (
                 <InstagramReel id={v.instagramId} title={v.title} className="mx-auto h-[560px] max-w-[380px] sm:h-[620px]" />
               ) : (
@@ -683,7 +707,7 @@ export function Testimonials() {
           {testimonials
             .filter((t) => !t.placeholder)
             .map((t, i) => (
-              <figure key={i} className="glass glass-hover flex flex-col rounded-block p-7">
+              <figure key={i} className="glass glass-hover spotlight flex flex-col rounded-block p-7">
                 <svg viewBox="0 0 32 24" className="h-6 w-8 text-gold" fill="currentColor" aria-hidden="true">
                   <path d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h5v12H0zm19 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h5v12H19z" />
                 </svg>
@@ -714,15 +738,16 @@ export function Admission() {
     <section className="lux-bg-alt" aria-labelledby="admission-heading">
       <div className="container py-20 sm:py-28">
         <SectionHead id="admission-heading" title="How to join" lead="Four steps, starting with a free demo. No payment until you’ve seen a class." />
-        <ol data-reveal-stagger className="mt-12 grid gap-4 md:grid-cols-4">
+        <ol data-reveal-stagger className="m-carousel mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
           {admissionSteps.map((st, i) => (
-            <li key={st.title} className={cn('relative rounded-block p-6', i === 0 ? 'glass-strong ring-1 ring-gold/30' : 'glass glass-hover')}>
+            <li key={st.title} className={cn('relative rounded-block p-6', i === 0 ? 'glass-strong ring-1 ring-gold/30' : 'glass glass-hover spotlight')}>
               <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl font-bold', i === 0 ? 'bg-[linear-gradient(135deg,#F3D894,#D6A84F)] text-navy' : 'bg-white/[0.06] text-gold')}>{i + 1}</span>
               <h3 className="mt-6 text-lg font-bold tracking-tight text-white">{st.title}</h3>
               <p className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{st.desc}</p>
             </li>
           ))}
         </ol>
+        <SwipeHint />
         <div className="mt-8">
           <a href="#enrol" className={btn.primary}>
             Start with a free demo

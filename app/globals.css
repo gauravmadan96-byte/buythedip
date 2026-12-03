@@ -430,3 +430,44 @@
   .glass-hover:hover { transform: none; }
   .btn-gold::after { display: none; }
 }
+
+/* ───────────── Glass UX features ───────────── */
+@layer components {
+  /* Cursor spotlight on glass cards (pointer devices) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(214, 168, 79, 0.16), transparent 45%);
+    pointer-events: none;
+  }
+  .spotlight:hover::before { opacity: 1; }
+
+  /* Horizontal swipe rows on phones, grids from sm up */
+  @media (max-width: 639px) {
+    .m-carousel {
+      display: flex !important;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .m-carousel::-webkit-scrollbar { display: none; }
+    .m-carousel > * {
+      flex: 0 0 84%;
+      scroll-snap-align: center;
+    }
+  }
+}
