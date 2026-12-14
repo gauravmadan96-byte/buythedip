@@ -10,6 +10,7 @@
 // project's production domain so canonicals never point at localhost.
 const rawUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_ENV === 'production' ? 'https://www.buuythedip.com' : '') ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
   'http://localhost:3000';
 
