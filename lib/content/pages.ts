@@ -20,9 +20,9 @@ export type StaticPage = {
 export const staticPages = {
   home: {
     path: '/',
-    title: 'Trading & Investing Academy by Ritesh Agarwal',
+    title: 'Trading & Investing Academy in Dhanbad by Ritesh Kumar',
     description:
-      'Learn trading with discipline at Buy The Dip. A structured, practical mentorship program by Ritesh Agarwal, NISM-certified mentor with 10+ years of trading experience. Book a free demo class.',
+      'Learn trading with discipline at Buuy The Dip. A four-month trading & investing programme by Ritesh Kumar, NISM Series XV certified with 10+ years of trading experience. Book your free counselling session.',
     indexable: true,
     changeFrequency: 'weekly',
     priority: 1,
@@ -70,9 +70,9 @@ export const staticPages = {
   },
   courses: {
     path: '/courses',
-    title: 'Trading & Investing Mentorship Program',
+    title: 'Four-Month Trading & Investing Programme',
     description:
-      'A structured, practical trading course with live-market practice and mentorship by Ritesh Agarwal. Six modules from market basics to your own trading plan. Book a free demo class.',
+      'A four-month trading and investing programme: 24 live classes, five core modules and two months of practical mentorship with Ritesh Kumar. From market basics to your own trading plan. Book your free counselling session.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.9,
@@ -90,9 +90,9 @@ export const staticPages = {
   },
   about: {
     path: '/about',
-    title: 'About Ritesh Agarwal & Buy The Dip',
+    title: 'About Ritesh Kumar & Buuy The Dip',
     description:
-      'Meet Ritesh Agarwal, NISM-certified mentor with 10+ years of trading experience who has trained thousands of students, and the philosophy behind Buy The Dip Academy.',
+      'Meet Ritesh Kumar, NISM Series XV certified mentor with 10+ years of trading experience who has trained thousands of students, and the philosophy behind Buuy The Dip Academy.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.8,
@@ -102,7 +102,7 @@ export const staticPages = {
     path: '/contact',
     title: 'Contact Us',
     description:
-      'Get in touch with Buy The Dip Academy about the mentorship program, batches, fees and free demo classes, by form or WhatsApp.',
+      'Get in touch with Buuy The Dip Academy about the mentorship program, batches and free counselling sessions, by form or WhatsApp.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.5,
@@ -111,7 +111,7 @@ export const staticPages = {
   privacy: {
     path: '/privacy-policy',
     title: 'Privacy Policy',
-    description: 'How Buy The Dip collects, uses and protects the personal information you share through our forms, report downloads and website.',
+    description: 'How Buuy The Dip collects, uses and protects the personal information you share through our forms, report downloads and website.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.2,
@@ -120,7 +120,7 @@ export const staticPages = {
   terms: {
     path: '/terms',
     title: 'Terms of Use',
-    description: 'The terms that apply when you use the Buy The Dip website, free stock analysis tools, reports and learning content.',
+    description: 'The terms that apply when you use the Buuy The Dip website, free stock analysis tools, reports and learning content.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.2,
@@ -129,7 +129,7 @@ export const staticPages = {
   disclaimer: {
     path: '/disclaimer',
     title: 'Disclaimer',
-    description: 'Buy The Dip provides educational stock analysis tools and content only. Read our full investment and data disclaimer.',
+    description: 'Buuy The Dip provides educational stock analysis tools and content only. Read our full investment and data disclaimer.',
     indexable: true,
     changeFrequency: 'monthly',
     priority: 0.2,

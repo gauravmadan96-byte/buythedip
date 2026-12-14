@@ -46,15 +46,15 @@ export function BrochureNudge() {
     <aside
       aria-label="Download the course brochure"
       className={cn(
-        'glass-strong fixed bottom-[92px] left-3 right-16 z-40 rounded-2xl bg-[#0B1520]/85 p-4 transition-all duration-500 sm:bottom-6 sm:left-6 sm:right-auto sm:w-[340px]',
+        'glass-strong fixed bottom-6 left-6 z-40 hidden w-[340px] rounded-2xl bg-[#0B1520]/85 p-4 transition-all duration-500 sm:block',
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
       )}
     >
       <button type="button" onClick={close} className="absolute right-2 top-2 rounded-full p-1.5 text-ink-subtle hover:bg-white/10 hover:text-white" aria-label="Dismiss">
         <CloseIcon className="h-4 w-4" />
       </button>
-      <p className="pr-6 font-bold text-white">Get the full course brochure</p>
-      <p className="mt-1 text-sm text-ink-muted">Modules, format and batch details in one PDF.</p>
+      <p className="pr-6 font-bold text-white">Get the programme brochure</p>
+      <p className="mt-1 text-sm text-ink-muted">The four-month journey, modules and what is included.</p>
       <BrochureDownload variant="gold" label="Download brochure" className="mt-3 h-10 w-full rounded-xl text-sm" />
     </aside>
   );

@@ -162,7 +162,7 @@ export function LeadForm({
         <p className="text-lg font-semibold text-white">Thank you, {values.name.split(' ')[0]}!</p>
         <p className="mt-2 text-sm text-ink-muted">
           {form === 'enquiry'
-            ? 'Thanks! Our team will call or WhatsApp you shortly with the next demo slot and batch details.'
+            ? 'Thanks! Our team will call or WhatsApp you shortly to schedule your free counselling session.'
             : 'Your message has been sent. We’ll reply to you by email.'}
         </p>
       </div>

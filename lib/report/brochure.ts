@@ -40,7 +40,7 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
 
 export async function buildBrochurePdf(): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle(`${site.name} Academy: Course Brochure`);
+  doc.setTitle(`${site.name} Academy: Programme Brochure`);
   doc.setAuthor(site.name);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -91,12 +91,14 @@ export async function buildBrochurePdf(): Promise<Uint8Array> {
     ['Fee', program.fee],
     ['Next batch', program.nextBatch],
   ];
-  for (const [k, v] of details) {
+  for (const [k, v] of details.filter(([key, val]) => val && key !== 'Fee')) {
     y -= 22;
     p2.drawRectangle({ x: M, y: y - 6, width: CW, height: 22, color: SOFT });
     text(p2, k, M + 10, y, 10.5, bold, INK);
-    text(p2, v ?? 'Ask us on WhatsApp', M + 150, y, 10.5, font, v ? INK : MUTED);
+    text(p2, v as string, M + 150, y, 10.5, font, INK);
   }
+  y -= 22;
+  text(p2, 'Batch timings and admission details are shared in your free counselling session.', M, y, 10, font, MUTED);
 
   y -= 36;
   text(p2, 'What you will be able to do', M, y, 13, bold, NAVY);
@@ -150,7 +152,7 @@ export async function buildBrochurePdf(): Promise<Uint8Array> {
   }
 
   p4.drawRectangle({ x: M, y: 150, width: CW, height: 120, color: NAVY });
-  text(p4, 'Book a free demo class', M + 22, 236, 18, bold, WHITE);
+  text(p4, 'Book your free counselling session', M + 22, 236, 18, bold, WHITE);
   const wa = site.whatsappNumber ? `WhatsApp: +${site.whatsappNumber}` : 'Message us on WhatsApp from the website';
   text(p4, wa, M + 22, 210, 11, font, GREEN);
   text(p4, `Website: ${site.url.replace(/^https?:\/\//, '')}`, M + 22, 190, 11, font, rgb(0.8, 0.84, 0.9));

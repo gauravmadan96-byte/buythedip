@@ -41,7 +41,7 @@ export function NavBar() {
     pathname.startsWith(`${href}/`) ||
     (href === '/fundamental-analysis' && (pathname.startsWith('/technical-analysis') || pathname === '/position-size-calculator'));
 
-  const wa = whatsappLink('Hi, I want to know about the Buy The Dip trading course and the next batch.') ?? '/contact#enquire';
+  const wa = whatsappLink('Hi, I want to know about the Buuy The Dip trading course and the next batch.') ?? '/contact#enquire';
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-2 sm:px-4 sm:pt-3">
@@ -93,7 +93,7 @@ export function NavBar() {
             <kbd className="hidden rounded-md bg-white/[0.08] px-1.5 py-0.5 text-[11px] text-ink-subtle md:inline">⌘K</kbd>
           </button>
           <ButtonLink href="/#enrol" size="sm" className="hidden h-10 rounded-xl px-5 lg:inline-flex">
-            Apply now
+            Free Counselling
           </ButtonLink>
           <button
             type="button"
@@ -143,7 +143,7 @@ export function NavBar() {
                   Brochure
                 </a>
                 <ButtonLink href="/#enrol" size="lg" className="col-span-2 h-14 w-full rounded-2xl">
-                  Apply now: free demo class
+                  Apply Now for Free Counselling Session
                 </ButtonLink>
               </div>
             </div>

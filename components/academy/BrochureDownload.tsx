@@ -61,7 +61,7 @@ export function BrochureDownload({ className, variant = 'outline', label = 'Down
                 <p id="brochure-title" className="font-display text-2xl font-bold text-white">
                   Your brochure is ready
                 </p>
-                <p className="mt-2 text-sm text-ink-muted">Our team will also reach out with the next batch and demo class dates.</p>
+                <p className="mt-2 text-sm text-ink-muted">Our team will also reach out to book your free counselling sessions.</p>
                 <a
                   href={url}
                   download
@@ -76,7 +76,7 @@ export function BrochureDownload({ className, variant = 'outline', label = 'Down
                 <p id="brochure-title" className="pr-8 font-display text-2xl font-bold text-white">
                   Get the course brochure
                 </p>
-                <p className="mt-2 text-sm text-ink-muted">Modules, format, fees and batch details, in one PDF.</p>
+                <p className="mt-2 text-sm text-ink-muted">Modules, the four-month journey and what is included, in one PDF.</p>
                 <div className="mt-6">
                   <LeadForm
                     form="brochure"

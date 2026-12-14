@@ -8,10 +8,8 @@ export function Logo({ className = '' }: { className?: string }) {
     <Link href="/" className={`inline-flex items-center gap-2.5 font-bold text-white ${className}`} aria-label={`${site.name} Trading & Investing Academy home`}>
       <Image src="/images/logo-mark.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl" priority />
       <span className="flex flex-col leading-none">
-        <span className="text-lg tracking-tight">
-          Buy<span className="text-sea-light">The</span>Dip
-        </span>
-        <span className="mt-1 text-[11px] font-medium tracking-wide text-down/90 brightness-125">Trading &amp; Investing Academy</span>
+        <span className="text-gradient-gold whitespace-nowrap text-[1.2rem] font-extrabold tracking-tight sm:text-[1.35rem]">Buuy The Dip</span>
+        <span className="mt-1 whitespace-nowrap text-[10.5px] font-medium tracking-wide text-ink-muted sm:text-[11px]">Trading &amp; Investing Academy</span>
       </span>
     </Link>
   );

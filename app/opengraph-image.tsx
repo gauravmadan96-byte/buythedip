@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { site } from '@/lib/site';
 
 // Default 1200×630 social share image for every page.
-export const alt = `${site.name}: Trading & Investing Academy by Ritesh Agarwal`;
+export const alt = `${site.name}: Trading & Investing Academy by Ritesh Kumar`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -32,7 +32,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.1, maxWidth: 980 }}>{site.tagline}</div>
-          <div style={{ fontSize: 30, color: '#D6A84F' }}>Mentorship by Ritesh Agarwal · NISM-certified · 10+ years in the markets</div>
+          <div style={{ fontSize: 30, color: '#D6A84F' }}>Mentorship by Ritesh Kumar · NISM-certified · 10+ years in the markets</div>
         </div>
         <div style={{ height: 8, width: 160, background: '#03CE60', borderRadius: 4 }} />
       </div>

@@ -26,7 +26,7 @@ const onest = Onest({ subsets: ['latin'], display: 'swap', variable: '--font-san
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} Academy: Learn Trading with Ritesh Agarwal`,
+    default: `${site.name} Academy: Learn Trading with Ritesh Kumar`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

@@ -8,7 +8,7 @@ export async function GET() {
   return new Response(Buffer.from(pdf), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="Buy-The-Dip-Academy-Brochure.pdf"',
+      'Content-Disposition': 'attachment; filename="Buuy-The-Dip-Academy-Brochure.pdf"',
       'Cache-Control': 'public, max-age=3600',
       'X-Robots-Tag': 'noindex',
     },

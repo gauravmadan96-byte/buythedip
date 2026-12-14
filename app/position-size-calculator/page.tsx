@@ -45,7 +45,7 @@ export default function PositionSizePage() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/courses#enrol" className="inline-flex h-11 items-center rounded-full bg-sea px-5 text-sm font-semibold text-navy-950 hover:bg-sea-dark">
-                Book a free demo class
+                Book Your Free Counselling Session
               </Link>
               <WhatsAppButton message="Hi, I used the position size calculator and want to learn risk management." label="WhatsApp us" className="rounded-full" />
             </div>

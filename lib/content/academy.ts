@@ -1,5 +1,5 @@
 /**
- * Buy The Dip Academy: EDIT THIS FILE with real details.
+ * Buuy The Dip Academy: EDIT THIS FILE with real details.
  *
  * Everything the academy pages show comes from here. Rules:
  *  - Fields left as `null` render as "Ask us", never an invented value.
@@ -11,22 +11,22 @@
  */
 
 export const mentor = {
-  name: 'Ritesh Agarwal',
+  name: 'Ritesh Kumar',
   shortName: 'Ritesh sir',
-  role: 'Founder & Head Mentor',
+  role: 'Founder & Mentor',
   // Put the real photo at /public/images/ritesh.jpg (portrait, ≥ 900px tall) and set this path.
   photo: '/images/ritesh.jpg' as string | null,
   credentials: [
-    { value: 'NISM', label: 'Certified mentor' },
-    { value: '10+ yrs', label: 'Active trading experience' },
-    { value: '1000s', label: 'Students trained' },
+    { value: 'NISM XV', label: 'Research Analyst certified' },
+    { value: '10+ yrs', label: 'Trading experience' },
+    { value: '1000+', label: 'Students trained' },
   ],
   bio: [
-    'Ritesh Agarwal has spent more than ten years trading the Indian markets. Over that time he has seen what separates the few who last from the many who quit: not a secret indicator, but a process they follow every single day.',
-    'He started Buy The Dip to teach that process. As a NISM-certified mentor he has trained thousands of students, from first-time demat account holders to working professionals who wanted to stop guessing and start trading with a plan.',
+    'Ritesh Kumar has spent more than ten years in the stock market, including four years in the brokerage industry. That journey showed him what separates those who last from those who quit: a tested process, respect for risk and discipline.',
+    'He founded Buuy The Dip to teach exactly that. A NISM Series XV certified Research Analyst, he has trained 1000+ students, from complete beginners to working professionals and existing traders.',
   ],
-  // Optional: real certificate references to display, e.g. 'NISM Series VIII'. Only real ones.
-  certificates: [] as string[],
+  vision: 'Develop exceptional traders and investors who think independently, respect risk and approach markets with discipline.',
+  certificates: ['NISM Series XV: Research Analyst'] as string[],
 };
 
 export type Program = {
@@ -46,83 +46,108 @@ export type Program = {
 
 export const programs: Program[] = [
   {
-    slug: 'trading-mentorship-program',
-    name: 'Trading & Investing Mentorship Program',
-    tagline: 'From your first chart to a written trading plan you can follow on your own.',
-    forWho: 'Beginners and part-time traders who want a structured path and a mentor to check their work.',
+    slug: 'trading-investing-programme',
+    name: 'Four-Month Trading & Investing Programme',
+    tagline: 'The art of trading. The science of investing. Develop the knowledge, skills and discipline to navigate financial markets independently.',
+    forWho: 'Beginners, working professionals, business owners, and existing traders and investors who want independent research skills.',
     flagship: true,
-    duration: null,
-    mode: null,
+    duration: '4 months',
+    mode: 'Classroom + practical mentorship',
     batchTimings: null,
     language: null,
-    fee: null,
+    fee: null, // never shown on the website
     nextBatch: null,
     outcomes: [
-      'Read price action and charts without depending on anyone’s calls',
-      'Analyse a company’s business and numbers before you invest',
-      'Size every position and place stop-losses before you enter',
-      'Build, test and follow your own written trading plan',
-      'Keep a trade journal and review it with your mentor',
-      'Handle fear, greed and losing streaks with a routine',
+      'Research businesses, read financial statements and judge valuations',
+      'Build and test your own intraday and swing trading rules',
+      'Size positions and manage capital, leverage and drawdowns',
+      'Recognise behavioural biases and journal every decision',
+      'Understand futures, options and the option chain',
+      'Leave with a personal trading playbook',
     ],
   },
 ];
 
-/** The learning journey: a real sequence, students move through it in order. */
+/** Programme at a glance (from the brochure). */
+export const programStats = [
+  { value: '4', label: 'Months of structured learning' },
+  { value: '24', label: 'In-person live classes' },
+  { value: '5', label: 'Core curriculum modules' },
+  { value: '9–9', label: 'Live Trading Area, AM to PM' },
+];
+
+/** The four-month journey: two phases, four months, in order. */
+export const journey = {
+  start: 'Orientation · Welcome kit · Two books',
+  end: 'Final assessment · Certification on qualifying · Continued mentorship',
+  phases: [
+    {
+      name: 'Phase 1: Classroom education',
+      months: [
+        { n: 1, title: 'Understand', desc: 'Market foundations, risk, psychology and investing.' },
+        { n: 2, title: 'Develop', desc: 'Technical analysis, strategies, derivatives and backtesting.' },
+      ],
+    },
+    {
+      name: 'Phase 2: Practical mentorship',
+      months: [
+        { n: 3, title: 'Apply', desc: 'Market observation, simulation, journal and faculty guidance.' },
+        { n: 4, title: 'Refine', desc: 'Trade reviews, strategy refinement and your personal playbook.' },
+      ],
+    },
+  ],
+};
+
 /** Curriculum tabs: groups of the modules below, in order. */
 export const curriculumTracks = [
-  { label: 'Foundations', modules: [0] },
-  { label: 'Analysis', modules: [1, 2] },
-  { label: 'Risk & systems', modules: [3, 4] },
-  { label: 'Mentorship', modules: [5] },
+  { label: 'Foundations & investing', modules: [0, 1] },
+  { label: 'Technical analysis', modules: [2] },
+  { label: 'Futures & options', modules: [3] },
+  { label: 'Advanced analysis', modules: [4] },
 ];
 
+/** Five core modules, 24 sessions (from the brochure). */
 export const modules = [
   {
-    title: 'Market foundations',
-    desc: 'How exchanges, brokers, order types and market hours work. Equity, F&O and the risks of each, explained plainly.',
-    topics: ['How NSE and BSE work', 'Demat, trading account and brokers', 'Order types: market, limit, stop-loss', 'Equity, futures and options: what each risks', 'Market hours, circuits and settlement'],
+    title: 'Stock market foundations',
+    desc: 'Market mechanics, trading behaviour and the principles of capital protection.',
+    topics: ['Comprehending the stock market & dispelling myths', 'The roadmap to becoming a systematic trader', 'Capital & risk management', 'Indian stock market ecosystem & trading terminal', 'Trading psychology & trading styles'],
   },
   {
-    title: 'Price action & technical analysis',
-    desc: 'Candlesticks, trend, support and resistance, volume, moving averages, RSI and MACD, practised on live charts.',
-    topics: ['Reading candlesticks and chart patterns', 'Trend, support and resistance', 'Volume and price action', 'Moving averages, RSI, MACD, Bollinger Bands', 'Multiple-timeframe analysis'],
+    title: 'Fundamental analysis & investing',
+    desc: 'Research businesses, interpret financial statements and evaluate investment opportunities.',
+    topics: ['Foundations of fundamental analysis & investing', 'Qualitative fundamental analysis', 'Quantitative fundamental analysis', 'Stock evaluation, valuation & AI research'],
   },
   {
-    title: 'Fundamental analysis',
-    desc: 'Reading financial statements, growth and debt, valuation ratios, and judging whether a business is worth owning.',
-    topics: ['Profit & loss, balance sheet, cash flow', 'Growth, margins and debt', 'P/E, P/B, ROE and ROCE', 'Reading annual reports and results', 'Building a long-term watchlist'],
+    title: 'Technical analysis & trading systems',
+    desc: 'Market structure, patterns, indicators and building strategies you have tested.',
+    topics: ['Technical analysis & market structure', 'Candlestick & chart patterns', 'Technical indicators & confluence', 'Intraday trading & strategy development', 'Swing trading & strategy development', 'Backtesting & forward testing'],
   },
   {
-    title: 'Risk management',
-    desc: 'Position sizing, stop-losses, risk-reward and capital protection. The module most traders skip and later regret.',
-    topics: ['How much to risk per trade', 'Position sizing and stop-loss placement', 'Risk-reward and win rate', 'Drawdowns and capital protection', 'Avoiding over-trading and leverage traps'],
+    title: 'Futures & options',
+    desc: 'Derivatives from the ground up, with hedging and advanced strategies.',
+    topics: ['Introduction to derivatives & futures', 'Options fundamentals & option chain', 'Option Greeks & volatility', 'Option buying & selling', 'Hedging & advanced options strategies'],
   },
   {
-    title: 'Your trading system',
-    desc: 'Turn what you have learned into written rules for entry, exit and sizing, then test them before risking money.',
-    topics: ['Writing entry and exit rules', 'Back-testing and paper trading', 'Choosing your style: intraday, swing or positional', 'Trade checklists', 'Reviewing and improving the system'],
-  },
-  {
-    title: 'Psychology & live mentorship',
-    desc: 'Journaling, review sessions and live-market practice with Ritesh sir until following your plan becomes habit.',
-    topics: ['Fear, greed and revenge trading', 'Keeping a trade journal', 'Weekly reviews with your mentor', 'Live-market practice sessions', 'Building a daily routine'],
+    title: 'Advanced market analysis',
+    desc: 'Global markets, market cycles and building your complete trading plan.',
+    topics: ['Global markets, macroeconomics & economic calendar', 'Market cycle theory & Wyckoff method', 'Advanced market analysis & Elliott Wave', 'Building a complete trading plan', 'Supplementary masterclass: funding & arbitrage concepts'],
   },
 ];
 
-/** What's included in the program. Only list what is true. */
+/** What's included in the program (from the brochure). */
 export const highlights = [
-  { icon: 'classroom', title: 'Classroom sessions', desc: 'Learn face to face at our centre, in small batches.', points: ['Concepts explained step by step', 'Ask questions as they come up'] },
-  { icon: 'pulse', title: 'Live-market practice', desc: 'Apply every concept on live charts during market hours.', points: ['Real charts, real company numbers', 'No simulated textbook examples'] },
-  { icon: 'chat', title: 'Doubt support', desc: 'Reach Ritesh sir and the team when you get stuck.', points: ['Clear doubts between classes', 'Guidance on your own analysis'] },
-  { icon: 'journal', title: 'Trade journal reviews', desc: 'Your trades and plan reviewed by a mentor.', points: ['Spot mistakes before they repeat', 'Build discipline through review'] },
+  { icon: 'classroom', title: 'Classroom live', desc: '24 in-person live classes over two months, with notes after every class.', points: ['Recording replays for revision', 'Real-time doubt solving'] },
+  { icon: 'pulse', title: 'Live Trading Area', desc: 'A dedicated space from 9 AM to 9 PM during your practical phase.', points: ['Market prep, analysis and review', 'No real money needed to practise'] },
+  { icon: 'chat', title: 'Lifetime mentorship', desc: 'Doubt-solving, trade reviews and guidance that continue after the course.', points: ['Trading & investing library', 'Special learning events'] },
+  { icon: 'journal', title: 'Tools & certification', desc: 'Journal, risk sheet, backtesting workbook, two books and a welcome kit.', points: ['Academy certification on qualifying', 'Merit scholarship for the top student'] },
 ] as const;
 
-/** Admissions desk details shown in the contact block. Fill in when known. */
+/** Admissions desk details shown in the contact block. */
 export const admissions = {
   hours: null as string | null, // e.g. 'Mon–Sat, 10 AM – 7 PM'
   email: null as string | null,
-  phone: null as string | null,
+  phone: '+91 87890 80967' as string | null,
 };
 
 export const personas: { title: string; desc: string; message: string }[] = [
@@ -134,7 +159,7 @@ export const personas: { title: string; desc: string; message: string }[] = [
 
 /** How we compare with the ways most people try to learn. */
 export const comparison = {
-  columns: ['Buy The Dip mentorship', 'Tip groups / Telegram', 'Self-learning on YouTube'],
+  columns: ['Buuy The Dip programme', 'Tip groups / Telegram', 'Self-learning on YouTube'],
   rows: [
     { label: 'Teaches you to analyse on your own', values: [true, false, 'Partly'] },
     { label: 'Structured syllabus in the right order', values: [true, false, false] },
@@ -145,12 +170,12 @@ export const comparison = {
   ] as { label: string; values: (boolean | string)[] }[],
 };
 
-/** Admission process: a real sequence. */
+/** Admission process: a real sequence (from the brochure). */
 export const admissionSteps = [
-  { title: 'Book a free demo', desc: 'Fill the short form or message us on WhatsApp.' },
-  { title: 'Attend the demo class', desc: 'Meet Ritesh sir, see how a class works and ask your questions.' },
-  { title: 'Choose your batch', desc: 'Pick a batch timing that fits your schedule and complete enrolment.' },
-  { title: 'Start learning', desc: 'Get your schedule, set up your charts and begin Module 1.' },
+  { title: 'Book counselling', desc: 'Book your free counselling session and discuss your goals.' },
+  { title: 'Experience two classes', desc: 'Attend two live classes and meet your mentor.' },
+  { title: 'Confirm admission', desc: 'Choose to continue and pick your batch.' },
+  { title: 'Begin learning', desc: 'Get your welcome kit and join your batch.' },
 ];
 
 export const philosophy = [
@@ -184,16 +209,15 @@ export const whyUs = [
 ];
 
 export const centre = {
-  // Real address once confirmed, e.g. 'Office 12, XYZ Tower, Andheri East, Mumbai 400069'
-  address: null as string | null,
-  mapUrl: null as string | null, // Google Maps share link
+  address: "Lambodra's Hi Street, 5th Floor, Saraidhela Main Road, Dhanbad, Jharkhand 826007 (opposite Govinda Sweets)" as string | null,
+  locality: 'Saraidhela, Dhanbad',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Lambodra%27s+Hi+Street+Saraidhela+Dhanbad' as string | null,
   // Put real photos in /public/images/centre/ and list them here.
   photos: [
-    { src: null as string | null, alt: 'Classroom at the Buy The Dip centre', placeholder: true },
+    { src: null as string | null, alt: 'Classroom at the Buuy The Dip academy', placeholder: true },
     { src: null as string | null, alt: 'Ritesh sir explaining a live chart to a batch', placeholder: true },
-    { src: null as string | null, alt: 'Students practising on trading screens', placeholder: true },
+    { src: null as string | null, alt: 'Students in the Live Trading Area', placeholder: true },
     { src: null as string | null, alt: 'Batch photo after course completion', placeholder: true },
-    { src: null as string | null, alt: 'Reception and learning area', placeholder: true },
   ],
 };
 
@@ -235,30 +259,13 @@ export const brochure = {
 };
 
 export const academyFaqs = [
-  {
-    q: 'I have never traded. Can I join?',
-    a: 'Yes. The program starts from market basics and assumes no prior knowledge. Many of our students opened their demat account just before joining.',
-  },
-  {
-    q: 'Do you give stock tips or buy/sell calls?',
-    a: 'No. We teach you how to analyse and plan your own trades. We never give tips or calls, during or after the course.',
-  },
-  {
-    q: 'Will I become profitable after the course?',
-    a: 'Nobody can honestly promise that. Trading involves real risk of loss. What we promise is a structured process, practice and mentorship that help you work towards consistency with discipline.',
-  },
-  {
-    q: 'Is the course offline or online?',
-    a: 'Classes are held at our centre, with live-market practice sessions. Ask us on WhatsApp for current batch options and timings.',
-  },
-  {
-    q: 'Can I attend a demo class before enrolling?',
-    a: 'Yes. Book a free demo class with the form on this page and our team will share the next available slot.',
-  },
-  {
-    q: 'What do I need to bring?',
-    a: 'A laptop or smartphone with a charting app is enough. We will help you set up everything else in the first session.',
-  },
+  { q: 'Do I need prior market knowledge?', a: 'No. We begin with fundamentals and progress to advanced concepts.' },
+  { q: 'Is it suitable for working professionals?', a: 'Yes. Choose an available batch; extended practical access in the Live Trading Area offers flexibility.' },
+  { q: 'Will I learn both trading and investing?', a: 'Yes: fundamental analysis, technical analysis, intraday, swing and derivatives.' },
+  { q: 'Do I need trading capital?', a: 'No. You can learn and practise using simulations. No real-money trading is required.' },
+  { q: 'What if I miss a class?', a: 'Notes after every class and scheduled recording replays support revision.' },
+  { q: 'Do you give stock tips or buy/sell calls?', a: 'No. No tips, no calls. We teach you to research and decide on your own.' },
+  { q: 'Are trading profits guaranteed?', a: 'No. Financial markets involve risk; the programme is educational. Outcomes depend on participation, practice and application.' },
 ];
 
 /** Program overview cards. */
@@ -267,7 +274,7 @@ export const overview = [
     label: 'Learn',
     title: 'Classroom mentorship',
     desc: 'Small-batch classes at our centre where every concept is taught step by step and practised on live charts.',
-    points: ['Structured six-module syllabus', 'Live-market practice sessions', 'Questions answered in class'],
+    points: ['24 live classes, 5 core modules', 'Live-market practice sessions', 'Questions answered in class'],
     art: 'classroom',
   },
   {

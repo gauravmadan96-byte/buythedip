@@ -1,6 +1,7 @@
 import { BrochureDownload } from '@/components/academy/BrochureDownload';
-import { AcademyFaq, Admission, Comparison, EnrolSection, Highlights, Journey, MentorSection, Personas, ProgramFacts, Testimonials, WhyUs } from '@/components/academy/sections';
+import { AcademyFaq, Admission, Comparison, EnrolSection, Highlights, Journey, MentorSection, ProgramFacts, Testimonials } from '@/components/academy/sections';
 import { CheckIcon } from '@/components/Icons';
+import { JourneyTimeline } from '@/components/academy/launch';
 import { JsonLd } from '@/components/JsonLd';
 import { PageShell } from '@/components/PageShell';
 import { WhatsAppButton } from '@/components/WhatsAppWidget';
@@ -30,7 +31,7 @@ export default function CoursesPage() {
             <p>{program.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#enrol" className="btn-gold inline-flex h-12 items-center justify-center rounded-xl px-7 text-base font-semibold">
-                Book a free demo class
+                Book Your Free Counselling Session
               </a>
               <BrochureDownload variant="outline" className="rounded-xl" />
             </div>
@@ -62,19 +63,18 @@ export default function CoursesPage() {
             </div>
             <div className="mt-6 flex flex-col gap-3">
               <a href="#enrol" className="btn-gold inline-flex h-12 items-center justify-center rounded-xl font-semibold">
-                Book a free demo class
+                Book Your Free Counselling Session
               </a>
-              <WhatsAppButton message="Hi, please share the fees and next batch date for the mentorship program." label="Ask fees on WhatsApp" className="h-12 rounded-xl" />
+              <WhatsAppButton message="Hi, I want to book a free counselling session and know the next batch date." label="Ask on WhatsApp" className="h-12 rounded-xl" />
             </div>
           </aside>
         </div>
       </section>
 
+      <JourneyTimeline />
       <Highlights />
-      <Personas />
       <Journey title="Full curriculum" />
       <Comparison />
-      <WhyUs />
       <MentorSection />
       <Admission />
       <Testimonials />

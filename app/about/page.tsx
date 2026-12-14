@@ -27,7 +27,7 @@ export default function AboutPage() {
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl">
               Meet {mentor.name}
             </h1>
-            <p className="mt-3 text-lg text-gold">NISM-certified mentor · Founder, Buy The Dip Academy</p>
+            <p className="mt-3 text-lg text-gold">NISM-certified mentor · Founder, Buuy The Dip Academy</p>
             <div className="mt-8 space-y-4 text-lg leading-relaxed text-ink-muted">
               {mentor.bio.map((p) => (
                 <p key={p.slice(0, 20)}>{p}</p>
@@ -42,7 +42,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#enrol" className="btn-gold inline-flex h-12 items-center rounded-xl px-7 font-semibold">
-                Book a free demo class
+                Book Your Free Counselling Session
               </a>
               <WhatsAppButton message="Hi, I would like to learn trading with Ritesh sir." label="WhatsApp us" className="h-12 rounded-xl px-6" />
             </div>

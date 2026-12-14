@@ -85,7 +85,7 @@ export function MentorPortrait({ className, priority, caption = true, halo = tru
       )}
       <div className="relative h-full w-full overflow-hidden rounded-block bg-navy-850">
         {mentor.photo ? (
-          <Image src={mentor.photo} alt={`${mentor.name}, ${mentor.role} at Buy The Dip`} fill sizes="(min-width: 1024px) 520px, 90vw" className="object-cover object-top" priority={priority} />
+          <Image src={mentor.photo} alt={`${mentor.name}, ${mentor.role} at Buuy The Dip`} fill sizes="(min-width: 1024px) 520px, 90vw" className="object-cover object-top" priority={priority} />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
             <svg viewBox="0 0 200 220" className="h-3/5 w-auto text-navy-700" aria-hidden="true">
@@ -148,7 +148,7 @@ export function KeyFacts() {
     { icon: ClassroomIcon, label: 'Format', value: program.mode ?? 'Classroom + live market' },
     { icon: UserIcon, label: 'Designed for', value: 'Beginners & part-time traders' },
     { icon: CalendarIcon, label: 'Next batch', value: program.nextBatch ?? 'Enrolling now' },
-    { icon: AwardIcon, label: 'Mentor', value: 'Ritesh Agarwal, NISM-certified' },
+    { icon: AwardIcon, label: 'Mentor', value: 'Ritesh Kumar, NISM XV' },
   ];
   return (
     <section className="lux-bg" aria-label="Program key facts">
@@ -225,7 +225,7 @@ export function QuickCallback() {
             <h2 id="callback-heading" className="text-3xl font-bold leading-tight tracking-[-0.03em] text-white">
               Not sure where to start? Talk to a course advisor.
             </h2>
-            <p className="mt-3 text-ink-muted">Leave your name and number. We’ll call you back about the program, fees and batch timings.</p>
+            <p className="mt-3 text-ink-muted">Leave your name and number. We’ll call you back about the programme and batch timings.</p>
           </div>
           <LeadForm form="enquiry" compact defaultInterest="Mentorship Program" submitLabel="Request a callback" />
         </div>
@@ -242,14 +242,13 @@ export function ProgramFacts({ program }: { program: Program; tone?: Tone }) {
     ['Format', program.mode],
     ['Batch timings', program.batchTimings],
     ['Language', program.language],
-    ['Fee', program.fee],
     ['Next batch', program.nextBatch],
   ];
   const filled = rows.filter(([, v]) => v);
   if (filled.length === 0)
     return (
       <div className="rounded-2xl bg-white/[0.04] p-4 text-sm leading-relaxed text-ink-muted ring-1 ring-white/[0.08]">
-        Fees, duration and batch timings are shared on your free demo call, so you get details for the batch that suits you.
+        Batch timings and admission details are shared in your free counselling session.
       </div>
     );
   return (
@@ -512,7 +511,7 @@ export function Comparison() {
         <SectionHead id="compare-heading" title="Why not just follow tips or watch videos?" lead="Both are cheaper today and expensive later. Here’s the difference." />
         <div data-reveal className="glass relative mt-12 overflow-x-auto rounded-block">
           <table className="w-full min-w-[640px] text-left">
-            <caption className="sr-only">Comparison of Buy The Dip mentorship with tip groups and self-learning</caption>
+            <caption className="sr-only">Comparison of Buuy The Dip mentorship with tip groups and self-learning</caption>
             <thead>
               <tr className="border-b border-white/[0.08]">
                 <th scope="col" className="p-5">
@@ -737,7 +736,7 @@ export function Admission() {
   return (
     <section className="lux-bg-alt" aria-labelledby="admission-heading">
       <div className="container py-20 sm:py-28">
-        <SectionHead id="admission-heading" title="How to join" lead="Four steps, starting with a free demo. No payment until you’ve seen a class." />
+        <SectionHead id="admission-heading" title="How to join" lead="Four steps, starting with a free counselling session." />
         <ol data-reveal-stagger className="m-carousel mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
           {admissionSteps.map((st, i) => (
             <li key={st.title} className={cn('relative rounded-block p-6', i === 0 ? 'glass-strong ring-1 ring-gold/30' : 'glass glass-hover spotlight')}>
@@ -750,7 +749,7 @@ export function Admission() {
         <SwipeHint />
         <div className="mt-8">
           <a href="#enrol" className={btn.primary}>
-            Start with a free demo
+            Book Your Free Counselling Session
           </a>
         </div>
       </div>
@@ -793,7 +792,7 @@ export function DisclaimerBlock() {
         <ShieldIcon className="h-4 w-4 text-gold" /> Important disclaimer
       </p>
       <p className="mt-2 text-xs leading-relaxed text-ink-subtle sm:text-sm">
-        Buy The Dip Academy provides trading and investing education only. We do not provide stock tips, buy or sell calls, portfolio management
+        Buuy The Dip Academy provides trading and investing education only. We do not provide stock tips, buy or sell calls, portfolio management
         or investment advice, and we do not promise or guarantee any returns. Trading and investing in securities, especially derivatives, involves
         substantial risk of loss. Please make your own decisions and consult a SEBI-registered investment adviser where appropriate.
       </p>
@@ -817,11 +816,11 @@ export function EnrolSection() {
           <div className="flex flex-col p-7 sm:p-10 lg:p-12">
             <SectionHead
               id="enrol-heading"
-              title="Apply for the next batch"
-              lead="Start with a free demo class: meet Ritesh sir and see how the program works before you decide. Our admissions team will call you with the next slot."
+              title="Book your free counselling session"
+              lead="Talk to our team about your goals, the programme and the right batch for you. We will call you back to schedule your session."
             />
             <ul className="mt-8 space-y-3 text-ink-muted">
-              {['No payment or obligation to enrol', 'Ask about fees, batches and timings', 'Get the full brochure on the call'].map((b) => (
+              {['Discuss your goals with our team', 'Understand the four-month programme', 'Find the batch that suits you'].map((b) => (
                 <li key={b} className="flex gap-3">
                   <Check />
                   {b}
@@ -835,7 +834,15 @@ export function EnrolSection() {
                     <c.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                     <div>
                       <dt className="text-sm text-ink-subtle">{c.label}</dt>
-                      <dd className="text-white">{c.value}</dd>
+                      <dd className="text-white">
+                        {c.label === 'Phone' ? (
+                          <a href={`tel:${c.value.replace(/[^\d+]/g, '')}`} className="font-semibold text-gold-light hover:underline">
+                            {c.value}
+                          </a>
+                        ) : (
+                          c.value
+                        )}
+                      </dd>
                     </div>
                   </div>
                 ))}
@@ -850,7 +857,7 @@ export function EnrolSection() {
             <p className="text-lg font-bold text-white">Your details</p>
             <p className="mt-1 text-sm text-ink-muted">We usually call back within one working day.</p>
             <div className="mt-6">
-              <LeadForm form="enquiry" defaultInterest="Free Demo Class" submitLabel="Book my free demo" />
+              <LeadForm form="enquiry" defaultInterest="Free Counselling Session" submitLabel="Book My Free Counselling Session" />
             </div>
           </div>
         </div>

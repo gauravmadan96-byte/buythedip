@@ -11,7 +11,7 @@ const toolLinks = [
 const academyLinks = [
   { label: 'Mentorship program', href: '/courses' },
   { label: 'About Ritesh sir', href: '/about' },
-  { label: 'Book a free demo', href: '/courses#enrol' },
+  { label: 'Free counselling session', href: '/#enrol' },
   { label: 'Download brochure', href: '/api/brochure' },
   { label: 'Blog', href: '/learn' },
 ];
@@ -33,7 +33,7 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <LogoBadge size={104} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-            A trading and investing academy led by Ritesh Agarwal, NISM-certified mentor. Structured, practical mentorship to help you trade with discipline. No tips, ever.
+            A trading and investing academy led by Ritesh Kumar, NISM-certified mentor. Structured, practical mentorship to help you trade with discipline. No tips, ever.
           </p>
         </div>
 

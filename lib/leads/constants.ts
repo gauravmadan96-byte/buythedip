@@ -1,6 +1,6 @@
 /** Shared between client forms and the server API. */
 
-export const INTERESTS = ['Mentorship Program', 'Free Demo Class', 'Fundamental Analysis', 'Technical Analysis', 'Stock Market Learning', 'Offline Classes'] as const;
+export const INTERESTS = ['Mentorship Program', 'Free Counselling Session', 'Free Demo Class', 'Fundamental Analysis', 'Technical Analysis', 'Stock Market Learning', 'Offline Classes'] as const;
 export type Interest = (typeof INTERESTS)[number];
 
 export const EXPERIENCE_LEVELS = ['Complete beginner', 'Less than 1 year', '1–3 years', 'More than 3 years'] as const;
@@ -10,7 +10,7 @@ export type FormType = (typeof FORM_TYPES)[number];
 
 export const LEAD_SOURCE_LABEL: Record<FormType, string> = {
   report: 'Report Download',
-  enquiry: 'Course Enquiry / Demo',
+  enquiry: 'Counselling Session Request',
   contact: 'Contact Form',
   brochure: 'Brochure Download',
 };

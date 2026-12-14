@@ -20,15 +20,15 @@ export default function ContactPage() {
         { name: 'Home', path: '/' },
         { name: 'Contact', path: page.path },
       ]}
-      intro="Questions about the mentorship program, fees, batch timings or a free demo class? Message us on WhatsApp or send the form below."
+      intro="Questions about the programme, batch timings or a free counselling session? Call us, message us on WhatsApp or send the form below."
     >
       <div className="container grid gap-10 py-14 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-6">
           <div className="card p-6">
             <h2 className="text-lg font-bold text-white">Fastest response: WhatsApp</h2>
-            <p className="mt-2 text-sm text-ink-muted">Chat with our team about the course, batches and demo classes.</p>
+            <p className="mt-2 text-sm text-ink-muted">Chat with our team about the programme, batches and counselling sessions.</p>
             <div className="mt-4">
-              <WhatsAppButton message="Hi, I want to know about the Buy The Dip trading course and the next batch." />
+              <WhatsAppButton message="Hi, I want to know about the Buuy The Dip trading course and the next batch." />
             </div>
           </div>
           {(email || phone || address) && (

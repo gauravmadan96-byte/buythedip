@@ -14,12 +14,12 @@ const rawUrl =
   'http://localhost:3000';
 
 export const site = {
-  name: 'Buy The Dip',
-  shortName: 'BuyTheDip',
+  name: 'Buuy The Dip',
+  shortName: 'BuuyTheDip',
   url: rawUrl.replace(/\/+$/, ''),
-  tagline: 'Become an independent, disciplined trader.',
+  tagline: 'The art of trading. The science of investing.',
   description:
-    'Buy The Dip is a trading and investing academy led by Ritesh Agarwal, a NISM-certified mentor with 10+ years of trading experience. Structured, practical mentorship to help you trade with discipline. No tips, ever.',
+    'Buuy The Dip is a trading and investing academy in Dhanbad led by Ritesh Kumar, NISM Series XV certified, with 10+ years of trading experience and 1000+ students trained. A four-month programme of live classes and practical mentorship. No tips, no calls.',
   locale: 'en_IN',
   language: 'en-IN',
   logo: '/icon-512.png',
@@ -29,8 +29,8 @@ export const site = {
 
   contact: {
     email: '' as string, // TODO: real public email
-    phone: '' as string, // TODO: real public phone, e.g. '+91 98765 43210'
-    address: '' as string, // TODO: institute address — leave empty until confirmed
+    phone: '+91 87890 80967' as string,
+    address: "Lambodra's Hi Street, 5th Floor, Saraidhela Main Road, Dhanbad, Jharkhand 826007" as string,
   },
 
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
@@ -43,7 +43,6 @@ export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: 'Program', href: '/courses' },
-  { label: 'Curriculum', href: '/#curriculum' },
   { label: 'Mentor', href: '/about' },
   { label: 'Free tools', href: '/fundamental-analysis' },
   { label: 'Blog', href: '/learn' },
@@ -65,7 +64,7 @@ const whatsappMessages: { prefix: string; message: string }[] = [
   { prefix: '/courses', message: 'Hi, I want to know about the Trading & Investing Mentorship Program.' },
   { prefix: '/about', message: 'Hi, I would like to learn trading with Ritesh sir.' },
 ];
-const defaultWhatsappMessage = 'Hi, I want to know about the Buy The Dip trading course and the next batch.';
+const defaultWhatsappMessage = 'Hi, I want to know about the Buuy The Dip trading course and the next batch.';
 
 export function whatsappMessageFor(pathname: string): string {
   return whatsappMessages.find((m) => pathname.startsWith(m.prefix))?.message ?? defaultWhatsappMessage;

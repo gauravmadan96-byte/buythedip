@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { absoluteUrl, site } from './site';
 
 type PageSeo = {
-  /** Page title without the brand suffix (the layout template adds " | Buy The Dip"). */
+  /** Page title without the brand suffix (the layout template adds " | Buuy The Dip"). */
   title: string;
   /** 140–160 characters, unique per page. */
   description: string;

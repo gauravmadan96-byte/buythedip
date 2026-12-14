@@ -9,9 +9,9 @@ export function AnnouncementBar() {
       <p className="container flex items-center justify-center gap-2 py-2 text-center text-[13px] font-medium sm:text-sm">
         <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-down" aria-hidden="true" />
         <span>
-          {program.nextBatch ? `Next batch starts ${program.nextBatch}.` : 'New batches enrolling now.'}{' '}
+          {program.nextBatch ? `Next batch starts ${program.nextBatch}.` : 'Admissions open for the upcoming batch.'}{' '}
           <Link href="/courses#enrol" className="font-semibold underline underline-offset-2 hover:no-underline">
-            Book your free demo class
+            Book your free counselling session
           </Link>
         </span>
       </p>

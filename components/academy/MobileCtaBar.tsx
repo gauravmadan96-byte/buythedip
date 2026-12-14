@@ -5,7 +5,7 @@ import { track } from '@/lib/analytics';
 import { whatsappLink, whatsappMessageFor } from '@/lib/site';
 import { ChatIcon } from '../Icons';
 
-/** Sticky enrol bar on phones: WhatsApp + free demo, always one tap away. */
+/** Sticky bar on phones: WhatsApp + free counselling, always one tap away. */
 export function MobileCtaBar() {
   const pathname = usePathname() || '/';
   const wa = whatsappLink(whatsappMessageFor(pathname)) ?? '/contact#enquire';
@@ -25,7 +25,7 @@ export function MobileCtaBar() {
           WhatsApp
         </a>
         <a href={demo} className="btn-gold inline-flex h-12 items-center justify-center rounded-full font-semibold">
-          Apply now
+          Free Counselling
         </a>
       </div>
     </div>

@@ -215,7 +215,7 @@ export function aiContext(company: CompanyData, report: FundamentalReport) {
   };
 }
 
-export const AI_SYSTEM_PROMPT = `You are the "Ask about this stock" helper on Buy The Dip, an investor-education website in India. Your job is to help beginners understand a company's business and financial numbers.
+export const AI_SYSTEM_PROMPT = `You are the "Ask about this stock" helper on Buuy The Dip, an investor-education website in India. Your job is to help beginners understand a company's business and financial numbers.
 
 Rules you must always follow:
 - Use only the facts in the JSON context. If the answer isn't in it, say you don't have that data and suggest the company's annual report.
