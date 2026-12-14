@@ -34,7 +34,8 @@ export const site = {
     address: "Lambodra's Hi Street, 5th Floor, Saraidhela Main Road, Dhanbad, Jharkhand 826007" as string,
   },
 
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
+  // Academy WhatsApp (counselling enquiries). Override with NEXT_PUBLIC_WHATSAPP_NUMBER if needed.
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917858825549').replace(/\D/g, ''),
 
   // Public profiles for Organization schema `sameAs`. Only real URLs.
   social: [] as string[],
