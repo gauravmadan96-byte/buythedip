@@ -147,7 +147,7 @@ export const highlights = [
 export const admissions = {
   hours: null as string | null, // e.g. 'Mon–Sat, 10 AM – 7 PM'
   email: null as string | null,
-  phone: '+91 87890 80967' as string | null,
+  phone: '+91 78588 25549' as string | null,
 };
 
 export const personas: { title: string; desc: string; message: string }[] = [

@@ -30,7 +30,7 @@ export const site = {
 
   contact: {
     email: '' as string, // TODO: real public email
-    phone: '+91 87890 80967' as string,
+    phone: '+91 78588 25549' as string,
     address: "Lambodra's Hi Street, 5th Floor, Saraidhela Main Road, Dhanbad, Jharkhand 826007" as string,
   },
 
